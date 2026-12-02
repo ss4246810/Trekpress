@@ -56,3 +56,13 @@ each client’s real content, integrations, staff roles, staging and handover.
 These checks validate the framework's automated local environment and integration
 contracts. They do not claim an AI-generated client design, public deployment or
 production database/email verification. Hosting needs an authorized target.
+
+## Performance and section-review instructions — 2026-12-02
+
+- Validated all four changed skill definitions with the skill validator.
+- Verified local links in changed Markdown files and repository check/whitespace checks.
+- Reviewed default section-review and explicit autonomous-delivery routes, including
+  truthful approval states, missing-reference handling and rechecks after shared styles.
+- This update changes instructions and documentation only. No client design or
+  required font was supplied for integration, and no new runtime speed improvement
+  or visual match is claimed. Future project evidence belongs in PROJECT-PROGRESS.md.

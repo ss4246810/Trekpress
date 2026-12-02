@@ -1,5 +1,18 @@
 # Changelog
 
+## Design fidelity and performance workflow — 2026-12-02
+
+- Made performance defaults part of every agent website build: required licensed
+  local fonts, source-driven compiled CSS, appropriate images/scripts and measurements.
+- Added a supplied-design section workflow: inspect, implement, compare, fix,
+  present for client review, then advance through header, hero, sections and footer.
+- Added PROJECT-PROGRESS.md to preserve actual section decisions, evidence,
+  mismatches and resource measurements across agent sessions.
+- Added an explicit autonomous-delivery override, rechecks after shared style
+  changes and final assembled-page verification. Unverified work is labeled honestly.
+- Updated the README, project skill, specialized skills and QA guidance so users
+  do not need to repeat these instructions for each section.
+
 ## AI project workflow — 2026-12-02
 
 - Rewrote the README around clone → describe → agent builds a working site.

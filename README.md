@@ -67,13 +67,49 @@ listings, detail pages, itinerary, departures and booking form to actual
 TrekPress data. Inspect the existing theme and content model first.
 
 Set up the local preview, implement the integration, run the relevant checks,
-and give me a working website to review. Preserve existing functionality and
+and follow the built-in section review and performance workflow.
+Give me a working website to review. Preserve existing functionality and
 explain any specific feature that cannot be integrated automatically.
 ```
 
 The default theme is a starting point. A supplied WordPress theme can remain your
 active theme while TrekPress Core provides the trekking functionality. Integration
 is work performed by the agent; adding a screenshot alone does not change the site.
+
+## The agent follows your design section by section
+
+You do not need to write a new instruction for every section. For a supplied
+design, the agent automatically:
+
+1. Inspects the reference, required fonts/assets and page sections.
+2. Builds the header, compares the preview with the reference and fixes differences.
+3. Shows you the header with a preview/screenshot for review.
+4. Applies your corrections, then repeats the process for the hero, each remaining
+   section and footer.
+5. Checks the assembled page, mobile behavior, data and booking flow.
+
+The target is faithful integration of your supplied design. The agent tracks
+comparisons and decisions in `PROJECT-PROGRESS.md`. It reports missing assets or
+unverified comparisons instead of claiming an exact match it has not checked.
+
+By default, supplied designs use section review checkpoints. If you prefer the
+agent to finish without waiting between sections, say **“Use autonomous delivery.”**
+It will still compare and fix each section, but leave your final review pending.
+
+## Performance is part of the default workflow
+
+These rules are already in the project instructions and skills; you do not need
+to add them to every prompt.
+
+The agent is instructed to obtain the required licensed fonts, host them locally
+and load only the needed styles and language coverage. The existing system font
+is kept when your design does not require another font.
+
+CSS is generated automatically from the project's actual source and minified for
+production. It is rebuilt when templates change; visitors receive compiled CSS.
+The workflow also covers responsive images, hero loading, minimal JavaScript and
+checks for duplicate assets and layout shifts. These defaults do not need a
+separate prompt. Performance results must be measured, not guessed.
 
 ## What is automated?
 
@@ -85,6 +121,8 @@ is work performed by the agent; adding a screenshot alone does not change the si
 | Install frontend dependencies and compile CSS | Setup command |
 | Turn your description into pages, layouts and populated content | AI agent |
 | Adapt your supplied design/theme to TrekPress records and forms | AI agent |
+| Build, compare and present each supplied-design section | AI agent |
+| Obtain required licensed fonts and manage CSS/image loading | AI agent |
 | Run code checks, tests and available browser checks | AI agent using repo tools |
 | Review the design and approve company facts/content | You |
 
@@ -129,6 +167,8 @@ and inherited demo-image rights must be confirmed before public redistribution.
 
 - [AI workflow and automated setup](docs/AI-WORKFLOW.md)
 - [Integrate a supplied design or theme](docs/DESIGN-INTEGRATION.md)
+- [Performance, fonts and generated CSS](docs/PERFORMANCE.md)
+- [Section progress and review record](PROJECT-PROGRESS.md)
 - [Architecture and template contracts](docs/ARCHITECTURE.md)
 - [Content model and available helpers](docs/CONTENT-MODEL.md)
 - [Customization](docs/CUSTOMIZATION.md) · [QA checklist](docs/QA-CHECKLIST.md)

@@ -5,6 +5,74 @@ brand assets or an accessible design link. Put local references in `design-refer
 or use the source path/link supplied by the user. That directory's inputs are
 ignored by Git; copy only approved final assets into the deliverable.
 
+## Match the supplied design
+
+Reproduce the supplied layout and visual identity; do not turn an exact-integration
+request into an "inspired by" redesign. Inspect source styles, fonts, asset files,
+reference dimensions, page variants and interaction states first. Record the
+reference revision and discovered sections in PROJECT-PROGRESS.md. If only a
+desktop reference exists, label the mobile layout as an adaptation rather than
+claiming a match to an unseen mobile design.
+
+Resolve shared typography and assets with PERFORMANCE.md before fine visual
+comparison. A fallback font, different image crop or placeholder copy can alter
+line wrapping and section geometry; record those differences explicitly.
+
+## Work section by section automatically
+
+The agent initiates this workflow; the client should not need separate prompts
+for the header, hero, fonts, CSS build or comparison.
+
+1. Inventory the reference and establish shared containers, tokens, licensed local
+   fonts and the asset/build pipeline. Create the section plan in PROJECT-PROGRESS.md.
+   Preparing that plan is followed by implementation, not a request for permission
+   to perform every routine coding action.
+2. Implement the header first, then the hero, then each actual reference section
+   in order, then the footer. Use the reference's sections rather than inserting
+   generic travel sections. Handle additional pages in their own recorded order.
+3. For each section, connect the actual TrekPress data and interactions as it is
+   built. Preserve exact supplied assets, alignment, dimensions, spacing, font
+   weights, colors, borders, shadows, image crops and visible states. Extract
+   reusable parts without changing their appearance.
+4. Run the active theme's CSS build. Open the real WordPress preview, wait for
+   required fonts/images, and capture the section at the reference's viewport and
+   consistent zoom/device scale. Compare with a reference crop, side-by-side view
+   or overlay. Check computed typography, line breaks and geometry, not just a
+   subjective impression. Fix visible discrepancies before presenting the section.
+5. Also inspect narrow widths, wrapping, keyboard/focus states and any menu, sticky,
+   expanded or form/error states that apply. Record which reference variants were
+   provided and which behaviors were inferred. Check that asset changes did not
+   add duplicate loads, oversized media or new layout shifts.
+6. Present the completed section with a preview URL, reference/preview screenshot
+   evidence, a short comparison result and any remaining differences. Keep detailed
+   measurements in PROJECT-PROGRESS.md; the client gets a concise review request.
+   Do not make the client discover obvious mismatches that the agent can already fix.
+7. In the default **section review** mode, wait for client approval or corrections
+   before the next dependent visual section. Continue useful independent work
+   where possible. Record actual decisions; silence and elapsed time are not
+   approval. Apply requested corrections and compare again before resubmitting.
+8. If the user explicitly chooses **autonomous delivery**, perform the same
+   self-comparison and updates, but continue without waiting for client approval.
+   Mark client review pending. Do not keep asking whether to continue after that
+   preference is already established.
+
+These are review checkpoints for tangible output, not repeated technical setup
+permissions. A missing reference/browser tool means the visual match is unverified;
+do not manufacture screenshots or claim pixel-perfect integration. Request missing
+source access only when needed and report exactly which comparison is unavailable.
+
+## Protect earlier approvals and review the complete page
+
+After a shared font, token, CSS rule or component changes, recheck affected approved
+sections. If the appearance changes, record the change and reopen their review;
+do not silently invalidate a previously approved header while styling the hero.
+Refactors with verified unchanged output do not need repeated client approval.
+
+After section reviews, compare the assembled page: container alignment, transitions,
+spacing between sections, header/hero offsets, footer, navigation and responsive
+behavior. Test dynamic content, real links, empty states and pending booking flow.
+Run performance checks from PERFORMANCE.md and record remaining reviews/gaps.
+
 ## HTML, CSS and JavaScript
 
 Inspect routes, components, assets, interactions and the build tool. Convert the

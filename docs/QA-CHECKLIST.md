@@ -37,6 +37,11 @@ Do not mark checks complete from code inspection alone.
 
 ## Browser and delivery
 
+- Inventory supplied reference sections and viewports in PROJECT-PROGRESS.md.
+- Header, hero and each section have reference/preview comparison evidence,
+  corrected mismatches and actual client decisions in section-review mode.
+- Autonomous mode retains self-checks and clearly marks client reviews pending.
+- Shared font/token changes trigger rechecks of affected approved sections.
 - 320–390 px, tablet and desktop; no page-wide overflow; long labels remain readable.
 - Keyboard navigation, skip link, visible focus, labels, heading order and reduced motion.
 - Logged-in admin bar, menus, booking feedback, error correction and selected departures.
@@ -44,6 +49,19 @@ Do not mark checks complete from code inspection alone.
 - Check SEO plugin/schema ownership, currency labels and actual availability wording.
 - Confirm image/content rights, license choice, company contacts, backup and rollback plan.
 - Log unperformed checks and material inherited limitations in the handover.
+
+## Performance and assets
+
+- Required fonts are licensed, served locally and limited to actual weights/styles
+  and language coverage; actual faces load without missing glyphs or unwanted synthesis.
+- No redundant remote font requests, browser Tailwind compiler or per-request CSS build.
+- Production CSS includes active-theme/plugin dynamic states and excludes unnecessary
+  utility families; custom-theme source/build coverage is verified.
+- Actual CSS/font/image requests and sizes, loading order and layout behavior are
+  recorded with comparable device/network/cache conditions in PROJECT-PROGRESS.md.
+- Hero/LCP media is appropriately sized and not lazily delayed; below-fold images
+  reserve layout space and load appropriately. Keyboard/reduced-motion behavior survives.
+- Performance changes preserve the reference; reported gains are measured, not inferred.
 
 ## Optional integration command
 

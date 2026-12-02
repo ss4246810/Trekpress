@@ -3,6 +3,8 @@
 The README is the user entrypoint. This document is the executable working
 contract for an agent implementing a project from a description or supplied design.
 Start with `.agents/skills/trekpress-project/SKILL.md`.
+The agent also maintains PROJECT-PROGRESS.md, applies PERFORMANCE.md automatically,
+and follows DESIGN-INTEGRATION.md's section review workflow for supplied designs.
 
 ## 1. Turn the request into the project brief
 
@@ -10,6 +12,11 @@ Populate PROJECT-BRIEF.md from the conversation. Distinguish supplied facts,
 visual preferences, required pages, integrations and unknowns. Proceed with useful
 work when a missing optional asset does not block implementation. Keep placeholders
 visibly identified; user review is still needed for factual content.
+Record the reference source/viewports, actual section inventory and review mode.
+Supplied designs default to section review: compare and fix each section before
+presenting it to the client and waiting for approval of the next dependent section.
+An explicit autonomous-delivery request overrides that wait while retaining
+self-checks and progress updates. Users do not need to repeat either preference.
 
 ## 2. Provision local WordPress
 
@@ -59,6 +66,11 @@ Read docs/CUSTOMIZATION.md and docs/CONTENT-MODEL.md. Use the theme for presenta
 and the plugin for persistent content and business logic. Populate the actual
 WordPress site with user-supplied content using WordPress APIs. The bootstrap
 alone provides a default shell; the AI agent must implement the requested design.
+Resolve required licensed local fonts and source-driven CSS builds before fine
+layout matching. For a supplied design, build and review header, hero and each
+reference section in order. Use real screenshots and track mismatches/decisions;
+do not replace the reference with a generic travel layout. For a concept without
+a supplied reference, build from the brief and describe the result as a new design.
 
 Local WordPress administration is available without a global WP-CLI installation:
 
@@ -86,6 +98,9 @@ assertions for a supplied custom theme. Test changed templates and workflows in
 WordPress, then check mobile/desktop, navigation, missing content, booking errors
 and successful pending requests with synthetic travelers. Follow QA-CHECKLIST.md.
 Do not claim checks that the environment could not run.
+Recheck the assembled page and approved sections affected by shared style changes.
+Record actual font/CSS/image loading and comparable performance evidence; a local
+lab score is not a production performance guarantee.
 
 Return working URLs, local login location, implemented features and actual checks.
 For publishing, obtain the user's target and appropriate credentials, use staging,

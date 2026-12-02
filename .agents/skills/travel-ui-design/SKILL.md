@@ -27,4 +27,11 @@ An Annapurna trek card can pair a landscape image and region label with a concis
 
 ## Review the result
 
+For supplied designs, use the section-by-section comparison and client review
+workflow in `docs/DESIGN-INTEGRATION.md`. Preserve layout, typography, imagery,
+spacing and component states rather than replacing the reference with a new design.
+Verify the actual font has loaded before comparing line breaks and geometry.
+Store section evidence and decisions in PROJECT-PROGRESS.md; keep inferred mobile
+behavior and missing assets explicit. Respect the user's chosen review mode.
+
 Evaluate the design with actual content: a long trek name, missing image, sold-out departure, multi-currency label, and translated button text. Check visual order against DOM and keyboard order. Explain any new design tokens and the traveler decision they support; identify mock content clearly instead of inventing trust claims.

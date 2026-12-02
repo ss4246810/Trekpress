@@ -14,6 +14,25 @@ a finished project. For supplied designs read `docs/DESIGN-INTEGRATION.md`.
 System prerequisites, unavailable private design sources and hosting credentials
 can still require user input; state a concrete blocker rather than promising it away.
 
+## Automatic quality defaults for website builds
+
+Read `docs/PERFORMANCE.md` and the performance skill for every website build or
+design integration. Resolve the reference's required licensed fonts and serve
+them locally, compile CSS from the actual source, optimize image delivery and
+check measured resource costs. Users should not have to request these basics.
+"Dynamic CSS" means automatic source-driven builds, not a browser compiler or
+expensive stylesheet generation on each WordPress request.
+
+For a supplied design, reproduce it faithfully and follow
+`docs/DESIGN-INTEGRATION.md`: foundation/assets, header, hero, then each actual
+reference section and footer. Build, compare, fix and present each section for
+client review before moving to the next dependent visual section. Record progress,
+evidence and actual decisions in `PROJECT-PROGRESS.md`; never treat silence as
+approval. This is a visual review checkpoint, not repeated permission to run tools.
+If the user requests uninterrupted/autonomous delivery, self-review each section,
+share progress and continue without waiting; record client review as pending.
+These checkpoints apply to website implementation, not repository documentation edits.
+
 ## Project Objective
 Build a professional, responsive WordPress trekking and
 travel website.

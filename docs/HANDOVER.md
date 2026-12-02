@@ -11,6 +11,8 @@
 - Hosting/deployment/backup owner:
 - ZIP checksums and deployment date:
 - Staging QA results and unperformed checks:
+- Section review decisions, approved deviations and outstanding client reviews:
+- Font sources/licenses and measured CSS/font/image loading evidence:
 - Integrations and credential storage locations (never credentials themselves):
 - Rollback procedure and prior artifact:
 - Remaining issues / maintenance agreement:

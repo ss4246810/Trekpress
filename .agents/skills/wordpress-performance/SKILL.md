@@ -1,9 +1,25 @@
 ---
 name: wordpress-performance
-description: Diagnose and improve measured WordPress frontend, query, caching, and asset performance on trekking sites. Activate for slow pages, excessive queries, large assets, or performance budgets; avoid speculative site-wide rewrites.
+description: Apply font, CSS, image and asset performance defaults during TrekPress website builds and design integrations, and diagnose measured WordPress slowness. Avoid speculative database or cache rewrites.
 ---
 
 # WordPress performance
+
+## Default website-build responsibilities
+
+For new builds and supplied-design integration, read `docs/PERFORMANCE.md` and
+apply its asset workflow without waiting for the user to request optimization.
+Identify the reference fonts, obtain permitted WOFF2 files and license notices,
+serve only required weights/styles/language coverage locally and verify actual
+font loading. Keep the system stack when no custom font is required. Do not
+substitute an unrelated typeface and then claim an exact design match.
+
+Generate/minify CSS from the active theme and all class-producing source files at
+build time. Use finite literal maps for dynamic classes, verify error/empty/selected
+states and avoid broad safelists, duplicate frameworks and browser compilers.
+Record CSS/font/image bytes and requests for representative rendered pages.
+These are normal build defaults; caches, schema changes and plugin-wide asset
+rewrites still require evidence of a bottleneck and compatibility checks.
 
 ## Measure before changing behavior
 

@@ -13,6 +13,9 @@ to stop. Inspect the source before choosing new-build or design-integration work
 Ask only for missing information that actually blocks the requested outcome.
 Use clearly identified placeholders for absent company content; do not invent
 operator facts, testimonials, credentials, prices or availability.
+Record review mode and the discovered page/section inventory in
+`PROJECT-PROGRESS.md`. Supplied designs default to section review checkpoints;
+honor an explicit user request for autonomous delivery instead of waiting.
 
 ## Establish a working preview
 
@@ -29,6 +32,11 @@ to fetch or read every reference before implementation.
 
 ## Implement the project
 
+Read `docs/PERFORMANCE.md` and the performance skill for every website build. Resolve
+shared fonts/assets before visual comparisons; obtain only required licensed font
+files, serve them locally and keep CSS source-driven and compiled. Measure resource
+costs and behavior; do not promise a speed score from code inspection.
+
 For a new design, read the theme, Tailwind and travel UI skills as needed. Implement
 the brief in the theme using the actual plugin data contract. Create and populate
 pages/menus through WordPress APIs or the local WP-CLI; do not give the user admin
@@ -37,6 +45,18 @@ chores that the agent can complete with the available tools.
 For supplied design/theme work, read `docs/DESIGN-INTEGRATION.md` before modifying
 files. Inventory source format, assets, template ownership, build system and any
 existing content model. Reuse the supplied design and preserve its working behavior.
+Work in reference order: header, hero, each remaining section and footer. For each,
+implement, connect real data, build, compare screenshots at matching viewports and
+fix observed differences before presenting the result. Update PROJECT-PROGRESS.md
+with evidence, remaining mismatches and the review decision. Default to awaiting
+the client's review before the next dependent visual section; continue independent
+work where useful. When asking at a checkpoint, explain that the supplied-design
+review mode in this skill and docs/DESIGN-INTEGRATION.md is the reason, and link
+the applicable instruction. In autonomous mode, continue after self-review and mark
+client approval as pending. Never invent approval or claim an unverified exact match.
+If the pause follows this skill's default rather than an explicit client review
+request, name/link this SKILL.md and briefly quote its checkpoint instruction.
+
 Connect visible trip cards/details/departures/forms to actual TrekPress records.
 A supplied theme may remain the active theme; preserve its name and text domain.
 Do not rename TrekPress storage keys or register a competing trip model.
@@ -55,6 +75,8 @@ when continued styling work needs a watcher. Verify the URL actually responds.
 
 Return the preview/admin URLs, local login location (`.cache/local/site.json`),
 implemented pages, verification and any material gaps. Keep credentials out of Git.
-Continue through implementation; a plan or static mockup alone is not completion.
+Continue through implementation subject to the selected review checkpoints; a plan
+or static mockup alone is not completion. Recheck approved sections when shared
+fonts, tokens or components change their appearance, then check the assembled page.
 Public deployment requires a supplied target, credentials and authorization; local
 bootstrap does not grant those. Never deploy the ignored local database/mail blocker.
