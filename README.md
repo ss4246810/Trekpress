@@ -21,6 +21,9 @@ cd my-trekking-site
 
 ### 2. Open the folder in your AI coding agent
 
+Codex, Google Antigravity and the other coding agents listed below have repository
+entry files included. Open the cloned repository root as the workspace.
+
 Use an agent that can read the project files, edit code and run terminal commands.
 The development machine needs **Git, Node 20+ with npm, Python 3.9+, and PHP 8+
 with SQLite support**. The agent checks the required tools before setup.
@@ -48,6 +51,19 @@ do not stop after giving me a plan or manual installation instructions.
 The agent does the setup and development. You review the preview and ask for
 changes in ordinary language: “make the homepage more minimal,” “change the brand
 to blue,” or “use these supplied trek details.”
+
+## Which AI coding agents can I use?
+
+The repo includes shared-instruction entrypoints for **Codex, Antigravity,
+Claude Code, Gemini CLI, Cursor-compatible agents, GitHub Copilot and
+Windsurf-compatible agents**. They all use the same TrekPress workflow and commands.
+If native skill loading differs, the entry file tells the agent to read the
+shared skill directly. No separate copy of the framework is needed.
+
+This is compatibility configuration, not a guarantee that every model/version
+will produce identical results. The agent needs project-file and terminal access;
+visual comparisons also need browser tools. See [agent compatibility](docs/AGENT-COMPATIBILITY.md)
+for entry files, a context check and what has actually been tested.
 
 ## The agent also handles Git setup
 
@@ -180,6 +196,7 @@ and inherited demo-image rights must be confirmed before public redistribution.
 ## Documentation
 
 - [AI workflow and automated setup](docs/AI-WORKFLOW.md)
+- [Coding agent compatibility and verification](docs/AGENT-COMPATIBILITY.md)
 - [Integrate a supplied design or theme](docs/DESIGN-INTEGRATION.md)
 - [Performance, fonts and generated CSS](docs/PERFORMANCE.md)
 - [Section progress and review record](PROJECT-PROGRESS.md)

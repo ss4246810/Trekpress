@@ -5,6 +5,8 @@ the starter rows with sections actually present in the supplied reference/brief.
 Keep credentials, personal records and private source exports out of this file.
 
 - Project/reference source and revision:
+- Coding agent/client version, model and available tools (when reported):
+- Repository instruction entrypoint/context check:
 - Review mode: section review (default for supplied designs); record an explicit
   autonomous-delivery request here if the user chooses it.
 - Reference viewport(s), preview URL(s) and screenshot conditions:

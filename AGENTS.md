@@ -1,6 +1,17 @@
 
 # TrekPress - AI Website Framework
 
+## Shared instructions across agents
+
+This file and `.agents/skills/` are the maintained project rules. Thin entry files
+for other coding agents route here; see `docs/AGENT-COMPATIBILITY.md`. Read the
+relevant SKILL.md directly if your agent does not discover that directory natively.
+Use the current environment's file/terminal/browser tools rather than assuming
+Codex-specific tool names or an installed MCP server. Report a missing capability
+instead of claiming an unperformed setup, screenshot comparison or deployment.
+Generated entry files are checked by `npm run agents:check`; regenerate with
+`npm run agents:sync` after changing their generator, not by duplicating policies.
+
 ## Default project workflow
 
 When the user asks to build a trekking website or integrate a supplied design,

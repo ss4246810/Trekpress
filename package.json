@@ -7,6 +7,8 @@
     "node": ">=20"
   },
   "scripts": {
+    "agents:check": "python3 scripts/agent_adapters.py --check",
+    "agents:sync": "python3 scripts/agent_adapters.py",
     "setup": "python3 scripts/setup.py",
     "start": "python3 scripts/serve.py",
     "build": "tailwindcss -i ./wp-content/themes/trekking-platform-theme/assets/src/app.css -o ./wp-content/themes/trekking-platform-theme/assets/css/app.css --minify",

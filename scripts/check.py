@@ -6,12 +6,13 @@ import json
 import shutil
 import subprocess
 import sys
+from agent_adapters import check as check_agent_adapters
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
-    errors = []
+    errors = check_agent_adapters(ROOT)
     for command in ('php', 'node'):
         if not shutil.which(command):
             errors.append(f'{command} is required on PATH')

@@ -3,6 +3,9 @@
 The README is the user entrypoint. This document is the executable working
 contract for an agent implementing a project from a description or supplied design.
 Start with `.agents/skills/trekpress-project/SKILL.md`.
+Use AGENT-COMPATIBILITY.md for supported entrypoints and capability checks. Native
+skill discovery is optional; read the relevant files directly with the current
+agent's tools. No specific model SDK or MCP server is required.
 The agent also maintains PROJECT-PROGRESS.md, applies PERFORMANCE.md automatically,
 and follows DESIGN-INTEGRATION.md's section review workflow for supplied designs.
 

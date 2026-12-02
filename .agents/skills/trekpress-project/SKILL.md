@@ -5,6 +5,11 @@ description: Build a complete trekking website from a company description or int
 
 # Build a TrekPress project
 
+This workflow is agent-neutral. Native skill discovery is optional: read this
+file and its relevant references directly. Use your agent's own file, terminal,
+browser and user-input facilities; see docs/AGENT-COMPATIBILITY.md for entrypoints
+and capability checks. The same setup/build/test commands apply across agents.
+
 ## Choose the requested outcome
 
 Read `AGENTS.md`, the user request, `PROJECT-BRIEF.md` and `docs/AI-WORKFLOW.md`.

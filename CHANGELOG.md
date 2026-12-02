@@ -1,5 +1,15 @@
 # Changelog
 
+## Coding agent compatibility — 2026-12-02
+
+- Added thin entrypoints for Antigravity (current and legacy layouts), Claude Code,
+  Gemini CLI, Cursor-compatible agents, Copilot and Windsurf-compatible agents;
+  Codex continues to use the shared AGENTS.md directly.
+- Added entrypoint generation/consistency checks, user-owned configuration guards
+  and shared-file routing so agent-specific workflows do not drift apart.
+- Documented the portable prompt, actual capability requirements and a verification
+  matrix that distinguishes configured entrypoints from completed agent evaluations.
+
 ## Client Git onboarding — 2026-12-02
 
 - Added automatic baseline exclusions and a one-time client question for extra

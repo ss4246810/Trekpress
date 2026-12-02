@@ -66,3 +66,16 @@ production database/email verification. Hosting needs an authorized target.
 - This update changes instructions and documentation only. No client design or
   required font was supplied for integration, and no new runtime speed improvement
   or visual match is claimed. Future project evidence belongs in PROJECT-PROGRESS.md.
+
+## Agent entrypoint compatibility — 2026-12-02
+
+- Checked the documented repository-rule formats for Codex, Antigravity, Claude,
+  Gemini, Cursor-compatible agents, Copilot and Windsurf-compatible agents.
+- Generated seven thin entry files and checked their shared instruction links,
+  native import syntax and always-on frontmatter. Root AGENTS.md remains shared.
+- Five new tests passed for user-owned file/linked-folder protection, missing
+  sources and non-mutating drift detection; all twelve Python tests and existing
+  PHP regression tests passed. Repository checks and Markdown links passed.
+- No separate model-driven build was run inside every listed product. Configuration
+  validation is not certification that every agent/model/version follows every rule.
+  AGENT-COMPATIBILITY.md records the context check and build-evaluation procedure.
