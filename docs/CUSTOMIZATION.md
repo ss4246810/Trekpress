@@ -1,6 +1,10 @@
 # Build a company design
 
-1. Complete PROJECT-BRIEF.md with supplied branding, content and acceptance criteria.
+For a complete AI-driven build, use [AI-WORKFLOW.md](AI-WORKFLOW.md). For an
+existing design or theme, start with [DESIGN-INTEGRATION.md](DESIGN-INTEGRATION.md).
+
+1. Record supplied branding, content and acceptance criteria in PROJECT-BRIEF.md.
+   The agent can populate this from the user’s description.
 2. Use WordPress Settings and Customizer for site identity, logo and menu assignments.
 3. Change brand tokens in the theme’s `assets/src/app.css`. Run `npm run dev`.
 4. Replace `front-page.php`, header/footer and the four trek/destination wrappers

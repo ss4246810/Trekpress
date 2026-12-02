@@ -1,5 +1,18 @@
 # Changelog
 
+## AI project workflow — 2026-12-02
+
+- Rewrote the README around clone → describe → agent builds a working site.
+- Added an end-to-end project skill, natural-language brief handling and separate
+  instructions for integrating HTML, screenshots and existing WordPress themes.
+- Added `npm run setup` and `npm run start`: isolated WordPress/SQLite provisioning,
+  generated local credentials, linked packages, activation, navigation, booking
+  page wiring, frontend installation/build and a loopback preview server.
+- Setup resumes without resetting local content and retains custom active themes.
+- Added checksum verification, protected local credential/database storage, local
+  mail interception, bootstrap boundary tests and HTTP/admin-login smoke coverage.
+- Added automated WordPress setup and integration smoke checks to the PHP 8.3 CI job.
+
 ## 0.1.0 — 2026-12-02
 
 - Extracted the existing custom plugin and theme into an independent starter;

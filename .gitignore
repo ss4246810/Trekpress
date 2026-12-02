@@ -13,3 +13,7 @@
 *.log
 .DS_Store
 Thumbs.db
+__pycache__/
+*.py[cod]
+/design-reference/*
+!/design-reference/README.md

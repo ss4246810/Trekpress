@@ -35,3 +35,24 @@ own color library; custom-code syntax checks and integration assertions passed.
 Local test files/databases/screenshots are ignored under .cache/. They are not
 included in Git or the two uploadable WordPress archives. Use QA-CHECKLIST.md for
 each client’s real content, integrations, staff roles, staging and handover.
+
+## AI workflow automation verification — 2026-12-02
+
+- Provisioned a fresh WordPress 7.1.5 local site using only the new setup command,
+  PHP 8.5.10, Node/npm and Python. No manual database creation or admin activation.
+- Repeated the complete setup in a separate clean source checkout with no existing
+  WordPress, node_modules, credentials or database; npm installation/build passed.
+- Seven Python bootstrap tests passed: repeatable credentials/configuration, port
+  validation, ownership guards, symlink collisions, failed-download integrity and
+  archive traversal rejection. Existing PHP regression tests also passed.
+- Local WordPress integration assertions passed after automated installation.
+- A custom classic theme rendered plugin trek data and remained active after setup
+  reran. The default theme was not forced back onto an already configured project.
+- The HTTP smoke test verified homepage, pretty archive URLs, booking page, blocked
+  configuration access and a real login using generated credentials. The test
+  caught an admin-directory routing issue, which was corrected in the local router.
+- The new project skill passed the skill validator.
+
+These checks validate the framework's automated local environment and integration
+contracts. They do not claim an AI-generated client design, public deployment or
+production database/email verification. Hosting needs an authorized target.

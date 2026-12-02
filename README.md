@@ -1,90 +1,137 @@
 # TrekPress
 
-A reusable WordPress starter for trekking and travel companies, built from
-Suresh Shrestha’s existing theme and plugin. Clone it, keep the content framework,
-and build each company’s design in the theme.
+**Clone the repo. Describe your trekking website. Let your AI agent build it.**
 
-**Included:** trek and destination editing, itineraries, departures, group prices,
-FAQs, testimonials, booking requests, a default classic theme, compiled Tailwind,
-ten AI skills, pinned developer references, checks, and uploadable ZIP packaging.
+TrekPress gives an AI coding agent a working WordPress trekking framework, project
+instructions, skills, developer references and automated local setup. The agent
+uses these to build your website—or connect your own design to the same system.
 
-## Start a project
+You bring the company idea, content and design preferences. TrekPress supplies the
+reusable foundation: treks, destinations, itineraries, departures, price estimates,
+FAQs, testimonials and booking requests.
 
-Clone your TrekPress Git remote into a new client folder. From that folder:
+## Start here
+
+### 1. Clone TrekPress
 
 ```sh
-npm ci
-npm run build
-python3 scripts/install.py --path /absolute/path/to/wordpress --link
+git clone https://github.com/ss4246810/Trekpress.git my-trekking-site
+cd my-trekking-site
 ```
 
-Requires an existing WordPress installation, PHP 8+, Node 20+, and Python 3.9+.
-Use `--link` locally so theme edits appear immediately. Omit it to copy files.
-The installer refuses to overwrite installed packages.
+### 2. Open the folder in your AI coding agent
 
-Activate **TrekPress Core**, then **TrekPress** in WordPress admin. Save permalinks,
-set the site name/logo and menus, and add your content. Core activation creates
-starter pages and assigns Home/Blog only if those assignments are empty.
-On the Booking System page add `[trek_booking_form]`. Run `npm run dev` while designing.
-See [the full setup guide](docs/QUICKSTART.md).
+Use an agent that can read the project files, edit code and run terminal commands.
+The development machine needs **Git, Node 20+ with npm, Python 3.9+, and PHP 8+
+with SQLite support**. The agent checks the required tools before setup.
+No separate database server or Docker is needed for the local preview.
 
-## Where to work
+### 3. Tell the agent what to build
 
-| Location | Purpose |
+Copy this prompt and change the company details:
+
+```text
+Read AGENTS.md and .agents/skills/trekpress-project/SKILL.md.
+
+Build a trekking website for [company name].
+Style: [describe colors, layout and the feeling you want].
+Pages: Home, Treks, Destinations, About, Contact and Booking.
+Content/assets: [provide what you have, or ask for clearly labeled placeholders].
+
+Write my requirements into PROJECT-BRIEF.md. Run the automated local setup,
+implement the website with the existing TrekPress framework, configure its
+pages and navigation, and test the result. Start the local preview and give
+me the website URL and admin login location. Complete the implementation;
+do not stop after giving me a plan or manual installation instructions.
+```
+
+The agent does the setup and development. You review the preview and ask for
+changes in ordinary language: “make the homepage more minimal,” “change the brand
+to blue,” or “use these supplied trek details.”
+
+## Already have a design or custom theme?
+
+Put your files in `design-reference/`, attach them to the agent, or give it an
+accessible source path/link. You can supply HTML/CSS, a WordPress theme,
+screenshots, a design reference or brand assets.
+
+Use this prompt:
+
+```text
+Read AGENTS.md, .agents/skills/trekpress-project/SKILL.md and
+docs/DESIGN-INTEGRATION.md.
+
+My existing design/theme is at [path or accessible link].
+Integrate it with TrekPress. Keep its visual identity and connect its trek
+listings, detail pages, itinerary, departures and booking form to actual
+TrekPress data. Inspect the existing theme and content model first.
+
+Set up the local preview, implement the integration, run the relevant checks,
+and give me a working website to review. Preserve existing functionality and
+explain any specific feature that cannot be integrated automatically.
+```
+
+The default theme is a starting point. A supplied WordPress theme can remain your
+active theme while TrekPress Core provides the trekking functionality. Integration
+is work performed by the agent; adding a screenshot alone does not change the site.
+
+## What is automated?
+
+| Work | Who handles it? |
 | --- | --- |
-| `wp-content/plugins/trekking-platform-core/` | Portable content, administration and booking request logic |
-| `wp-content/themes/trekking-platform-theme/` | Your templates, components, brand and assets |
-| `.agents/skills/` | Ten task-specific AI skills copied from `trekking-website` |
-| `AGENTS.md` | Project rules and a map to skills and architecture |
-| `docs/` | Setup, design contracts, content model, QA and client handover |
-| `dev-references/manifest.json` | Six reference repositories pinned to your local snapshots |
-| `scripts/` | Install, validate, package and fetch optional references |
+| Download/configure local WordPress and its SQLite database | Setup command |
+| Connect and activate TrekPress Core and the default theme | Setup command |
+| Configure starter navigation and the booking page | Setup command |
+| Install frontend dependencies and compile CSS | Setup command |
+| Turn your description into pages, layouts and populated content | AI agent |
+| Adapt your supplied design/theme to TrekPress records and forms | AI agent |
+| Run code checks, tests and available browser checks | AI agent using repo tools |
+| Review the design and approve company facts/content | You |
 
-For each company, fill out [PROJECT-BRIEF.md](PROJECT-BRIEF.md), then follow
-[the customization guide](docs/CUSTOMIZATION.md). Keep the existing folder names,
-field keys and `trekking_*` APIs. Display branding is independent of those identifiers.
-A child theme is also supported.
-
-## Work with an AI coding agent
-
-Open this repo as the workspace. Start with this prompt:
-
-> Read AGENTS.md, PROJECT-BRIEF.md and docs/ARCHITECTURE.md. Use the relevant
-> .agents/skills instructions. Inspect the current templates and content model.
-> Implement the supplied company design in the theme, keeping plugin data contracts
-> compatible. Run the build, checks and tests; report browser checks separately.
-
-Fetch only the optional reference sources you need:
+The local setup is available directly too:
 
 ```sh
-npm run references -- tailwindcss _tw
+npm run setup -- --name "My Trekking Company"
+npm run start
 ```
 
-References are development reading material; they are not runtime dependencies.
-See [dev-references/README.md](dev-references/README.md).
+The default preview is `http://127.0.0.1:8090`. Local admin credentials are saved in
+`.cache/local/site.json`. Add `--demo` to setup for one clearly labeled sample trek.
+Setup reruns retain local content. See [the agent workflow](docs/AI-WORKFLOW.md)
+for prerequisites, another port, existing-site integration and verification.
 
-## Validate and deliver
+## Why build with this repo?
 
-```sh
-npm run build
-npm run check
-npm test
-npm run package
-```
+- **Reuse the trekking system.** Each project starts with content management and
+  booking requests instead of rebuilding those features.
+- **Choose your design.** Keep the framework and change the theme, or integrate
+  an existing design with the help of your agent.
+- **Give the agent project context.** `AGENTS.md`, eleven local skills and pinned
+  references explain the architecture and working interfaces.
+- **Keep projects repeatable.** Automated setup, builds and checks travel with
+  the code. Local credentials, databases and uploads stay outside Git.
+- **Keep content when the design changes.** Persistent trekking functionality
+  belongs to the plugin; presentation belongs to the theme.
 
-The two ZIPs in `dist/` can be uploaded through WordPress’s plugin and theme
-installers. Built CSS is committed, so ZIP recipients do not need Node.
-GitHub Actions checks PHP 8.0, 8.3 and 8.5, rebuilds CSS and packages artifacts.
-[QA](docs/QA-CHECKLIST.md) covers the browser and WordPress checks beyond syntax tests.
+## What happens before publishing?
 
-## Scope
+The automatic setup creates a **local development preview**. The agent builds on
+that preview; it does not create a hosting account, buy a domain or know private
+credentials. To publish, give the agent an authorized hosting/deployment target.
+Use a production WordPress database, review content and verify email delivery.
+Local preview email is intercepted and does not reach real inboxes.
 
-Booking is a **pending request workflow with USD price estimates**. The inherited
-framework does not implement payments, atomic seat holds or a payment ledger.
-Do not sell it as confirmed inventory or paid checkout. See [booking behavior](docs/BOOKING.md).
+Booking currently saves **pending requests with USD estimates**. Payments and
+inventory-backed reservations require additional integration. Custom-code licensing
+and inherited demo-image rights must be confirmed before public redistribution.
 
-WordPress core, site credentials, uploads and logs are intentionally outside this
-starter. Source provenance and release changes are recorded in
-[UPSTREAM.md](docs/UPSTREAM.md) and [CHANGELOG.md](CHANGELOG.md).
-Custom-code licensing and inherited demo-image rights need owner confirmation
-before public distribution; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+## Documentation
+
+- [AI workflow and automated setup](docs/AI-WORKFLOW.md)
+- [Integrate a supplied design or theme](docs/DESIGN-INTEGRATION.md)
+- [Architecture and template contracts](docs/ARCHITECTURE.md)
+- [Content model and available helpers](docs/CONTENT-MODEL.md)
+- [Customization](docs/CUSTOMIZATION.md) · [QA checklist](docs/QA-CHECKLIST.md)
+- [Manual/existing-site setup](docs/QUICKSTART.md)
+- [Developer references](dev-references/README.md)
+- [Booking scope](docs/BOOKING.md) · [Source and notices](THIRD-PARTY-NOTICES.md)

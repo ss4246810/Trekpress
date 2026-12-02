@@ -1,6 +1,8 @@
 # Client project brief
 
-Complete this before generating a company website. Leave unknowns explicit.
+The AI agent fills this from the user’s description and supplied assets. Users
+do not need to complete it manually. Record unknowns explicitly and ask only
+when missing information blocks the requested result.
 
 - Company/site name:
 - Project owner:

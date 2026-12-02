@@ -1,4 +1,8 @@
-# Install and start designing
+# Manual and existing-site setup
+
+For the recommended AI-driven new-project workflow, start with README.md and
+[docs/AI-WORKFLOW.md](AI-WORKFLOW.md). This guide covers manual installation and
+connecting an existing WordPress installation.
 
 ## Prerequisites
 

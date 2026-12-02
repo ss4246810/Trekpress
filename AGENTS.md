@@ -1,5 +1,18 @@
 
-# Trekking Website - Project Instructions
+# TrekPress - AI Website Framework
+
+## Default project workflow
+
+When the user asks to build a trekking website or integrate a supplied design,
+start with `.agents/skills/trekpress-project/SKILL.md` and `docs/AI-WORKFLOW.md`.
+The intended user experience is clone, describe the site, then let the agent
+provision and implement it. Populate PROJECT-BRIEF.md from the request yourself.
+Use `npm run setup` for an isolated local WordPress environment, implement the
+design/content, run checks and return a verified preview. Do not stop with a plan,
+give the user avoidable admin setup chores, or describe an unimplemented mockup as
+a finished project. For supplied designs read `docs/DESIGN-INTEGRATION.md`.
+System prerequisites, unavailable private design sources and hosting credentials
+can still require user input; state a concrete blocker rather than promising it away.
 
 ## Project Objective
 Build a professional, responsive WordPress trekking and
@@ -92,6 +105,7 @@ All skill paths are relative to this repository:
 
 | Task | Read |
 | --- | --- |
+| Whole website from a description or supplied design | `.agents/skills/trekpress-project/SKILL.md` |
 | Content discovery and trek features | `.agents/skills/trekking-website/SKILL.md` |
 | Template rendering and asset integration | `.agents/skills/wordpress-theme/SKILL.md` |
 | Portable data/admin/plugin changes | `.agents/skills/wordpress-plugin/SKILL.md` |

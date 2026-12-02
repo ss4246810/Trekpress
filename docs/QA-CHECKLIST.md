@@ -12,6 +12,15 @@ Do not mark checks complete from code inspection alone.
 - `npm run package`: plugin/theme ZIPs and SHA-256 manifest.
 - GitHub Actions: PHP 8.0/8.3/8.5 after publishing; local results cover the local runtime only.
 
+## Automated local bootstrap
+
+- From a fresh clone run `npm run setup -- --demo`, then `npm run start`.
+- Verify the returned website URL and log into `/wp-admin/` using the generated
+  credentials in `.cache/local/site.json`.
+- Stop the server and run `python3 tests/local_preview.py` for HTTP/login smoke checks.
+- Rerun setup: credentials, existing page content and a custom active theme survive.
+- The optional demo seed is not duplicated; local email remains intercepted.
+
 ## Disposable WordPress
 
 - Fresh plugin activation, theme activation, core pages and permalink resolution.
