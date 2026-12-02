@@ -1,0 +1,112 @@
+
+# Trekking Website - Project Instructions
+
+## Project Objective
+Build a professional, responsive WordPress trekking and
+travel website.
+
+## Technology Stack
+- WordPress
+- PHP 8+
+- Tailwind CSS
+- JavaScript
+- MySQL
+- Git and GitHub
+
+## Architecture
+
+Use two separate layers:
+
+1. Custom WordPress theme:
+   - Frontend templates
+   - Tailwind styling
+   - Reusable components
+   - Responsive layouts
+
+2. Custom WordPress plugin:
+   - Trek post types
+   - Destination management
+   - Trek itineraries
+   - Departures
+   - Pricing
+   - Booking management
+   - Business logic
+
+## Frontend Standards
+- Mobile-first responsive design.
+- Use Tailwind CSS.
+- Reuse components.
+- Use semantic HTML.
+- Maintain consistent design tokens.
+- Avoid unnecessary JavaScript.
+
+## WordPress Standards
+- Follow WordPress Coding Standards.
+- Use OOP PHP where appropriate.
+- Sanitize input.
+- Escape output.
+- Verify nonces.
+- Check user capabilities.
+- Use WordPress APIs.
+
+## Development Workflow
+1. Inspect existing code first.
+2. Understand existing architecture.
+3. Plan major changes.
+4. Implement features in small steps.
+5. Avoid unrelated modifications.
+6. Test functionality.
+7. Report changed files and test results.
+
+## Important
+Never edit WordPress core.
+Never remove existing functionality without approval.
+Never introduce unnecessary dependencies.
+Never assume a feature is complete without testing.
+
+## TrekPress repository contract
+
+This repository is a reusable starter, not a WordPress document root. Start with
+README.md, PROJECT-BRIEF.md, docs/ARCHITECTURE.md and docs/CONTENT-MODEL.md.
+Existing rules above apply to this extracted framework.
+
+- Theme: `wp-content/themes/trekking-platform-theme/` (display name TrekPress).
+- Plugin: `wp-content/plugins/trekking-platform-core/` (display name TrekPress Core).
+- PHP 8+, WordPress 6.0+, Tailwind 4.2.2 CLI, Node 20+, Python 3.9+.
+- Preserve `trekking_*`, `TREKKING_*`, class names, slugs, metadata and text domains.
+  Client branding changes presentation; it is not a data migration.
+- Use local skills below as applicable. Examples about other workspace projects
+  are historical context; this repo's discovered model takes precedence.
+- Read docs/CUSTOMIZATION.md before overriding templates, especially booking controls.
+- Booking means a pending request, not payment or guaranteed seats. For new
+  transactional work read docs/BOOKING.md and the booking skill first.
+- Do not add core, wp-config.php, credentials, uploads, logs or reference trees to Git.
+- Optional reference revisions live in dev-references/manifest.json; fetch with
+  `npm run references -- <name>`. Reference repositories are read-only context.
+- New company work starts with PROJECT-BRIEF.md. Do not invent operator facts,
+  contact details, review quotes, imagery rights, prices or availability.
+
+## Local skills
+
+All skill paths are relative to this repository:
+
+| Task | Read |
+| --- | --- |
+| Content discovery and trek features | `.agents/skills/trekking-website/SKILL.md` |
+| Template rendering and asset integration | `.agents/skills/wordpress-theme/SKILL.md` |
+| Portable data/admin/plugin changes | `.agents/skills/wordpress-plugin/SKILL.md` |
+| PHP validation and domain logic | `.agents/skills/php-development/SKILL.md` |
+| Tailwind build and responsive implementation | `.agents/skills/tailwind-frontend/SKILL.md` |
+| Visual hierarchy and interaction design | `.agents/skills/travel-ui-design/SKILL.md` |
+| Reservations, pricing and payments | `.agents/skills/trekking-booking/SKILL.md` |
+| Concrete sensitive endpoint/security changes | `.agents/skills/wordpress-security/SKILL.md` |
+| Measured performance work | `.agents/skills/wordpress-performance/SKILL.md` |
+| Requested review | `.agents/skills/wordpress-code-review/SKILL.md` |
+
+## Required verification
+
+Run `npm run build`, `npm run check` and `npm test` after relevant changes;
+run `npm run package` for a deliverable. Commit compiled CSS with source changes.
+For behavior changes, use a disposable WordPress installation and follow
+`docs/QA-CHECKLIST.md`. Report actual runtime/browser checks and unavailable tools.
+Do not claim a running WordPress integration test from syntax tests alone.

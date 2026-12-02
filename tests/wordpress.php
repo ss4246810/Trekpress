@@ -1,0 +1,41 @@
+<?php
+/** Run with WP-CLI eval-file against a disposable local WordPress installation. */
+if (!defined('WP_CLI') || !WP_CLI || wp_get_environment_type() !== 'local' || getenv('TREKPRESS_TESTS') !== '1') {
+    throw new RuntimeException('Requires WP-CLI, WP_ENVIRONMENT_TYPE=local and TREKPRESS_TESTS=1.');
+}
+function trekpress_verify($condition, $message) {
+    if (!$condition) { throw new RuntimeException($message); }
+}
+$created = array();
+try {
+    foreach (array('trek', 'destination', 'departure', 'testimonial', 'trek_faq', 'trek_booking') as $type) {
+        trekpress_verify(post_type_exists($type), 'Missing type: ' . $type);
+    }
+    trekpress_verify(!get_post_type_object('trek_booking')->public, 'Bookings must be nonpublic.');
+    trekpress_verify(!get_post_type_object('trek_booking')->show_in_rest, 'Bookings must be absent from REST.');
+    $trek = wp_insert_post(array('post_type' => 'trek', 'post_status' => 'publish', 'post_title' => 'TrekPress integration fixture'), true);
+    trekpress_verify(!is_wp_error($trek) && $trek > 0, 'Could not create fixture.');
+    $created[] = $trek;
+    update_post_meta($trek, 'trek_display_order', 0);
+    update_post_meta($trek, 'trek_duration', 12);
+    update_post_meta($trek, 'trek_price', '1200.50');
+    update_post_meta($trek, 'trek_itinerary', array(array('day' => 1, 'title' => 'Fixture first day', 'description' => 'Synthetic itinerary.')));
+    trekpress_verify(strpos(trekking_get_trek_duration($trek), '12') !== false, 'Duration helper failed.');
+    trekpress_verify(count(trekking_get_itinerary($trek)) === 1, 'Itinerary helper failed.');
+    trekpress_verify(trekking_get_trek_price($trek, false) === 1200.5, 'Price helper failed.');
+    $card = do_shortcode('[trek_card id="' . $trek . '"]');
+    trekpress_verify(strpos($card, 'TrekPress integration fixture') !== false, 'Card shortcode failed.');
+    trekpress_verify(strpos($card, 'placeholder.svg') !== false, 'Missing image fallback failed.');
+    $list = do_shortcode('[trek_list limit="6"]');
+    trekpress_verify(strpos($list, 'TrekPress integration fixture') !== false, 'List shortcode failed.');
+    $form = do_shortcode('[trek_booking_form trek_id="' . $trek . '"]');
+    trekpress_verify(strpos($form, 'trekking-booking-ajax-form') !== false, 'Booking shortcode failed.');
+    $home = get_option('page_on_front');
+    $blog = get_option('page_for_posts');
+    Trekking_Trek_Pages::create_core_pages();
+    trekpress_verify(get_option('page_on_front') === $home && get_option('page_for_posts') === $blog, 'Repeated activation changed Reading assignments.');
+    trekpress_verify(Trekking_Template_Loader::find_template('single-trek.php') === get_template_directory() . '/single-trek.php', 'Theme override was ignored.');
+    WP_CLI::success('WordPress post types, booking privacy flags, metadata, template tags, list/card/form shortcodes and activation idempotence passed.');
+} finally {
+    foreach ($created as $id) { wp_delete_post($id, true); }
+}

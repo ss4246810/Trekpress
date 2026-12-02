@@ -1,0 +1,26 @@
+# Changelog
+
+## 0.1.0 — 2026-12-02
+
+- Extracted the existing custom plugin and theme into an independent starter;
+  excluded WordPress core, site settings, logs, uploads and archive imagery.
+- Added ten repository-local AI skills, agent instructions, a client brief,
+  content/architecture contracts, setup, customization, QA and handover guides.
+- Pinned six optional source references to the supplied workspace revisions.
+- Added Tailwind 4.2.2 CLI, a lockfile and committed production CSS without Preflight.
+- Added a bounded trek homepage section, skip link, wrapping navigation and system fonts;
+  removed invented footer contact information and external font requests.
+- Fixed child/parent/theme template precedence and booking partial overrides.
+- Kept full plugin detail/archive output as the default theme fallback.
+- Preserved existing homepage/posts-page assignments on activation and handled
+  page creation errors explicitly.
+- Fixed the inherited form payload that omitted the lead traveler, aligned the
+  25-person limit, added public selection/input validation and handled failed inserts.
+- Clarified request-only booking labels and live feedback, supplied missing image
+  placeholders, removed nested main landmarks and corrected unsupported stock schema.
+- Added portable install/check/package/reference commands, targeted regression
+  tests and GitHub Actions for PHP 8.0/8.3/8.5.
+
+Plugin display name: TrekPress Core (0.4.4). Theme: TrekPress (0.6.0).
+Existing storage keys, slugs, classes, constants and text domains are retained.
+See docs/UPSTREAM.md for the baseline commit and inherited limitations.

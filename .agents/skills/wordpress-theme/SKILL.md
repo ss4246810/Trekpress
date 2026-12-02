@@ -1,0 +1,32 @@
+---
+name: wordpress-theme
+description: Create or modify WordPress theme templates, template parts, menus, theme support, and asset integration for trekking sites. Activate for theme rendering and editor integration, not persistent booking business logic.
+---
+
+# WordPress theme development
+
+## Determine the theme architecture
+
+Inspect the active theme and parent/child relationship, `style.css`, `functions.php`, templates, and any `theme.json`. Distinguish a classic PHP theme from a block theme before choosing files. Nearby projects use classic custom themes, including Trek Blank Shell and travel-specific templates; do not assume their names, text domains, or disabled-editor configuration apply to a new project.
+
+## Development rules
+
+- Follow the template hierarchy. Use focused template parts and explicit arguments rather than a growing `functions.php` or templates that depend on undocumented globals. Preserve hooks required by WordPress and plugins, including `wp_head()`, `wp_footer()`, `wp_body_open()`, and body classes.
+- Register menus, image sizes, and theme support on `after_setup_theme`; enqueue assets on the appropriate frontend hook. Resolve parent versus child asset paths deliberately. Avoid direct script/style tags and duplicate framework loads.
+- Keep trip persistence, booking handlers, payment integrations, and portable content registration in an appropriate plugin when implementing new functionality. Do not relocate existing theme-owned data registration as an incidental refactor: assess compatibility and migration separately.
+- Preserve permalink structures, custom fields, post type slugs, widgets, and existing content unless the requested change requires a migration. Do not auto-create published pages on normal frontend requests.
+- Use the main query for archives where possible. Change it with narrowly scoped `pre_get_posts` conditions, accounting for admin requests and query context. For secondary loops, restore post data and provide pagination or a bounded result count.
+- Escape dynamic output by context; allow rich editorial HTML through the intended WordPress content pipeline or a deliberate allowlist. Translate UI strings using the actual theme text domain and translator comments for ambiguous placeholders.
+- Use WordPress attachment APIs for responsive images. Keep heading order, skip navigation, landmarks, and accessible menu behavior intact.
+- Implement frontend styles through mobile-first Tailwind components and the project's build pipeline. Avoid replacing established global styles or importing a second UI framework for one template. Load page-specific assets only where needed.
+- Match supported PHP/WordPress versions and project coding conventions; do not edit core, vendor packages, or a third-party parent theme when a child theme or documented extension point is appropriate.
+
+## Trekking example
+
+To add a trip detail page, first discover the registered trip post type. If it is `trek`, `single-trek.php` can assemble `template-parts/trek/hero.php`, itinerary, inclusions, and a booking summary. If the project uses `information`, keep that contract rather than creating a competing `trek` type. Pass a normalized display model to partials and handle missing altitude or itinerary data without showing invented values.
+
+For a block theme, use its HTML templates, patterns, and supported editor styling rather than adding a classic PHP template that WordPress will not select.
+
+## Completion checks
+
+Verify the affected template with populated, empty, and unavailable content; pagination and 404 behavior where applicable; logged-in admin bar; mobile navigation; and plugin output within the page. Run available PHP lint and frontend build checks. Summarize changed templates and any data assumptions without claiming an unperformed theme activation or deployment.

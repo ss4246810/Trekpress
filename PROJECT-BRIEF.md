@@ -1,0 +1,24 @@
+# Client project brief
+
+Complete this before generating a company website. Leave unknowns explicit.
+
+- Company/site name:
+- Project owner:
+- Domain and local WordPress URL:
+- Audience and primary visitor action:
+- Design references and what to adopt from each:
+- Logo, brand colors and font licenses:
+- Supplied photography and usage rights:
+- Navigation and required pages:
+- Destinations, treks and approved itinerary source:
+- Units (altitude in meters; duration in days/nights):
+- Pricing policy (framework currently estimates in USD):
+- Booking workflow and staff follow-up process:
+- Verified contact information:
+- Languages and accessibility requirements:
+- Integrations (mail, analytics, SEO, optional payment provider):
+- Hosting, PHP/WordPress versions and deployment process:
+- Acceptance criteria and launch date:
+
+Do not invent operator certifications, customer reviews, availability, route
+safety, prices, permits or contact details to fill gaps.

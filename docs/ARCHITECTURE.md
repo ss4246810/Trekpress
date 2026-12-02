@@ -1,0 +1,73 @@
+# Architecture and extension contracts
+
+## Two layers
+
+`trekking-platform-core.php` loads `Trekking_Framework`. It loads its classes,
+registers hooks and activation/deactivation callbacks. The plugin owns persistent
+data; a theme switch must retain treks and booking requests.
+
+| File/module | Responsibility |
+| --- | --- |
+| `includes/class-trek-post-types.php` | Post types, taxonomies, admin columns and destination relationships |
+| `includes/class-trek-meta.php` | Native edit forms, scalar and structured metadata, display-order backfill |
+| `includes/admin/class-trek-relationships.php` | Departure and FAQ relationships |
+| `includes/admin/class-trek-capabilities.php` | Administrator and Trek Manager content permissions |
+| `includes/class-trek-booking.php` | Pricing estimates, pending requests and notification attempts |
+| `includes/class-trek-pages.php` | Activation-time starter pages and empty Reading assignments |
+| `includes/class-trekking-template-tags.php` | Public `trekking_*` rendering/data helpers and caches |
+| `includes/class-trekking-shortcodes.php` | List, card, departure, testimonial and booking output |
+| `includes/class-trekking-template-loader.php` | Theme override selection with plugin fallback |
+| `assets/` | Shared framework component CSS and JS, admin editing assets, demo imagery |
+
+The classic theme owns layout and identity. `header.php` opens the main landmark;
+`footer.php` closes it. Keep `wp_head()`, `wp_footer()`, `wp_body_open()`, the skip
+link and WordPress template hooks intact when redesigning.
+
+## Template resolution
+
+For trek/destination singular and archive requests, and the booking shortcode:
+
+1. Active child theme `trek-templates/<file>.php`.
+2. Active child theme `<file>.php`.
+3. Parent theme `trek-templates/<file>.php`.
+4. Parent theme `<file>.php`.
+5. Plugin `templates/<file>.php`.
+
+For a theme without a child, duplicate directories are searched once. Only the
+five known framework filenames are accepted. Root theme templates initially
+delegate to plugin templates; replace the wrapper with the desired layout.
+The booking form override is a partial: it must not call header/footer.
+
+WordPress template parts and client CSS belong in the theme. Keep form field names,
+IDs, AJAX action names and the selectors consumed by `assets/js/frontend.js` when
+restyling booking controls. Changing those is an interface change, requiring tests.
+
+## CSS and JavaScript
+
+Theme `style.css` holds metadata and existing base styles. Tailwind 4.2.2 is pinned
+in package-lock.json. Edit `assets/src/app.css` and PHP templates, then build
+`assets/css/app.css`. Theme CSS loads after plugin CSS. Preflight is omitted to
+preserve existing plugin form styles. The source scan includes theme PHP/JS and
+plugin template PHP; use complete literal utility names.
+
+The core JS still uses WordPress’s jQuery. New isolated interactions can use native
+JavaScript; don’t add another UI framework without a concrete requirement.
+Theme fonts use the local system stack. Parent and child styles load in order,
+and the theme also renders without the core plugin active.
+
+## Compatibility and lifecycle
+
+Stable identifiers are documented in CONTENT-MODEL.md. Do not perform a global
+`trekking` → `trekpress` replacement. Extend client-only business behavior through
+an optional plugin. Record field migrations and invalidate dependent caches.
+Activation creates default pages, registers types/capabilities and flushes rewrite
+rules. Deactivation flushes rewrites and retains records. There is no automatic
+uninstall deletion policy. The source disables the block editor for its travel
+content types and normal posts; preserve or change that deliberately.
+
+## Structured data
+
+The inherited detail template emits Product schema. Offers are omitted when no
+price exists, and no inventory status is inferred. Output is encoded for an HTML
+script context. Integrations can use `trekking_trek_schema` to replace its array
+or return `false` to disable it when an SEO plugin owns that output.

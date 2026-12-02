@@ -1,0 +1,218 @@
+/*
+Theme Name: TrekPress
+Author: suresh shrestha
+Description: Clean backend-ready WordPress theme shell for the Trekking Platform Core.
+Version: 0.6.0
+Requires at least: 6.0
+Requires PHP: 8.0
+Text Domain: trekking-platform-theme
+*/
+
+/*
+ * 1. Design Tokens Override
+ * Overrides the plugin's variables to apply theme-level branding
+ */
+:root {
+    --trek-primary: #ff6b35;          /* Premium Adventure Sunset Orange */
+    --trek-primary-hover: #e05320;
+    --trek-secondary: #0f172a;        /* Deep Slate Dark */
+    --trek-bg-light: #f8fafc;
+    --trek-bg-card: #ffffff;
+    --trek-text-main: #475569;
+    --trek-text-dark: #0f172a;
+    --trek-text-muted: #94a3b8;
+    --trek-border: #e2e8f0;
+    --trek-border-focus: #ff6b35;
+    --trek-radius: 16px;
+    --trek-radius-sm: 8px;
+}
+
+/*
+ * 2. Global Styles & Typography Reset
+ */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--trek-text-main);
+    background-color: var(--trek-bg-light);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: var(--trek-primary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--trek-primary-hover);
+}
+
+/*
+ * 3. Premium Header & Navbar Layout
+ */
+.site-header {
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--trek-border);
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+    position: relative;
+    z-index: 101;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.site-branding {
+    display: flex;
+    align-items: center;
+}
+
+.site-logo {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--trek-secondary);
+}
+
+.site-logo span {
+    color: var(--trek-primary);
+}
+
+.main-navigation ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 24px;
+}
+
+.main-navigation li a {
+    color: var(--trek-text-dark);
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 8px 0;
+    position: relative;
+}
+
+.main-navigation li a:hover {
+    color: var(--trek-primary);
+}
+
+/*
+ * 4. General Content Layouts
+ */
+.site-main {
+    padding: 40px 0 80px;
+}
+
+.page-header {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.page-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--trek-text-dark);
+    margin-bottom: 10px;
+}
+
+/*
+ * 5. Premium Footer Layout
+ */
+.site-footer {
+    background-color: var(--trek-secondary);
+    color: #94a3b8;
+    padding: 60px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+    .footer-container {
+        grid-template-columns: 2fr 1fr 1fr;
+    }
+}
+
+.footer-widget-title {
+    font-family: 'Outfit', sans-serif;
+    color: #ffffff;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.footer-logo {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 15px;
+}
+
+.footer-logo span {
+    color: var(--trek-primary);
+}
+
+.footer-text {
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.footer-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-nav a {
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+
+.footer-nav a:hover {
+    color: #ffffff;
+}
+
+.site-info {
+    max-width: 1200px;
+    margin: 40px auto 0;
+    padding: 30px 20px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+    .site-info {
+        flex-direction: row;
+    }
+}

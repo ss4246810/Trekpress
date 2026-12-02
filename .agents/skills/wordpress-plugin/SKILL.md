@@ -1,0 +1,34 @@
+---
+name: wordpress-plugin
+description: Build or extend WordPress plugins for portable trek content, administration, integrations, REST endpoints, or shortcodes. Activate when functionality should survive a theme change; use booking-specific guidance for reservation and payment invariants.
+---
+
+# WordPress plugin development
+
+## Establish ownership
+
+Inspect existing plugin headers, namespaces or prefixes, autoloading, hooks, data ownership, and integration points. Prefer extending the current plugin through its supported APIs over building a parallel feature. Workspace travel projects include custom payment and authentication plugins; their presence alone does not authorize editing or replacing them.
+
+## Architecture and lifecycle
+
+- Keep the main plugin file a small bootstrap with valid plugin metadata and an `ABSPATH` guard. Declare compatible PHP and WordPress requirements based on the actual supported environment, not an assumed latest runtime.
+- Namespace classes or consistently prefix global functions, options, hooks, capabilities, REST namespaces, and database tables. Use small cohesive modules; avoid a dependency injection framework or Composer package unless its benefit warrants the operational cost.
+- Register persistent trip post types, taxonomies, and typed metadata on the correct hooks. Set visibility, REST exposure, sanitization, and authorization intentionally. Do not expose traveler records as public posts or public REST fields.
+- Activation may install versioned schema and register rewrite structures before flushing rules. Never flush rewrite rules on every request. Updates need an explicit idempotent migration path because activation hooks do not run for every upgrade.
+- Deactivation should unschedule owned jobs and release temporary resources without deleting bookings. Uninstall is a separate, explicitly defined data-retention choice; guard `uninstall.php` and do not silently delete business records.
+- Reuse WordPress options, metadata, HTTP, scheduling, and database APIs. Choose custom tables only for demonstrated query, integrity, or scale needs, and add keys and migrations that support those needs. Check API failures with `WP_Error` handling.
+
+## Interfaces and coding rules
+
+- Define REST argument schemas and a `permission_callback` for every route. A public route may explicitly allow anonymous access only when its entire response and action are intended to be public. Private operations need capabilities and object-level authorization.
+- Administrative writes require capability checks and CSRF protection. Public forms need validation and appropriate abuse controls; a nonce alone is not authorization or reliable anonymous rate limiting.
+- Keep shortcode and dynamic render callbacks composable: return their markup, escape values at output, and avoid modifying global query state. Enqueue frontend assets only when relevant and use Tailwind with mobile-first markup for public-facing components.
+- Store provider secrets outside committed source, bound remote-call timeouts, and avoid logging credentials or personal records. Do not couple a provider's availability to every frontend request.
+
+## Trekking example
+
+A “Trek Departures” plugin can own departure records and expose a public read endpoint containing date, published price, currency, and availability label. Administrative seat adjustments use a separate protected route. Its theme-facing render callback returns a responsive departure list; reservation creation must revalidate availability server-side rather than trusting that public response.
+
+## Verification
+
+Exercise first activation, an upgrade from the previous schema, repeated migration execution, deactivation/reactivation, and relevant failure paths in a disposable environment. Check endpoint access as anonymous, low-privilege, and authorized users. Use existing integration tests and lint tools; do not perform destructive lifecycle tests on live records.

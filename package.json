@@ -1,0 +1,21 @@
+{
+  "name": "trekpress",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reusable WordPress trekking framework with AI development guidance",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tailwindcss -i ./wp-content/themes/trekking-platform-theme/assets/src/app.css -o ./wp-content/themes/trekking-platform-theme/assets/css/app.css --minify",
+    "dev": "tailwindcss -i ./wp-content/themes/trekking-platform-theme/assets/src/app.css -o ./wp-content/themes/trekking-platform-theme/assets/css/app.css --watch",
+    "check": "python3 scripts/check.py",
+    "test": "php tests/template-loader.php && php tests/pages.php && php tests/booking.php",
+    "package": "python3 scripts/package.py",
+    "references": "python3 scripts/references.py"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.2.2",
+    "tailwindcss": "4.2.2"
+  }
+}

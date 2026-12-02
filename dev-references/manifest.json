@@ -1,0 +1,32 @@
+[
+  {
+    "name": "WordPress-Coding-Standards",
+    "url": "https://github.com/WordPress/WordPress-Coding-Standards.git",
+    "commit": "2e453c5a47b02bf249ca88de45faaa5e27de77bb"
+  },
+  {
+    "name": "_tw",
+    "url": "https://github.com/gregsullivan/_tw.git",
+    "commit": "4b09a3feb17539df89d3460b7694ec0b87fae7a6"
+  },
+  {
+    "name": "alpine",
+    "url": "https://github.com/alpinejs/alpine.git",
+    "commit": "5e024b4aa33a39cbbc3cafbf5d52cf2e3be2d040"
+  },
+  {
+    "name": "lucide",
+    "url": "https://github.com/lucide-icons/lucide.git",
+    "commit": "7541cdc742308767a270f9e3741d2f9d2a0661da"
+  },
+  {
+    "name": "tailwindcss",
+    "url": "https://github.com/tailwindlabs/tailwindcss.git",
+    "commit": "f95406ebb8d9c53d377e0ebb5467c318704c93cf"
+  },
+  {
+    "name": "wp-cli",
+    "url": "https://github.com/wp-cli/wp-cli.git",
+    "commit": "bdbe42901c7f9f2ba9be048c8b8506426de4ec33"
+  }
+]
