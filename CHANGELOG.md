@@ -1,5 +1,14 @@
 # Changelog
 
+## Client Git onboarding — 2026-12-02
+
+- Added automatic baseline exclusions and a one-time client question for extra
+  local-only files, repository destination and commit/push preferences.
+- Added guidance to preserve required assets, review staged files, honor existing
+  authorization and distinguish client repositories from inherited framework origin.
+- Extended dependency/cache exclusions to nested theme builds while retaining
+  required generated CSS and source/lockfiles.
+
 ## Design fidelity and performance workflow — 2026-12-02
 
 - Made performance defaults part of every agent website build: required licensed

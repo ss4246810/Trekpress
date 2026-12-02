@@ -10,12 +10,25 @@ description: Build a complete trekking website from a company description or int
 Read `AGENTS.md`, the user request, `PROJECT-BRIEF.md` and `docs/AI-WORKFLOW.md`.
 Record supplied requirements in the brief yourself; a blank brief is not a reason
 to stop. Inspect the source before choosing new-build or design-integration work.
-Ask only for missing information that actually blocks the requested outcome.
+Ask for blocking information and the Git/review choices required below; continue
+independent implementation while optional answers are pending.
 Use clearly identified placeholders for absent company content; do not invent
 operator facts, testimonials, credentials, prices or availability.
 Record review mode and the discovered page/section inventory in
 `PROJECT-PROGRESS.md`. Supplied designs default to section review checkpoints;
 honor an explicit user request for autonomous delivery instead of waiting.
+
+## Establish client Git preferences
+
+Read `docs/GIT-WORKFLOW.md`. Inspect Git status/remotes and existing .gitignore
+before changing them. Automatically exclude standard generated/private files;
+ask once which additional files should remain local and which destination repo
+and commit/push behavior the client wants, unless already established. Show
+concrete proposed exclusions so the client need not write ignore patterns.
+Continue local work while these answers are pending. Keep unreviewed private
+inputs unstaged and do not publish until the destination and scope are authorized.
+Reuse prior answers/authorization; autonomous visual delivery does not choose a
+remote or authorize publication by itself. Record decisions in PROJECT-BRIEF.md.
 
 ## Establish a working preview
 
@@ -75,6 +88,10 @@ when continued styling work needs a watcher. Verify the URL actually responds.
 
 Return the preview/admin URLs, local login location (`.cache/local/site.json`),
 implemented pages, verification and any material gaps. Keep credentials out of Git.
+Before an authorized commit/push, inspect staged files/diffs, confirm required
+assets remain included and verify the actual push destination and branch. Report
+the commit and push status honestly. Do not send client code to framework upstream
+merely because that remote was inherited by the clone.
 Continue through implementation subject to the selected review checkpoints; a plan
 or static mockup alone is not completion. Recheck approved sections when shared
 fonts, tokens or components change their appearance, then check the assembled page.

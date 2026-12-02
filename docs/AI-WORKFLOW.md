@@ -18,6 +18,13 @@ presenting it to the client and waiting for approval of the next dependent secti
 An explicit autonomous-delivery request overrides that wait while retaining
 self-checks and progress updates. Users do not need to repeat either preference.
 
+Inspect Git status/remotes and apply GIT-WORKFLOW.md. Ask once about additional
+local-only files and the client's repository/commit/push preference if not supplied.
+Explain the proposed exclusions; the user does not have to edit .gitignore or
+write Git commands. Record answers in the brief and continue local website work
+while Git choices are pending. Never infer a client push destination from the
+framework clone's origin, and never ask again for authorization already established.
+
 ## 2. Provision local WordPress
 
 ```sh
@@ -106,6 +113,9 @@ Return working URLs, local login location, implemented features and actual check
 For publishing, obtain the user's target and appropriate credentials, use staging,
 remove sample content, use a real production database and verify real email delivery.
 The local preview does not automatically deploy or configure domains/payments.
+For authorized source publication, review the staged diff and file list, verify
+the destination and branch, then report the actual commit/push result. Git
+publication and website hosting deployment are separate actions.
 
 ## An existing WordPress installation
 

@@ -1,11 +1,14 @@
 # Client project brief
 
 The AI agent fills this from the user’s description and supplied assets. Users
-do not need to complete it manually. Record unknowns explicitly and ask only
-when missing information blocks the requested result.
+do not need to complete it manually. Record unknowns explicitly. Ask for blocking
+details and the workflow's Git/review choices, while continuing independent work.
 
 - Company/site name:
 - Project owner:
+- Git destination repository/owner and branch (or keep local):
+- Git publication preference and established commit/push authorization:
+- Additional files/folders the client wants kept local; inclusion exceptions:
 - Domain and local WordPress URL:
 - Audience and primary visitor action:
 - Design references and what to adopt from each:

@@ -49,6 +49,19 @@ The agent does the setup and development. You review the preview and ask for
 changes in ordinary language: “make the homepage more minimal,” “change the brand
 to blue,” or “use these supplied trek details.”
 
+## The agent also handles Git setup
+
+The agent automatically excludes standard generated/private files, then asks once
+which extra files should stay local and which repository should hold your project.
+You can choose local-only work, an existing repository, or request a new one.
+It also records whether you want local commits or authorized pushes, so you do not
+have to write Git commands or keep repeating your preference.
+
+Your cloned TrekPress remote is not automatically the destination for a client
+website. Before committing/pushing, the agent reviews the file list, protects
+private inputs, keeps required assets and verifies the destination. Local website
+work can continue while you decide. See [the Git workflow](docs/GIT-WORKFLOW.md).
+
 ## Already have a design or custom theme?
 
 Put your files in `design-reference/`, attach them to the agent, or give it an
@@ -123,6 +136,7 @@ separate prompt. Performance results must be measured, not guessed.
 | Adapt your supplied design/theme to TrekPress records and forms | AI agent |
 | Build, compare and present each supplied-design section | AI agent |
 | Obtain required licensed fonts and manage CSS/image loading | AI agent |
+| Maintain ignore rules and connect the agreed project repository | AI agent |
 | Run code checks, tests and available browser checks | AI agent using repo tools |
 | Review the design and approve company facts/content | You |
 
@@ -169,6 +183,7 @@ and inherited demo-image rights must be confirmed before public redistribution.
 - [Integrate a supplied design or theme](docs/DESIGN-INTEGRATION.md)
 - [Performance, fonts and generated CSS](docs/PERFORMANCE.md)
 - [Section progress and review record](PROJECT-PROGRESS.md)
+- [Git setup, exclusions and publication](docs/GIT-WORKFLOW.md)
 - [Architecture and template contracts](docs/ARCHITECTURE.md)
 - [Content model and available helpers](docs/CONTENT-MODEL.md)
 - [Customization](docs/CUSTOMIZATION.md) · [QA checklist](docs/QA-CHECKLIST.md)

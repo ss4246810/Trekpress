@@ -33,6 +33,20 @@ If the user requests uninterrupted/autonomous delivery, self-review each section
 share progress and continue without waiting; record client review as pending.
 These checkpoints apply to website implementation, not repository documentation edits.
 
+## Client project Git setup
+
+For a client website build, follow `docs/GIT-WORKFLOW.md`. Inspect the existing
+repository and ignore rules, apply standard generated/private-file exclusions,
+then ask once about additional files to keep local and the client's destination
+repository/publishing preference when those answers are not already supplied.
+The cloned TrekPress remote is framework provenance, not automatically the
+destination for a client's website. Continue local implementation while optional
+Git decisions are pending; do not push to an unconfirmed destination. Honor
+existing authorization for the same repository instead of repeatedly asking.
+Keep source, lockfiles, licensed required assets and required compiled CSS tracked.
+Review the staged file list/diff before commits and verify the remote before pushes.
+Framework maintenance retains the established repository and authorization.
+
 ## Project Objective
 Build a professional, responsive WordPress trekking and
 travel website.

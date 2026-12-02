@@ -1,6 +1,7 @@
 # Client delivery record
 
 - Client / domain / repository:
+- Git branch / delivered commit / push status / agreed local-only exclusions:
 - TrekPress version / commit:
 - WordPress / PHP / database versions:
 - Theme and optional child theme:
