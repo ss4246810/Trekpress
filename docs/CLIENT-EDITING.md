@@ -20,6 +20,11 @@ not self-review, admin verification or concise progress updates.
 
 ## Map the editor before writing section markup
 
+Use PAGE-TEMPLATES.md to keep each designed page's template entry and WordPress
+record connected. The agent normally creates/assigns them, verifies the route and
+explains the actual Pages → Template → save steps so clients can manage pages
+themselves. Preserve special homepage/posts/archive routing and existing content.
+
 Read BACKEND-DECISIONS.md to choose the data model and implementation for each
 missing feature. The starter does not complete every client's backend. The agent
 may extend it, add genuinely new CPTs or a focused plugin, or configure a necessary

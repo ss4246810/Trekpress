@@ -8,6 +8,7 @@
 - Design/content approval:
 - Staff roles and training:
 - ADMIN-GUIDE.md with actual section/content/layout editing paths and save actions:
+- Page IDs/URLs/template files and names, assignment/routing and client creation steps:
 - Saved-edit, public-output and staff-access verification; remaining editing gaps:
 - Added backend models/plugins, rationale, versions and migration/retention notes:
 - Per-dynamic-feature acceptance results/evidence and failed or unverified cases:

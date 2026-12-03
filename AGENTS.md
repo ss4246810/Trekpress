@@ -81,6 +81,19 @@ where the client edits its content (actual admin path/field), how to save, what 
 verified and any limitation, alongside the preview/review request. Routine tool
 updates need not repeat the manual. Never claim an untested control is working.
 
+## Page files and template assignments
+
+Read docs/PAGE-TEMPLATES.md for both build paths. Give every designed editorial
+page its own template entry file in the active theme, with shared template parts
+for reusable sections. Create/reuse its WordPress Page, assign the appropriate
+named template and connect real menu links; verify the actual public route.
+Explain to the client how to create/edit that page, select its named template and
+save, with exact names/paths in ADMIN-GUIDE.md. Normally perform setup for them;
+if they request manual setup, give the exact steps rather than creating duplicates.
+Respect front-page/posts-index/CPT routing and block-theme conventions. A file or
+template metadata assignment alone is not a verified working page. Record the
+page ID, URL, file, displayed template name and tests in PROJECT-PROGRESS.md.
+
 ## Complete the backend required by the project
 
 TrekPress Core is a starting point, not a complete backend for every client.

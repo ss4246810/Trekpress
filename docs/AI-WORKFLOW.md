@@ -116,6 +116,14 @@ process facility, or tell the user the exact start command if one is unavailable
 
 ## 3. Implement and populate
 
+Read docs/PAGE-TEMPLATES.md. Give each designed editorial page a dedicated entry
+file, create/reuse its WordPress Page, assign the actual template and configure
+navigation. Record the page/URL/file/template-name map in PROJECT-PROGRESS.md.
+Verify editor discovery, saved assignment and the public route, including special
+homepage/posts/CPT rules. Explain exact page creation/template-selection/save
+steps in ADMIN-GUIDE.md and page review updates; automate setup unless manual
+setup was requested or access is unavailable. Do not create duplicate pages.
+
 Read docs/CLIENT-EDITING.md, docs/CUSTOMIZATION.md and docs/CONTENT-MODEL.md.
 Read docs/BACKEND-DECISIONS.md for every missing backend feature. Choose the model
 and code owner from the actual requirement; extend the starter or add a genuinely

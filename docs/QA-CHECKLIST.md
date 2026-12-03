@@ -38,6 +38,14 @@ Do not mark checks complete from code inspection alone.
 
 ## Client editing and section completion
 
+- PAGE-TEMPLATES.md: each designed editorial page has its dedicated entry file,
+  actual WordPress Page, valid template assignment/routing and real navigation link.
+  Verify template discovery/save/reload, rendered route and content edits; reruns
+  preserve pages and assignments. Check front-page, posts-index and CPT exceptions.
+- Record the actual page ID/URL/file/displayed template name in PROJECT-PROGRESS.md
+  and explain create/edit/select-template/save steps in ADMIN-GUIDE.md. Do not
+  mistake an example file path or saved metadata for a verified public page.
+
 - Apply BACKEND-DECISIONS.md to each backend gap; record the chosen model/code
   owner and rationale. New CPTs/plugins are allowed where requirements justify
   them; do not duplicate an existing TrekPress model or uncritically add dependencies.

@@ -44,6 +44,19 @@ details and trek records remain when themes change.
 
 ## Project-specific sections
 
+### Create a page and select its layout
+
+The agent records each implemented page's title/slug and exact template name here.
+For a classic named template: Pages → Add New (or edit the existing page) → page
+settings → Template → choose the documented name → Publish/Update. Some editors
+show Template under Page Attributes. Use View Page to check the result and add it
+under Appearance → Menus when needed. Avoid creating a duplicate of a page the
+agent has already configured. Block themes can use different template controls.
+
+The Homepage and Posts page are assigned under Settings → Reading and can follow
+special routing rather than their selected page template. The agent must document
+the actual route for this project; see docs/PAGE-TEMPLATES.md.
+
 The agent replaces this row with an entry for every implemented section, including
 hero text/images/buttons, repeatable rows and agreed visibility/order/layout choices.
 

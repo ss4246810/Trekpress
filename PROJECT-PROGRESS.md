@@ -14,6 +14,16 @@ Keep credentials, personal records and private source exports out of this file.
 - Current section and next action:
 - Missing reference information or agreed deviations:
 
+## Page and template map
+
+| Page ID / title | URL / slug | Template entry file / displayed name | Assignment or special routing | Admin create/edit/select/save steps | Actual route / saved-edit evidence |
+| --- | --- | --- | --- | --- | --- |
+| Agent inventories each requested page | To verify | To implement/discover | To verify | To document | Not tested |
+
+Use docs/PAGE-TEMPLATES.md. Keep distinct editorial page entry files and shared
+components. Record actual homepage/posts/CPT routing rather than assuming a
+template dropdown controls every URL. A source file is not a WordPress Page.
+
 ## Section progress
 
 | Page / section | Reference | Status | Preview / comparison evidence | Remaining differences | Client decision |

@@ -164,6 +164,24 @@ and staff access for your project. Classic and block themes can have different
 editing screens. See [the editing workflow](docs/CLIENT-EDITING.md) for what the
 agent must implement and verify. The starter does not prebuild every custom design's editor.
 
+## Each designed page has its own template
+
+For both build paths, the agent gives each designed page a dedicated layout entry
+file and connects it to an actual WordPress page. Shared headers, footers and
+sections stay reusable. For example, an About page can use
+`page-templates/template-about.php`, shown in admin as **About Us**.
+
+The agent normally creates/reuses the page, assigns the template and adds its menu
+link for you. It then explains how you can do the same manually:
+
+**Pages → Add New/Edit → Template → About Us → Publish/Update → View Page.**
+
+It records the actual page titles, template names and editing steps in ADMIN-GUIDE.md
+and verifies that each public URL uses the intended layout. Homepage, blog and trek
+archives have special WordPress routing that the agent must handle correctly.
+These are project build requirements; example About/Contact templates are not all
+prebuilt in the starter. See [page files and assignments](docs/PAGE-TEMPLATES.md).
+
 ## The agent completes missing backend features
 
 TrekPress Core is a starting foundation. It does not already contain every feature

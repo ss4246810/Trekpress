@@ -26,6 +26,12 @@ link and WordPress template hooks intact when redesigning.
 
 ## Template resolution
 
+For designed editorial Pages, follow PAGE-TEMPLATES.md: a dedicated page layout
+entry, a real WordPress page record and verified assignment/routing. Keep reusable
+sections shared. Explain native template selection and maintain the page/template
+map. The homepage/posts-index hierarchy can override a selected page template.
+The trek/destination loader below remains a separate content-type contract.
+
 For trek/destination singular and archive requests, and the booking shortcode:
 
 1. Active child theme `trek-templates/<file>.php`.

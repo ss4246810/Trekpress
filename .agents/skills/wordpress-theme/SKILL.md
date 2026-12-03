@@ -29,6 +29,14 @@ For a block theme, use its HTML templates, patterns, and supported editor stylin
 
 ## Client editing
 
+For website builds read docs/PAGE-TEMPLATES.md. Give each designed editorial page
+a dedicated template entry and shared reusable parts. Create/reuse its WordPress
+Page and assign the named template; verify discovery, saved assignment, actual URL,
+content updates and navigation. Preserve existing records/URLs and handle homepage,
+posts-index, CPT and block-theme routing explicitly. Maintain the page/template
+map in PROJECT-PROGRESS.md. Explain the actual Pages → Template selection/save
+steps in ADMIN-GUIDE.md and the page's review update, even when setup was automated.
+
 For website builds read docs/CLIENT-EDITING.md. Native menus and Site Identity own
 shared navigation/branding. Use the active theme's supported page/block fields
 and constrained appearance controls for editable sections and layout choices;

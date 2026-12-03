@@ -57,6 +57,13 @@ to fetch or read every reference before implementation.
 
 ## Implement the project
 
+Read docs/PAGE-TEMPLATES.md. Plan a dedicated entry template for each designed
+editorial page, create/reuse its WordPress record, assign its named template and
+connect navigation. Preserve special homepage/posts/archive routing. Record the
+page/file/URL/assignment map and verify actual rendering and saved edits. Tell the
+client the exact create/edit/template-selection/save steps for each page; perform
+the setup yourself unless manual setup was requested or access is unavailable.
+
 Read `docs/BACKEND-DECISIONS.md`, `docs/CLIENT-EDITING.md`, `docs/PERFORMANCE.md`
 and the performance skill for every website build. Implement each section with its admin editing controls,
 verify saved edits on the public page and maintain ADMIN-GUIDE.md. Reuse existing

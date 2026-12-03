@@ -139,3 +139,17 @@ This change updates agent instructions and documentation; it does not implement
 an unspecified client feature or certify future architectural decisions. Each
 client build must implement its missing backend and execute the feature-specific
 tests before claiming completion. No new model-driven client build was run here.
+
+## Per-page files and template assignment — 2026-12-03
+
+- Added PAGE-TEMPLATES.md and shared project/theme instructions for dedicated
+  editorial page entry files, real WordPress records, verified assignments and
+  client-facing creation/template-selection/save guidance.
+- Recorded homepage/posts-index/CPT and block-theme routing exceptions; inspected
+  the starter's existing front-page.php, named page wrappers and activation pages.
+- Repository checks, existing PHP regressions, fifteen Python tests and both
+  edited skill validators passed; the diff passed whitespace checks.
+
+This update changes instructions and documentation, not the starter's PHP routing
+or a client's pages. Example About/Contact/Booking files must be implemented for
+the requested project; no new client page or template assignment is claimed here.
