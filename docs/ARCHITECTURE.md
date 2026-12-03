@@ -58,6 +58,13 @@ and the theme also renders without the core plugin active.
 
 ## Compatibility and lifecycle
 
+This starter is not the entire backend for every project. Use BACKEND-DECISIONS.md
+to choose appropriate native data/editor facilities, extend Core, add a focused
+project plugin/new entity or integrate a justified dependency. CPT is a data model;
+a plugin may own that CPT and its metadata/services. Preserve existing contracts
+while implementing missing requirements. Document new models and migrations in
+the client project's CONTENT-MODEL.md and verify every dynamic feature separately.
+
 Stable identifiers are documented in CONTENT-MODEL.md. Do not perform a global
 `trekking` → `trekpress` replacement. Extend client-only business behavior through
 an optional plugin. Record field migrations and invalidate dependent caches.

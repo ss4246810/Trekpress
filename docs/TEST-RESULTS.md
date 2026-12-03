@@ -124,3 +124,18 @@ theme or complete new client design was integrated in this change. Design-specif
 editors, visual/responsive comparisons and each client's staff roles still need
 implementation and verification under CLIENT-EDITING.md. No universal visual match
 or production security/performance certification is claimed.
+
+## Requirement-driven backend choices and feature testing — 2026-12-03
+
+- Added BACKEND-DECISIONS.md and routed shared instructions/project/plugin skills
+  through it. It distinguishes data-model choices from plugin ownership and permits
+  genuinely missing backend capabilities while preserving existing contracts.
+- Added backend decision and per-feature expected/observed test records to the
+  progress template, plus matching editing, QA, handover and README requirements.
+- Repository checks, existing PHP regressions and fifteen Python tests passed.
+  The two edited skills passed validation and the diff passed whitespace checks.
+
+This change updates agent instructions and documentation; it does not implement
+an unspecified client feature or certify future architectural decisions. Each
+client build must implement its missing backend and execute the feature-specific
+tests before claiming completion. No new model-driven client build was run here.

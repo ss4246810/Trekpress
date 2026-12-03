@@ -57,11 +57,20 @@ to fetch or read every reference before implementation.
 
 ## Implement the project
 
-Read `docs/CLIENT-EDITING.md`, `docs/PERFORMANCE.md` and the performance skill for
-every website build. Implement each section with its admin editing controls,
+Read `docs/BACKEND-DECISIONS.md`, `docs/CLIENT-EDITING.md`, `docs/PERFORMANCE.md`
+and the performance skill for every website build. Implement each section with its admin editing controls,
 verify saved edits on the public page and maintain ADMIN-GUIDE.md. Reuse existing
 WordPress/plugin editors and extend them for concrete gaps; add another plugin
 only when needed and after checking compatibility, licensing and performance.
+TrekPress Core may not cover the requested backend. Choose and implement the
+appropriate model and code owner for each gap: page fields/blocks, metadata,
+options, taxonomy, genuinely new CPT, plugin extension/project plugin or a suitable
+integration. A CPT belongs in a plugin when its data must survive theme changes.
+Read the plugin skill for backend implementation and the booking skill for any
+payment/inventory work; preserve their lifecycle and transactional requirements.
+Do not ask the client to make routine technical choices. Record material decisions
+and per-feature acceptance checks in PROJECT-PROGRESS.md. Test every dynamic
+feature, not just the bundled baseline; incomplete tests mean incomplete delivery.
 Routine client content must not require code changes or a CSS rebuild. Resolve
 shared fonts/assets before visual comparisons; obtain only required licensed font
 files, serve them locally and keep CSS source-driven and compiled. Measure resource

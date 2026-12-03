@@ -20,6 +20,12 @@ not self-review, admin verification or concise progress updates.
 
 ## Map the editor before writing section markup
 
+Read BACKEND-DECISIONS.md to choose the data model and implementation for each
+missing feature. The starter does not complete every client's backend. The agent
+may extend it, add genuinely new CPTs or a focused plugin, or configure a necessary
+existing/third-party integration. Test every dynamic feature using that guide;
+an existing field/plugin or a successful build is not proof the feature works.
+
 Inventory existing plugins, fields, menus, options, theme support and editor tools.
 Create an editing map in ADMIN-GUIDE.md. For every client-owned heading, paragraph,
 image/alt text, link/button, contact, repeatable card, record relationship and

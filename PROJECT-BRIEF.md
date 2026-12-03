@@ -20,6 +20,7 @@ details and the workflow's Git/review choices, while continuing independent work
 - Supplied photography and usage rights:
 - Navigation and required pages:
 - Staff editing roles, existing editors/plugins and required section/layout controls:
+- Dynamic feature requirements and existing backend gaps (agent records choices/tests in PROJECT-PROGRESS.md):
 - Destinations, treks and approved itinerary source:
 - Units (altitude in meters; duration in days/nights):
 - Pricing policy (framework currently estimates in USD):

@@ -11,6 +11,14 @@ Inspect existing plugin headers, namespaces or prefixes, autoloading, hooks, dat
 
 ## Architecture and lifecycle
 
+For website builds or missing backend features, read docs/BACKEND-DECISIONS.md.
+The starter is extensible, not a closed feature list. Select the right model before
+choosing an implementation: a plugin may own CPTs, metadata, taxonomies, settings
+and services together. Add a genuine missing entity or focused project plugin
+when warranted; preserve existing contracts instead of duplicating trek records.
+Record the requirement/gap, choice, rationale and acceptance tests in the project
+progress record. Make ordinary technical choices without burdening the client.
+
 - Keep the main plugin file a small bootstrap with valid plugin metadata and an `ABSPATH` guard. Declare compatible PHP and WordPress requirements based on the actual supported environment, not an assumed latest runtime.
 - Namespace classes or consistently prefix global functions, options, hooks, capabilities, REST namespaces, and database tables. Use small cohesive modules; avoid a dependency injection framework or Composer package unless its benefit warrants the operational cost.
 - Register persistent trip post types, taxonomies, and typed metadata on the correct hooks. Set visibility, REST exposure, sanitization, and authorization intentionally. Do not expose traveler records as public posts or public REST fields.
@@ -39,5 +47,12 @@ or protected metadata saves; preserve existing values and verify staff access.
 Save/reload/verify rendered changes and document exact admin paths in ADMIN-GUIDE.md.
 
 ## Verification
+
+Every new/changed dynamic feature needs relevant save/reload/public-output,
+input/relationship, access and lifecycle checks from BACKEND-DECISIONS.md. Add
+focused automated coverage for new domain logic, permissions, endpoints and
+migrations. Record expected/observed results and actual evidence per feature;
+baseline syntax/tests do not establish that a new feature works. Untested or
+failed features remain incomplete and must be reported as such.
 
 Exercise first activation, an upgrade from the previous schema, repeated migration execution, deactivation/reactivation, and relevant failure paths in a disposable environment. Check endpoint access as anonymous, low-privilege, and authorized users. Use existing integration tests and lint tools; do not perform destructive lifecycle tests on live records.

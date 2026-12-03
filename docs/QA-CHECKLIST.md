@@ -38,6 +38,19 @@ Do not mark checks complete from code inspection alone.
 
 ## Client editing and section completion
 
+- Apply BACKEND-DECISIONS.md to each backend gap; record the chosen model/code
+  owner and rationale. New CPTs/plugins are allowed where requirements justify
+  them; do not duplicate an existing TrekPress model or uncritically add dependencies.
+- Every dynamic feature has acceptance cases and actual expected/observed results
+  in PROJECT-PROGRESS.md: persistence/CRUD as offered, inputs and relationships,
+  role/anonymous access and write protection, public/layout/query/cache behavior,
+  and lifecycle/migrations where relevant. Explain checks that do not apply.
+- New logic, endpoints, permissions and migrations have focused automated coverage
+  in the project's checks/CI. Verify actual editor/public behavior too. A passing
+  generic baseline or syntax check does not prove a new dynamic feature.
+- Failed, blocked or unrun feature checks keep that feature incomplete; report the
+  evidence and blocker honestly. Autonomous mode retains all verification.
+
 - Both new builds and supplied designs follow CLIENT-EDITING.md section reviews;
   autonomous delivery keeps self-checks and editing guidance without waiting.
 - Every routine client-owned text/image/link/record and agreed layout option has

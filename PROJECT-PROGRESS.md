@@ -39,6 +39,28 @@ A section is unfinished until its routine content and agreed layout choices have
 usable editors and verified saved output. Keep the client-facing paths and short
 instructions in ADMIN-GUIDE.md. Do not put passwords or real traveler data here.
 
+## Backend decisions
+
+The agent inventories actual gaps; the starter's existing features are not a
+limit on the client's backend. Use docs/BACKEND-DECISIONS.md. Keep one source for
+each piece of data and preserve existing records/contracts.
+
+| Requirement / backend gap | Chosen model / implementation owner | Why it fits / alternatives considered | Admin path / dependency version if used | Migration / access / retention notes |
+| --- | --- | --- | --- | --- |
+| Agent records each material feature decision | To decide | To inspect | To verify | To verify |
+
+## Tests for every dynamic feature
+
+| Feature / section | Acceptance case / expected behavior | Actual command or UI steps / environment | Observed result / evidence | Status / remaining gaps |
+| --- | --- | --- | --- | --- |
+| Agent adds cases for each dynamic feature | Save/reload/public output plus relevant validation, relationships, access, query and lifecycle cases | Not run | No evidence yet | Incomplete |
+
+Record relevant success, error and boundary cases separately. Shared sources need
+checks at all intended rendered locations. Explain inapplicable checks explicitly.
+Use passed, failed, not run or blocked accurately; failed/unverified features are
+incomplete. Baseline test success does not replace feature-specific verification.
+Keep private evidence under .cache/ and include no real traveler data or secrets.
+
 ## Performance evidence
 
 | Page / viewport / conditions | Initial measurement | Current measurement | Evidence / remaining work |

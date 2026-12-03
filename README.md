@@ -164,6 +164,27 @@ and staff access for your project. Classic and block themes can have different
 editing screens. See [the editing workflow](docs/CLIENT-EDITING.md) for what the
 agent must implement and verify. The starter does not prebuild every custom design's editor.
 
+## The agent completes missing backend features
+
+TrekPress Core is a starting foundation. It does not already contain every feature
+your business might need. The agent must inspect your requirements and choose a
+suitable approach rather than leaving sections as static mockups.
+
+For example, a hero headline may use page fields; independently managed guides may
+need a custom post type (CPT); shared company information uses settings. The agent
+can extend TrekPress, create a focused project plugin or configure another suitable
+plugin when needed. It makes ordinary technical choices and briefly explains why.
+You provide business requirements; you do not need to choose the storage technology.
+
+**Every dynamic feature must be tested**: saved edits and public output, relevant
+invalid/empty inputs, permissions, relationships and feature-specific behavior.
+New backend logic needs appropriate automated coverage too. The agent records
+expected and actual results in PROJECT-PROGRESS.md. An untested feature remains
+incomplete even if the design looks finished; baseline tests alone are insufficient.
+
+See [backend choices and testing](docs/BACKEND-DECISIONS.md) for the shared rules
+followed by supported agents in both build paths.
+
 ## Performance is part of the default workflow
 
 These rules are already in the project instructions and skills; you do not need

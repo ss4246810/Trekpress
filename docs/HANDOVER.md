@@ -9,6 +9,8 @@
 - Staff roles and training:
 - ADMIN-GUIDE.md with actual section/content/layout editing paths and save actions:
 - Saved-edit, public-output and staff-access verification; remaining editing gaps:
+- Added backend models/plugins, rationale, versions and migration/retention notes:
+- Per-dynamic-feature acceptance results/evidence and failed or unverified cases:
 - Booking follow-up owner and notification delivery test:
 - Privacy/data retention decisions:
 - Hosting/deployment/backup owner:

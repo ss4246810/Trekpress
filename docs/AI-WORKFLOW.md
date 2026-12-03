@@ -117,6 +117,10 @@ process facility, or tell the user the exact start command if one is unavailable
 ## 3. Implement and populate
 
 Read docs/CLIENT-EDITING.md, docs/CUSTOMIZATION.md and docs/CONTENT-MODEL.md.
+Read docs/BACKEND-DECISIONS.md for every missing backend feature. Choose the model
+and code owner from the actual requirement; extend the starter or add a genuinely
+needed CPT/plugin/integration instead of leaving the backend incomplete. Record
+the choice, reason and per-feature acceptance tests in PROJECT-PROGRESS.md.
 Inventory existing editors/plugins and map each section to real editable fields.
 Extend the existing system for missing controls; install a plugin only for a concrete
 gap after checking its current official documentation and compatibility. Maintain
@@ -160,6 +164,13 @@ assertions for a supplied custom theme. Test changed templates and workflows in
 WordPress, then check mobile/desktop, navigation, missing content, booking errors
 and successful pending requests with synthetic travelers. Follow QA-CHECKLIST.md.
 Do not claim checks that the environment could not run.
+Test every implemented dynamic feature against its acceptance cases using
+BACKEND-DECISIONS.md, including relevant persistence, validation, relationships,
+staff/anonymous access, rendered states, queries and lifecycle behavior. Add focused
+automated tests for new logic/endpoints/migrations and wire them into the project's
+test commands or CI. Existing baseline tests do not cover features added later.
+Record expected/observed results and evidence; unresolved or untested features
+remain incomplete and must be reported before a section is called finished.
 Recheck the assembled page and approved sections affected by shared style changes.
 Record actual font/CSS/image loading and comparable performance evidence; a local
 lab score is not a production performance guarantee.

@@ -81,6 +81,24 @@ where the client edits its content (actual admin path/field), how to save, what 
 verified and any limitation, alongside the preview/review request. Routine tool
 updates need not repeat the manual. Never claim an untested control is working.
 
+## Complete the backend required by the project
+
+TrekPress Core is a starting point, not a complete backend for every client.
+Read docs/BACKEND-DECISIONS.md for builds and new dynamic features. Inspect actual
+gaps and choose the appropriate existing model, page fields/blocks, metadata,
+options, taxonomy, new CPT, plugin extension/new project plugin or justified
+third-party integration. A CPT can be registered by a plugin; these are not
+mutually exclusive choices. Ordinary backend decisions belong to the agent.
+New entities/features are allowed; preserve existing TrekPress contracts and avoid
+duplicate trek models. Implement the missing backend, usable admin UI and public
+behavior together. Record the rationale and exact admin path in PROJECT-PROGRESS.md.
+Test every dynamic feature's relevant save/persistence, input/relationship, access,
+frontend/query and lifecycle behavior. Add focused automated coverage for new
+logic, validation, endpoints and migrations; verify actual editor/public output.
+Record expected/observed results and evidence per feature. Generic syntax checks
+or existing baseline tests do not prove new features. Untested/failed features
+remain incomplete even if the section looks finished; report missing tools honestly.
+
 ## Client project Git setup
 
 For a client website build, follow `docs/GIT-WORKFLOW.md`. Inspect the existing
