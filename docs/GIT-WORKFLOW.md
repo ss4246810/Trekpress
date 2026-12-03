@@ -143,3 +143,7 @@ approval merely because a normal push is the next step of an already authorized 
 Return the actual commit hash, branch and push status. A local commit is not a
 successful push, and pushing source is not deploying the website. Record the
 final repository and any remaining Git setup in the client handover.
+For requested staging/live Git deployment, follow LAUNCH.md. Confirm the host's
+release mapping and authorization, test staging, preserve persistent data/config
+and verify the actual deployed site separately from Git/CI results. Do not assume
+the existing checks workflow deploys code or that later pushes should import a database.

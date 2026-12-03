@@ -145,6 +145,21 @@ Keep source, lockfiles, licensed required assets and required compiled CSS track
 Review the staged file list/diff before commits and verify the remote before pushes.
 Framework maintenance retains the established repository and authorization.
 
+## Requested staging and production launch
+
+For launch/deployment requests read docs/LAUNCH.md. Reuse the established client
+repo and inspect the actual hosting target, active theme/plugins, database and
+access. Prepare/test a reproducible staging release and private data/media backup;
+configure supported Git deployment for that host when requested. Source push,
+CI success, content migration and verified live launch are separate outcomes.
+Never deploy the local preview tree/config/email interception, overwrite live
+customer data on code pushes or assume GitHub Pages can run WordPress. SQLite
+to MySQL migration needs a separately tested process. Preserve uploads/config and
+existing records, verify real email, domain/HTTPS and dynamic behavior, and record
+release/rollback evidence. Complete staging/preparation before requesting any
+missing production cutover approval; honor launch authorization already supplied.
+This repository's current CI checks do not constitute configured live deployment.
+
 ## Project Objective
 Build a professional, responsive WordPress trekking and
 travel website.

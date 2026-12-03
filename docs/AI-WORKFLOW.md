@@ -214,6 +214,9 @@ local/commit/push/backup status with the next action. Checkpoint unfinished work
 honestly; a session boundary does not turn an incomplete feature into a delivery.
 For publishing, obtain the user's target and appropriate credentials, use staging,
 remove sample content, use a real production database and verify real email delivery.
+Follow docs/LAUNCH.md for the inspected host's Git deployment, private data/media
+migration, staging evidence, production authorization, live verification and rollback.
+Configure and test the actual pipeline; this repo's CI currently runs checks only.
 The local preview does not automatically deploy or configure domains/payments.
 For authorized source publication, review the staged diff and file list, verify
 the destination and branch, then report the actual commit/push result. Git

@@ -15,6 +15,9 @@
 - Booking follow-up owner and notification delivery test:
 - Privacy/data retention decisions:
 - Hosting/deployment/backup owner:
+- Live/staging URLs, deployed source commit and actual deployment/health-check results:
+- Git deployment trigger/branch, private access locations and future code-update steps:
+- Initial data/media migration, production-data preservation and rollback compatibility:
 - ZIP checksums and deployment date:
 - Staging QA results and unperformed checks:
 - Section review decisions, approved deviations and outstanding client reviews:

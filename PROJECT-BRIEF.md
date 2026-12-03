@@ -35,6 +35,8 @@ established answers for later tasks and record their source without secrets.
 - Languages and accessibility requirements:
 - Integrations (mail, analytics, SEO, optional payment provider):
 - Hosting, PHP/WordPress versions and deployment process:
+- Staging/live domains, release branch/method and established launch/DNS authorization:
+- Private deployment access locations, initial data migration and persistent-data/rollback owners (no secrets):
 - Acceptance criteria and launch date:
 - Performance targets and measurement conditions, if supplied:
 

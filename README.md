@@ -272,6 +272,7 @@ separate prompt. Performance results must be measured, not guessed.
 | Obtain required licensed fonts and manage CSS/image loading | AI agent |
 | Maintain ignore rules and connect the agreed project repository | AI agent |
 | Run code checks, tests and available browser checks | AI agent using repo tools |
+| Prepare staging and configure supported Git deployment | AI agent, with hosting access and agreed scope |
 | Review the design and approve company facts/content | You |
 
 The local setup is available directly too:
@@ -299,13 +300,61 @@ for prerequisites, another port, existing-site integration and verification.
 - **Keep content when the design changes.** Persistent trekking functionality
   belongs to the plugin; presentation belongs to the theme.
 
-## What happens before publishing?
+## Go live with AI and Git
 
-The automatic setup creates a **local development preview**. The agent builds on
-that preview; it does not create a hosting account, buy a domain or know private
-credentials. To publish, give the agent an authorized hosting/deployment target.
-Use a production WordPress database, review content and verify email delivery.
-Local preview email is intercepted and does not reach real inboxes.
+Your project can use this release flow:
+
+**Client Git repository → checks/build → WordPress hosting → your live domain.**
+
+Git stores and delivers code. Hosting runs WordPress, its database and uploaded
+media. GitHub Pages cannot run this WordPress backend; choose hosting that supports
+WordPress. The local preview setup does not provision a public hosting account.
+
+1. **Provide the target:** your client repository/branch, WordPress host and domain.
+   The agent reuses details already recorded and requests only missing access
+   through a private mechanism. You choose any paid hosting/domain purchase.
+2. **Let the agent prepare deployment:** it inspects your host and connects the
+   supported Git deployment method, or configures an appropriate transfer workflow.
+   It builds and deploys the actual theme and required plugins to staging first.
+3. **Move website data:** it backs up and migrates the pages, treks, menus, settings
+   and uploads separately. Local SQLite needs a tested migration if the live host
+   uses MySQL/MariaDB. A Git push alone does not move this content.
+4. **Review the staging result:** the agent tests pages, admin edits, booking requests,
+   real email delivery and the deployment process, then shows the release and results.
+5. **Launch within your authorization:** the agent deploys the verified release,
+   configures the domain/HTTPS when authorized, checks the live site and records
+   the live URL, commit, backups and rollback steps.
+
+Use this prompt when ready:
+
+```text
+Read AGENTS.md and docs/LAUNCH.md. Prepare this existing project for launch
+with Git-based code deployment to my WordPress hosting.
+
+Repository/branch: [use the recorded client repo, or provide it]
+Hosting: [your WordPress host/server]
+Domain: [your domain]
+Staging: [existing staging URL, or inspect how the host can provide one]
+
+Inspect my existing site and hosting first. Reuse access and decisions already
+provided; ask only for missing information through a private mechanism.
+Preserve my design, content and live customer data. Prepare backups, deploy
+and test staging, and show the exact release and rollback plan. If production
+launch is not already authorized, ask before the production cutover.
+
+Configure supported Git deployment for future code updates where available.
+Keep production database/uploads persistent; never replace them on every push.
+After an authorized launch, verify the actual live domain and give me the
+live URL, source commit, test results and any remaining issues.
+```
+
+The included GitHub Actions workflow currently runs **checks, not live deployment**.
+Your host-specific deployment must be configured and tested. Credentials, database
+dumps and private backups stay out of Git. Local email interception must not be
+deployed; live booking email needs a real delivery test.
+
+See [the complete launch workflow](docs/LAUNCH.md) for deployment, initial data
+migration, future updates and rollback.
 
 Booking currently saves **pending requests with USD estimates**. Payments and
 inventory-backed reservations require additional integration. Custom-code licensing
@@ -319,6 +368,7 @@ and inherited demo-image rights must be confirmed before public redistribution.
 - [Performance, fonts and generated CSS](docs/PERFORMANCE.md)
 - [Section progress and review record](PROJECT-PROGRESS.md)
 - [Git setup, exclusions and publication](docs/GIT-WORKFLOW.md)
+- [Go live with AI, Git and WordPress hosting](docs/LAUNCH.md)
 - [Architecture and template contracts](docs/ARCHITECTURE.md)
 - [Content model and available helpers](docs/CONTENT-MODEL.md)
 - [Customization](docs/CUSTOMIZATION.md) · [QA checklist](docs/QA-CHECKLIST.md)

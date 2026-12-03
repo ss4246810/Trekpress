@@ -159,3 +159,10 @@ or static mockup alone is not completion. Recheck approved sections when shared
 fonts, tokens or components change their appearance, then check the assembled page.
 Public deployment requires a supplied target, credentials and authorization; local
 bootstrap does not grant those. Never deploy the ignored local database/mail blocker.
+For a requested live launch or Git deployment, follow docs/LAUNCH.md. Inspect host
+capabilities and use its supported release method; prepare/test staging, preserve
+private database/media state and connect source packages rather than deploying
+the starter root. Verify any SQLite-to-MySQL migration, real email and live URLs.
+Respect existing production authorization; if missing, prepare the concrete release
+and checks before asking for cutover. Do not replace live data on later code pushes.
+Report actual source push, deployment and health-check outcomes separately.

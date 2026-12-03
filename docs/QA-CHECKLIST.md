@@ -123,6 +123,23 @@ Do not mark checks complete from code inspection alone.
   reserve layout space and load appropriately. Keyboard/reduced-motion behavior survives.
 - Performance changes preserve the reference; reported gains are measured, not inferred.
 
+## Requested staging/live deployment
+
+- LAUNCH.md: host supports the actual WordPress runtime/database; source package
+  mapping includes the active custom theme and required plugins/runtime assets.
+- Actual deployment method is configured and tested on staging. Existing CI is
+  checks-only unless the client project deliberately adds and verifies deployment.
+- Private backups and any SQLite-to-MySQL/content/media migration are verified
+  on staging. Preserve relationships/settings; no raw incompatible SQL import.
+- No local credentials/config, .cache, .git, SQLite drop-in, local mail interceptor
+  or synthetic data is mistakenly deployed. Preserve host config/uploads.
+- Verify real admin edits, dynamic pages/forms, private data protection, controlled
+  email delivery, domain/HTTPS, intended indexing and production error handling.
+- Cutover/DNS uses the established scope; a missing approval follows completed
+  staging/release preparation. Record source push, deploy and live checks separately.
+- Future code releases preserve live bookings/media/database; test deliberate
+  migrations, backups and compatible rollback without losing new customer records.
+
 ## Optional integration command
 
 With a disposable local WordPress installation and both packages active:

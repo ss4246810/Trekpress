@@ -105,3 +105,12 @@ or translate a local score into a claim about production visitors.
 - Recheck approved sections after shared font/token/component changes.
 - Check section spacing, responsive transitions, navigation, data and booking flow.
 - Record actual automated/browser checks and unresolved client reviews.
+
+## Staging and live release record (when requested)
+
+Use docs/LAUNCH.md. Git push, CI, deployment, data migration and live-site checks
+are separate results. Keep access values and private backup contents out of this file.
+
+| Target / URL | Source commit / branch | Deployment method / actual result | Private backup/migration reference and verification | Site/email/admin checks / evidence | Launch scope / remaining gaps |
+| --- | --- | --- | --- | --- | --- |
+| Agent records the requested staging/live target | To verify | Not configured/run | Not verified | Not run | No launch claimed |

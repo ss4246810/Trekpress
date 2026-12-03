@@ -185,3 +185,19 @@ This change provides the agent workflow and maintained checkpoint template, not
 an unattended backup daemon or a new universal restore tool. No cross-agent build
 or cross-machine database/media restore was executed for this documentation change.
 Each project must create and verify its actual source/data checkpoints.
+
+## AI/Git staging and live launch guidance — 2026-12-03
+
+- Added the README launch steps/prompt and LAUNCH.md, routed through shared/project
+  instructions, workflow, Git guidance, brief/progress, QA and handover records.
+- Checked official WordPress/GitHub documentation for hosting/static-site limits,
+  database/media migration and serialization-aware URL updates. Documented current
+  checks-only CI, host-specific staging deployment, separate data migration,
+  live verification, persistent production data and compatible rollback.
+- Repository checks, existing PHP regressions, fifteen Python tests and project
+  skill validation passed; whitespace checks passed.
+
+This change documents the launch workflow. No host, DNS or production credentials
+were supplied, and no staging/production release, pipeline, SQLite-to-MySQL
+migration or live email delivery was configured or tested in this task. Those
+results must be verified against each client's actual authorized hosting target.
