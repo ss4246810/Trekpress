@@ -9,10 +9,15 @@ agent's tools. No specific model SDK or MCP server is required.
 The agent also maintains PROJECT-PROGRESS.md, applies PERFORMANCE.md automatically,
 and follows CLIENT-EDITING.md for editable sections and reviews in both build paths.
 Supplied designs also use DESIGN-INTEGRATION.md for visual matching.
+Read SESSION-HANDOFF.md and SESSION-CONTINUITY.md on entry. If work already exists,
+verify it and resume the recorded next action instead of starting a fresh build.
+Keep checkpoints during work so a new chat/agent does not depend on conversation memory.
 
 ## 0. Confirm the project and history destination
 
 Before implementation, inspect the existing brief/progress records and Git state.
+For resumed work compare the latest handoff with actual code, dirty files,
+database/media and runtime; preserve existing decisions and pending section reviews.
 Reuse the established project and repository for subsequent work in the same
 project. If unidentified, ask for the project name and existing repository URL,
 requested new owner/name/visibility, or explicit local-only choice; wait for the
@@ -43,6 +48,11 @@ pending. Never infer a client push destination from the
 framework clone's origin, and never ask again for authorization already established.
 
 ## 2. Provision local WordPress
+
+For an existing checkpoint, verify the recorded environment first. A new session
+does not require a new installation. Run setup only when actually provisioning or
+resuming setup, preserving existing data and custom themes. Restore missing
+required data/assets through SESSION-CONTINUITY.md rather than seeding a replacement.
 
 ```sh
 npm run setup -- --name "The supplied company name"
@@ -198,6 +208,10 @@ lab score is not a production performance guarantee.
 Return working URLs, local login location, implemented features, ADMIN-GUIDE.md
 and actual checks including saved-edit verification. Complete a role-appropriate
 editing walkthrough; list any content still needing developer changes as unfinished.
+Before stopping or switching agents, update SESSION-HANDOFF.md and progress/task
+records, save source and relevant private database/media state, and report actual
+local/commit/push/backup status with the next action. Checkpoint unfinished work
+honestly; a session boundary does not turn an incomplete feature into a delivery.
 For publishing, obtain the user's target and appropriate credentials, use staging,
 remove sample content, use a real production database and verify real email delivery.
 The local preview does not automatically deploy or configure domains/payments.

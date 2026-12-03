@@ -6,8 +6,8 @@ For framework maintenance, retain the existing remote and established authorizat
 
 ## Confirm the project record before implementation
 
-At the start of every implementation task, read the conversation, PROJECT-BRIEF.md
-and PROJECT-PROGRESS.md and inspect Git status/branch/remotes. Match the task to
+At the start of every implementation task, read the conversation, SESSION-HANDOFF.md,
+PROJECT-BRIEF.md and PROJECT-PROGRESS.md and inspect Git status/branch/remotes. Match the task to
 the recorded project and history destination before changing code. Reuse known
 answers for the same project; do not ask again for each section, fix or resumed
 session. Framework maintenance uses its already established repo/authorization.
@@ -113,6 +113,18 @@ visibility and an available authenticated tool. Use the client's existing access
 do not request tokens in committed files. If remote creation/authentication is
 unavailable, finish the local project and state the exact remaining connection step.
 Repository creation alone is not permission to publish every local file.
+
+## Save checkpoints without changing publication scope
+
+Follow SESSION-CONTINUITY.md during multi-session work. Keep progress and handoff
+files saved with source at meaningful milestones. If commits are authorized,
+include reviewed checkpoint records in coherent commits; push only within the
+established authorization. Otherwise retain local files and clearly report
+uncommitted/unpushed state. Do not auto-stash/reset/clean to hide unfinished edits.
+Verify the active custom theme/plugin source is preserved outside ignored runtime
+folders. Git does not include ignored WordPress databases/uploads; preserve and
+verify private data/media checkpoints separately when relevant. Record only their
+locations/status in shared notes, never their contents or credentials.
 
 ## Before committing or pushing
 

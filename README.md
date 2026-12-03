@@ -96,6 +96,37 @@ private inputs, keeps required assets and verifies the destination. Once the
 required project/history choice is recorded, work can continue while optional
 publication/exclusion preferences are pending. See [the Git workflow](docs/GIT-WORKFLOW.md).
 
+## Continue tomorrow or switch AI agents
+
+The agent is instructed to save checkpoints after meaningful milestones and before
+ending a session, handing off work or approaching a session limit. It records:
+
+- Finished work, the current section and the exact next step.
+- Changed files, test results, remaining issues and pending client reviews.
+- Project/Git decisions, preview commands and required local data/assets.
+- Whether work is saved locally, committed or pushed, plus private backup status.
+
+The compact checkpoint lives in [SESSION-HANDOFF.md](SESSION-HANDOFF.md); detailed
+history stays in PROJECT-PROGRESS.md. Open the same project folder in the next
+session or agent and say:
+
+```text
+Continue this project. Read AGENTS.md, SESSION-HANDOFF.md,
+PROJECT-BRIEF.md and PROJECT-PROGRESS.md. Verify the saved state
+and continue the recorded next step.
+```
+
+The next agent must inspect the actual files/site, reuse your decisions and
+continue from the checkpoint. It should not ask you to repeat the complete brief
+or rebuild approved sections. Checkpoints happen during work so recovery does
+not depend on receiving one final message before a session ends.
+
+**Git saves code, not the complete WordPress site.** For a different machine,
+database/uploads and necessary private assets must also be backed up and restored.
+The agent follows [the continuity workflow](docs/SESSION-CONTINUITY.md), keeps
+private backups out of Git and reports missing/unverified recovery artifacts.
+Commits and pushes follow your existing preferences.
+
 ## Already have a design or custom theme?
 
 Put your files in `design-reference/`, attach them to the agent, or give it an

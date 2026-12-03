@@ -29,6 +29,20 @@ Do not mark checks complete from code inspection alone.
 - Rerun setup: credentials, existing page content and a custom active theme survive.
 - The optional demo seed is not duplicated; local email remains intercepted.
 
+## Session checkpoints and recovery
+
+- SESSION-CONTINUITY.md: source/progress/handoff are saved during milestones and
+  before planned stops/switches, not only in a final chat message. Record unfinished
+  work, dirty/untracked paths, tests, reviews, blockers and an exact next action.
+- Verify active custom theme/plugin source is preserved outside ignored runtime
+  folders; check authorized commit/push results and do not discard user edits.
+- Relevant WordPress data/media have a private checkpoint with actual integrity/
+  content verification, or an explicit incomplete-backup status. No secrets or
+  database dumps appear in Git. Verify restore in an isolated target when moving.
+- On resume compare notes with the actual branch/HEAD/diffs/site/artifacts, preserve
+  pending reviews and decisions, verify/restart only the necessary runtime, then
+  continue the next step. A fresh clone alone must not be called a restored site.
+
 ## Disposable WordPress
 
 - Fresh plugin activation, theme activation, core pages and permalink resolution.

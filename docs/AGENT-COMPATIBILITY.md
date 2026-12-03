@@ -68,6 +68,9 @@ was requested; an inherited framework remote is not an assumed client destinatio
 Before setup/implementation, a new project's name and existing/new repository or
 explicit local-only choice must be recorded; missing answers require asking first.
 Known project details are reused, and implementation tasks get progress records.
+SESSION-HANDOFF.md and SESSION-CONTINUITY.md provide shared checkpoints for a new
+chat/agent. It must verify actual saved state and resume the next step; Git alone
+does not transfer the local database/uploads. Do not assume cross-agent chat memory.
 This checks observed instruction use, not just whether a rule file exists.
 
 For a real build evaluation, use a disposable clone with identical supplied inputs.

@@ -13,6 +13,7 @@ established answers for later tasks and record their source without secrets.
 - Startup identity/history choice established from (user answer/existing record, date):
 - Git destination repository/owner and branch (or keep local):
 - Git publication preference and established commit/push authorization:
+- Working environment, continuity/private backup location or owner, and any planned machine transfer:
 - Additional files/folders the client wants kept local; inclusion exceptions:
 - Domain and local WordPress URL:
 - Database engine, nonsecret service context and reason for selection (no passwords):

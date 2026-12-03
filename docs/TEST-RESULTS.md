@@ -168,3 +168,20 @@ the requested project; no new client page or template assignment is claimed here
 This is an agent workflow update, not a shell-level interception of every command.
 No new client repository was created or published to test the onboarding question.
 Framework maintenance retains the already established repository and authorization.
+
+## Session continuity and agent handoff — 2026-12-03
+
+- Added a compact SESSION-HANDOFF.md template and SESSION-CONTINUITY.md, linked
+  from shared instructions, the project skill, workflow, Git rules, README and QA.
+- Defined milestone checkpoints, unfinished-work/next-action records, actual
+  local/commit/push status, pending-review preservation and resume verification
+  against the real branch/diffs/site rather than conversation memory.
+- Documented tracked-source checks and private database/media checkpoint/restore
+  verification, including same-workspace versus cross-machine limitations.
+- Repository checks, existing PHP regressions, fifteen Python tests and project
+  skill validation passed; whitespace checks passed.
+
+This change provides the agent workflow and maintained checkpoint template, not
+an unattended backup daemon or a new universal restore tool. No cross-agent build
+or cross-machine database/media restore was executed for this documentation change.
+Each project must create and verify its actual source/data checkpoints.

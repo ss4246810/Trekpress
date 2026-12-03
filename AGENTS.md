@@ -14,6 +14,15 @@ Generated entry files are checked by `npm run agents:check`; regenerate with
 
 ## Default project workflow
 
+At the start of every implementation session/task, read SESSION-HANDOFF.md,
+PROJECT-BRIEF.md and PROJECT-PROGRESS.md and follow docs/SESSION-CONTINUITY.md.
+Verify saved state and resume the recorded next step; do not restart completed
+work or assume a new chat has the previous agent's memory. Checkpoint source,
+progress, actual tests, pending reviews and next actions at meaningful milestones
+and before stopping/switching or anticipated limits. Preserve relevant WordPress
+data/media privately as well as code; Git alone is not a site backup. Respect
+established commit/push preferences and report the actual save/backup status.
+
 When the user asks to build a trekking website or integrate a supplied design,
 start with `.agents/skills/trekpress-project/SKILL.md` and `docs/AI-WORKFLOW.md`.
 The intended user experience is clone, describe the site, then let the agent

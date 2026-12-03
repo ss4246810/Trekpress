@@ -12,6 +12,14 @@ and capability checks. The same setup/build/test commands apply across agents.
 
 ## Choose the requested outcome
 
+Read SESSION-HANDOFF.md and docs/SESSION-CONTINUITY.md first for existing work.
+Verify repository/dirty files, source paths, runtime/data and actual progress;
+resume the recorded next step rather than rebuilding approved sections. Preserve
+user decisions and pending reviews across sessions or agent switches. Checkpoint
+files, progress, test results and precise next action after meaningful milestones,
+before pauses/switches/stops and anticipated limits. Save WordPress data/media
+privately when needed; follow established commit/push permissions, not assumptions.
+
 Read `AGENTS.md`, the user request, `PROJECT-BRIEF.md` and `docs/AI-WORKFLOW.md`.
 Record supplied requirements in the brief yourself; a blank brief is not a reason
 to stop. Inspect the source before choosing new-build or design-integration work.
@@ -126,6 +134,11 @@ Keep layout and brand in the theme and portable behavior in the plugin. Use
 and JS form selectors. Booking is a pending request, not a payment/inventory system.
 
 ## Finish with a working result
+
+Before ending or handing off unfinished work, update SESSION-HANDOFF.md and the
+progress/task records. Verify what is saved locally/committed/pushed and backed
+up, note uncommitted source and missing artifacts, and provide the resume prompt.
+Never call unfinished work complete merely because a session limit is near.
 
 Run the production build, `npm run check`, `npm test`, and relevant WordPress/browser
 checks. For a custom active theme, adapt the WordPress assertions to that theme

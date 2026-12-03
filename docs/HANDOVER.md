@@ -21,6 +21,8 @@
 - Font sources/licenses and measured CSS/font/image loading evidence:
 - Integrations and credential storage locations (never credentials themselves):
 - Rollback procedure and prior artifact:
+- SESSION-HANDOFF.md checkpoint, exact next action and unresolved work/reviews:
+- Source save/commit/push level and private database/uploads restore verification:
 - Remaining issues / maintenance agreement:
 
 Use a staging deployment and verified backup before production. Keep plugin data

@@ -3,6 +3,9 @@
 The agent maintains this file; the client does not need to fill it out. Replace
 the starter rows with sections actually present in the supplied reference/brief.
 Keep credentials, personal records and private source exports out of this file.
+Keep SESSION-HANDOFF.md current after meaningful milestones and before pauses,
+agent switches or session limits; use docs/SESSION-CONTINUITY.md. It summarizes
+the latest verified state and exact next action; this file keeps detailed history.
 
 - Project/reference source and revision:
 - Coding agent/client version, model and available tools (when reported):
