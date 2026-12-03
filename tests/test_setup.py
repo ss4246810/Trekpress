@@ -2,6 +2,7 @@
 import hashlib
 import importlib.util
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
@@ -69,6 +70,54 @@ class SetupTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             setup.link_package(source, foreign)
         self.assertEqual((foreign / 'keep.txt').read_text(), 'keep me')
+
+    def test_database_auto_uses_credentials_and_preserves_choice(self):
+        credentials = {'TREKPRESS_DB_NAME': 'dedicated_preview', 'TREKPRESS_DB_USER': 'preview',
+                       'TREKPRESS_DB_PASSWORD': "quote'and\\slash"}
+        with patch.dict(os.environ, credentials, clear=True):
+            state = setup.load_state()
+            database = setup.select_database(state)
+            self.assertEqual(database['engine'], 'mysql')
+            setup.save_state(state)
+        with patch.dict(os.environ, {}, clear=True):
+            resumed = setup.select_database(setup.load_state())
+            self.assertEqual(database, resumed)
+            with self.assertRaises(RuntimeError):
+                setup.select_database(state, 'sqlite')
+        with patch.dict(os.environ, {'TREKPRESS_DB_PASSWORD': 'corrected-password'}, clear=True):
+            corrected = setup.select_database(setup.load_state())
+            self.assertEqual(corrected['owner'], database['owner'])
+            self.assertEqual(corrected['password'], 'corrected-password')
+        setup.SITE.mkdir(parents=True)
+        setup.configure_wordpress(database)
+        config = (setup.SITE / 'wp-config.php').read_text()
+        self.assertIn(setup.php_string(credentials['TREKPRESS_DB_PASSWORD']), config)
+        self.assertNotIn('DB_PATH', config)
+        self.assertFalse((self.local / 'database').exists())
+
+    def test_database_never_silently_falls_back_or_retargets(self):
+        with patch.dict(os.environ, {}, clear=True):
+            self.assertEqual(setup.select_database({})['engine'], 'sqlite')
+            with self.assertRaises(RuntimeError):
+                setup.select_database({}, 'mysql')
+        with patch.dict(os.environ, {'TREKPRESS_DB_NAME': 'incomplete'}, clear=True):
+            with self.assertRaises(RuntimeError):
+                setup.select_database({})
+            with self.assertRaises(RuntimeError):
+                setup.select_database({}, 'sqlite')
+        state = {'database': {'engine': 'mysql', 'name': 'original', 'user': 'u', 'password': '', 'host': 'localhost'}}
+        with patch.dict(os.environ, {'TREKPRESS_DB_NAME': 'different'}, clear=True):
+            with self.assertRaises(RuntimeError):
+                setup.select_database(state)
+
+    def test_old_sqlite_site_is_not_switched_by_new_credentials(self):
+        setup.SITE.mkdir(parents=True)
+        setup.configure_wordpress()
+        with patch.dict(os.environ, {'TREKPRESS_DB_NAME': 'new'}, clear=True):
+            with self.assertRaises(RuntimeError):
+                setup.select_database({})
+        with patch.dict(os.environ, {}, clear=True):
+            self.assertEqual(setup.select_database({}), {'engine': 'sqlite'})
 
     def test_download_failure_preserves_previous_file(self):
         source = Path(self.temp.name) / 'download.bin'

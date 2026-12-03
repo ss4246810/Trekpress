@@ -65,11 +65,13 @@ def link_package(source, destination):
         raise RuntimeError('Local development needs directory symlinks. Enable symlink support (Windows: Developer Mode) and rerun setup.') from error
 
 
-def require_tools():
+def require_tools(database='sqlite'):
     for tool in ('php', 'node', 'npm'):
         if not shutil.which(tool):
             raise RuntimeError(tool + ' is missing from PATH. Install PHP 8+, Node 20+ and npm first.')
-    subprocess.run(['php', '-r', "$ok = PHP_VERSION_ID >= 80000 && extension_loaded('pdo_sqlite') && extension_loaded('sqlite3') && extension_loaded('mbstring') && extension_loaded('openssl') && extension_loaded('Phar'); if (!$ok) { fwrite(STDERR, 'PHP 8+ with pdo_sqlite, sqlite3, mbstring, openssl and Phar is required.' . PHP_EOL); exit(1); }"], check=True)
+    extensions = ['mbstring', 'openssl', 'Phar'] + (['mysqli'] if database == 'mysql' else ['pdo_sqlite', 'sqlite3'])
+    expression = ' && '.join("extension_loaded('" + item + "')" for item in extensions)
+    subprocess.run(['php', '-r', "$ok = PHP_VERSION_ID >= 80000 && " + expression + "; if (!$ok) { fwrite(STDERR, 'PHP 8+ with " + ', '.join(extensions) + " is required.' . PHP_EOL); exit(1); }"], check=True)
     subprocess.run(['node', '-e', "if (Number(process.versions.node.split('.')[0]) < 20) process.exit(1)"], check=True)
 
 
@@ -114,14 +116,68 @@ def php_string(value):
     return "'" + str(value).replace('\\', '\\\\').replace("'", "\\'") + "'"
 
 
-def configure_wordpress():
+def select_database(state, requested='auto'):
+    """Use explicit project credentials, never guess credentials or switch a site."""
+    keys = ('NAME', 'USER', 'PASSWORD', 'HOST')
+    supplied = any('TREKPRESS_DB_' + key in os.environ for key in keys)
+    previous = state.get('database')
+    if previous is None and (SITE / 'wp-config.php').exists():
+        previous = {'engine': 'sqlite'}  # Existing v1 bootstraps used SQLite only.
+    if previous:
+        if requested != 'auto' and requested != previous['engine']:
+            raise RuntimeError('Database switching requires an explicit migration; existing local database retained.')
+        if supplied:
+            if previous['engine'] != 'mysql' or any(
+                os.environ['TREKPRESS_DB_' + key] != previous[key.lower()]
+                for key in ('NAME', 'HOST') if 'TREKPRESS_DB_' + key in os.environ
+            ):
+                raise RuntimeError('Database settings differ from the managed site; refusing to switch databases.')
+            # Correct initial access failures before a config has been generated.
+            for key in ('USER', 'PASSWORD'):
+                if 'TREKPRESS_DB_' + key in os.environ:
+                    if (SITE / 'wp-config.php').exists() and previous[key.lower()] != os.environ['TREKPRESS_DB_' + key]:
+                        raise RuntimeError('Existing credentials changed; update managed config/state through an explicit credential rotation.')
+                    previous[key.lower()] = os.environ['TREKPRESS_DB_' + key]
+        state['database'] = previous
+        return previous
+    engine = ('mysql' if supplied else 'sqlite') if requested == 'auto' else requested
+    if engine == 'sqlite':
+        if supplied:
+            raise RuntimeError('MySQL settings were supplied with SQLite selected; choose the intended database explicitly.')
+        database = {'engine': 'sqlite'}
+    else:
+        if not all(os.environ.get('TREKPRESS_DB_' + key) for key in ('NAME', 'USER')) or 'TREKPRESS_DB_PASSWORD' not in os.environ:
+            raise RuntimeError('MySQL needs TREKPRESS_DB_NAME, TREKPRESS_DB_USER and TREKPRESS_DB_PASSWORD (empty only if intentionally configured).')
+        database = {'engine': 'mysql', 'name': os.environ['TREKPRESS_DB_NAME'],
+                    'user': os.environ['TREKPRESS_DB_USER'], 'password': os.environ['TREKPRESS_DB_PASSWORD'],
+                    'host': os.environ.get('TREKPRESS_DB_HOST', 'localhost'),
+                    'owner': secrets.token_urlsafe(32)}
+    state['database'] = database
+    return database
+
+
+def prepare_mysql(database):
+    result = subprocess.run(['php', str(ROOT / 'scripts/setup-mysql.php')],
+                            input=json.dumps(database), text=True, capture_output=True)
+    if result.returncode:
+        raise RuntimeError(result.stderr.strip() or 'MySQL preflight failed.')
+
+
+def configure_wordpress(database=None):
+    database = database or {'engine': 'sqlite'}
     config = SITE / 'wp-config.php'
     if config.exists():
         return
     constants = {'DB_NAME': 'trekpress_local', 'DB_USER': 'unused', 'DB_PASSWORD': 'unused',
                  'DB_HOST': 'localhost', 'DB_CHARSET': 'utf8', 'DB_COLLATE': '',
                  'WP_ENVIRONMENT_TYPE': 'local', 'DB_PATH': str(LOCAL / 'database/site.sqlite')}
-    (LOCAL / 'database').mkdir(exist_ok=True)
+    if database['engine'] == 'mysql':
+        constants.update({key: database[name] for key, name in
+                          (('DB_NAME', 'name'), ('DB_USER', 'user'), ('DB_PASSWORD', 'password'), ('DB_HOST', 'host'))})
+        constants['DB_CHARSET'] = 'utf8mb4'
+        del constants['DB_PATH']
+    else:
+        (LOCAL / 'database').mkdir(exist_ok=True)
     text = '<?php\n// Generated only for this ignored local preview.\n'
     for key, value in constants.items():
         text += 'define(' + php_string(key) + ', ' + php_string(value) + ');\n'
@@ -139,11 +195,17 @@ def main(argv=None):
     parser.add_argument('--port', type=int, help='Local preview port (default 8090)')
     parser.add_argument('--demo', action='store_true', help='Add one clearly labeled synthetic trek')
     parser.add_argument('--skip-build', action='store_true', help='Use existing compiled CSS instead of npm ci/build')
+    parser.add_argument('--database', choices=('auto', 'mysql', 'sqlite'), default='auto',
+                        help='Preserve existing choice; on first setup auto uses supplied MySQL settings, otherwise SQLite')
     args = parser.parse_args(argv)
     try:
-        require_tools()
         state = load_state(args.port, args.name)
+        database = select_database(state, args.database)
+        require_tools(database['engine'])
         save_state(state)
+        if database['engine'] == 'mysql':
+            prepare_mysql(database)
+        print('Local database: ' + database['engine'], flush=True)
         tools = LOCAL / 'tools'
         tools.mkdir(exist_ok=True)
         cli = tools / 'wp-cli.phar'
@@ -161,7 +223,10 @@ def main(argv=None):
             # WP-CLI can echo resolved prompt arguments, including the password.
             for output, stream in ((result.stdout, sys.stdout), (result.stderr, sys.stderr)):
                 if output:
-                    print(output.replace(state['admin_password'], '[local password hidden]'), end='', file=stream)
+                    output = output.replace(state['admin_password'], '[local password hidden]')
+                    if database.get('password'):
+                        output = output.replace(database['password'], '[database password hidden]')
+                    print(output, end='', file=stream)
             if check and result.returncode:
                 raise RuntimeError('WordPress command failed: ' + ' '.join(arguments[:2]))
             return result
@@ -171,18 +236,20 @@ def main(argv=None):
             wp('core', 'download')
         plugin_dir = SITE / 'wp-content/plugins'
         integration = plugin_dir / 'sqlite-database-integration'
-        if not (integration / 'load.php').exists():
+        if database['engine'] == 'sqlite' and not (integration / 'load.php').exists():
             archive = tools / 'sqlite-3.1.3.zip'
             download(SQLITE_URL, archive, SQLITE_SHA256)
             extract_plugin(archive, plugin_dir)
         dropin = SITE / 'wp-content/db.php'
-        if not dropin.exists():
+        if database['engine'] == 'mysql' and dropin.exists():
+            raise RuntimeError('MySQL setup found a database drop-in; refusing to overwrite it or switch engines.')
+        if database['engine'] == 'sqlite' and not dropin.exists():
             dropin.write_text((integration / 'db.copy').read_text()
                              .replace('{SQLITE_PLUGIN}', 'sqlite-database-integration/load.php'))
         mu = SITE / 'wp-content/mu-plugins'
         mu.mkdir(exist_ok=True)
         (mu / 'trekpress-local-mail.php').write_text("<?php\n// Local preview only: never deliver real booking emails.\nadd_filter('pre_wp_mail', '__return_true');\n")
-        configure_wordpress()
+        configure_wordpress(database)
         if wp('core', 'is-installed', check=False).returncode:
             wp('core', 'install', '--url=' + state['url'], '--title=' + state['name'],
                '--admin_user=' + state['admin_user'], '--admin_email=admin@example.test',

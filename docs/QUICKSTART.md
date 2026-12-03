@@ -10,6 +10,11 @@ Use PHP 8+, WordPress 6.0+, Node 20+ and Python 3.9+. Production uses the
 WordPress installation’s MySQL/MariaDB database. The repo is custom source,
 not a WordPress document root. Run commands from the repository root.
 
+For a new automated local site, the agent prefers an available authorized
+MySQL/MariaDB database and uses SQLite when none is usable. See the
+[database selection and environment settings](AI-WORKFLOW.md#2-provision-local-wordpress).
+The existing-site steps below retain that site's configured database.
+
 ## Existing local WordPress (recommended)
 
 ```sh

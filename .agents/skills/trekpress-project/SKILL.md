@@ -37,10 +37,17 @@ remote or authorize publication by itself. Record decisions in PROJECT-BRIEF.md.
 
 ## Establish a working preview
 
+Inspect available database services and authorized access first, following
+AGENTS.md's database rule and docs/AI-WORKFLOW.md. Prefer a dedicated MySQL/MariaDB
+database when usable; preserve the database of an existing WordPress installation.
+Pass new local MySQL settings through TREKPRESS_DB_*; use SQLite only when no
+usable MySQL is available. Record the choice without credentials in the brief.
 Run `npm run setup -- --name "<supplied site name>"`. It provisions the isolated
 local site in `.cache/local/`, installs/builds dependencies and connects the theme
 and plugin. Add `--demo` only for a requested sample-data preview. Setup needs
-PHP 8+ with SQLite extensions, Node 20+, npm, Python 3.9+ and network access.
+PHP 8+ with mysqli for MySQL or SQLite extensions for SQLite, Node 20+, npm,
+Python 3.9+ and network access. Failed supplied MySQL settings are a blocker to fix,
+not permission to silently choose SQLite. Reruns never migrate database engines.
 Report exact missing prerequisites; do not silently switch to an unrelated stack.
 Repeat setup to resume failures; preserve existing local content and custom themes.
 Use the existing-site route in `docs/AI-WORKFLOW.md` if that is the user's target.

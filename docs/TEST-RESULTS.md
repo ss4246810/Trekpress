@@ -79,3 +79,26 @@ production database/email verification. Hosting needs an authorized target.
 - No separate model-driven build was run inside every listed product. Configuration
   validation is not certification that every agent/model/version follows every rule.
   AGENT-COMPATIBILITY.md records the context check and build-evaluation procedure.
+
+## Available database selection — 2026-12-03
+
+- All fifteen Python tests passed, including automatic database selection,
+  credential retention/correction before configuration, incomplete-setting refusal,
+  destination/engine-switch refusal and preservation of older SQLite previews.
+- Production CSS build, repository checks, existing PHP regressions and project
+  skill validation passed.
+- Provisioned an isolated MariaDB instance and dedicated empty database. The new
+  MySQL setup installed WordPress without a SQLite drop-in or SQLite data file.
+  Setup resumed using retained settings with no TREKPRESS_DB_* variables supplied.
+- WordPress integration assertions and HTTP checks passed on that MariaDB-backed
+  site, including trek helpers/shortcodes, booking privacy flags, homepage, archives,
+  booking page, private-config protection and generated admin login.
+- The MySQL ownership preflight rejected an unrelated nonempty database, a wrong
+  ownership token and invalid access. The unrelated table remained intact.
+- A separate fresh SQLite preview installed successfully with its SQLite drop-in
+  and data file; the same HTTP and generated-admin-login checks passed.
+
+These were disposable local databases with synthetic content. Production hosting,
+remote/TLS database configurations, live email and a separate Oracle MySQL server
+were not tested. Agent service discovery remains an instructed workflow; the
+bootstrap selects MySQL from supplied settings rather than guessing credentials.

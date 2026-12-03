@@ -37,29 +37,71 @@ npm run setup -- --demo
 npm run start
 ```
 
-Setup downloads a checksum-verified WP-CLI build, downloads WordPress, adds the
-pinned WordPress SQLite Database Integration plugin, generates local configuration,
-installs the database and administrator, links the two custom packages, activates
-the framework, wires blank core pages/menus and installs/builds npm dependencies.
-No manual database server, plugin activation or booking shortcode placement is needed.
-SQLite is for this isolated preview. Production still uses the host's supported
-WordPress database and deployment process.
+Inspect the target environment first. An existing WordPress installation keeps
+its configured MySQL/MariaDB database; use the existing-site route below. For a
+new local project, prefer a usable authorized MySQL/MariaDB service. A client binary
+or installed server alone is not proof of access: verify connection and permissions.
+Provision a dedicated empty database and project user using available authorized
+tools, or request only the missing access. Do not choose another project's database.
+When no usable MySQL is available, use SQLite and record that choice in the brief.
 
-Prerequisites: PHP 8+ (pdo_sqlite, sqlite3, mbstring, openssl, Phar), Node 20+, npm,
-Python 3.9+, directory symlink support, and network access for first setup. Git is
-needed for cloning/version control. On Windows, directory symlinks may require
-Developer Mode. Check prerequisites and return the actual missing component if blocked.
-Do not promise that every operating system already has these installed.
+The bootstrap accepts `--database auto|mysql|sqlite`. On first setup, `auto` uses
+MySQL when TREKPRESS_DB_* settings are supplied; otherwise it uses SQLite. Service
+discovery and provisioning are agent responsibilities, not guessed by the script.
+Provide these environment variables through the environment's secure mechanism:
 
-The site lives at `.cache/local/wordpress/`; its database is outside the web root
-at `.cache/local/database/`. Random admin credentials are in `.cache/local/site.json`
-with restricted permissions where supported. Everything under `.cache/` is ignored.
+| Variable | Value |
+| --- | --- |
+| `TREKPRESS_DB_NAME` | Dedicated existing empty project database |
+| `TREKPRESS_DB_USER` | User with access to that database |
+| `TREKPRESS_DB_PASSWORD` | Required; empty only for an intentionally passwordless account |
+| `TREKPRESS_DB_HOST` | Optional; defaults to `localhost`; supports `hostname:port` or `localhost:/socket/path` |
+
+With credentials already supplied in the process environment:
+
+```sh
+npm run setup -- --database mysql --name "The supplied company name"
+```
+
+Never put actual passwords in prompts, tracked files, command arguments or shell
+history. The setup does not create the MySQL database/user. It verifies access and
+claims an empty database with a `trekpress_local_owner` token table; later runs
+accept only the same project's token. Unrelated nonempty databases are refused. Failed supplied MySQL
+settings stop setup rather than silently falling back to SQLite. Correct them and
+rerun. Passwords are kept only in ignored restricted local state/config files.
+Do not change services or credentials of unrelated projects.
+
+Setup downloads a checksum-verified WP-CLI build and WordPress, generates local
+configuration, installs WordPress tables and an administrator, links the custom
+packages, activates the framework, configures blank core pages/menus and builds
+npm dependencies. The pinned SQLite integration is installed only for SQLite;
+MySQL uses WordPress's normal database driver. For a preview without a MySQL service:
+
+```sh
+npm run setup -- --database sqlite
+```
+
+Prerequisites: PHP 8+ with mbstring, openssl and Phar, plus mysqli for MySQL or
+pdo_sqlite and sqlite3 for SQLite; Node 20+, npm, Python 3.9+, directory symlink
+support and network access for first setup. Git is needed for version control.
+On Windows, symlinks may require Developer Mode. Report actual missing components.
+
+The site lives at `.cache/local/wordpress/`. SQLite data lives outside its web root
+in `.cache/local/database/`; MySQL data lives in the selected database service.
+Random admin credentials and the retained database choice/settings live in
+`.cache/local/site.json`, with restricted permissions where supported.
+Everything under `.cache/` is ignored. Record only nonsecret database context in
+the project brief. Never commit credentials or database dumps.
 A local mu-plugin intercepts email, so preview booking tests send no real email.
 
 Setup reruns preserve the database, credentials and existing page content. A managed
 site marker prevents treating an unrelated preexisting WordPress folder as a new
 project. Downloads use temporary files and checksums. A failed setup can be rerun.
-A rerun resumes setup; it is not a factory reset. To choose another port:
+A rerun resumes setup; it is not a factory reset. Reruns preserve the chosen
+database even when no environment variables are supplied again. Changing the
+engine or connection destination requires a separate backed-up migration; setup
+refuses to switch an existing preview. Older SQLite previews remain SQLite.
+To choose another port:
 
 ```sh
 npm run setup -- --port 8091
@@ -144,5 +186,6 @@ A newly created site downloads the then-current WordPress release; reruns do not
 upgrade an installed core. Maintain those pins deliberately when updating tools.
 
 Official references: [WP-CLI installation](https://make.wordpress.org/cli/handbook/guides/installing/),
+[WordPress database configuration](https://developer.wordpress.org/advanced-administration/wordpress/wp-config/),
 [WordPress SQLite Database Integration](https://wordpress.org/plugins/sqlite-database-integration/).
 The SQLite integration is a feature plugin used here for local testing.

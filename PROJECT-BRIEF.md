@@ -10,6 +10,7 @@ details and the workflow's Git/review choices, while continuing independent work
 - Git publication preference and established commit/push authorization:
 - Additional files/folders the client wants kept local; inclusion exceptions:
 - Domain and local WordPress URL:
+- Database engine, nonsecret service context and reason for selection (no passwords):
 - Audience and primary visitor action:
 - Design references and what to adopt from each:
 - Exact integration or a new design; supplied desktop/mobile reference sizes:

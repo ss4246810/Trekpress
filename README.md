@@ -26,8 +26,9 @@ entry files included. Open the cloned repository root as the workspace.
 
 Use an agent that can read the project files, edit code and run terminal commands.
 The development machine needs **Git, Node 20+ with npm, Python 3.9+, and PHP 8+
-with SQLite support**. The agent checks the required tools before setup.
-No separate database server or Docker is needed for the local preview.
+with the extension for the selected database**. The agent checks available
+database services first. It uses MySQL/MariaDB when usable access is available,
+or SQLite for a local preview without a database server. Docker is not required.
 
 ### 3. Tell the agent what to build
 
@@ -64,6 +65,15 @@ This is compatibility configuration, not a guarantee that every model/version
 will produce identical results. The agent needs project-file and terminal access;
 visual comparisons also need browser tools. See [agent compatibility](docs/AGENT-COMPATIBILITY.md)
 for entry files, a context check and what has actually been tested.
+
+## The agent chooses the available database
+
+For a new project, the agent checks for usable MySQL/MariaDB access and uses a
+dedicated project database when available. If none is usable, it uses SQLite for
+the local preview. Existing WordPress sites keep their configured database.
+You do not need to repeat this instruction. The agent handles configuration and
+asks only when access is missing. Setup never silently switches an existing
+project's database. See [database setup](docs/AI-WORKFLOW.md#2-provision-local-wordpress).
 
 ## The agent also handles Git setup
 
@@ -144,7 +154,7 @@ separate prompt. Performance results must be measured, not guessed.
 
 | Work | Who handles it? |
 | --- | --- |
-| Download/configure local WordPress and its SQLite database | Setup command |
+| Download/configure local WordPress with the chosen MySQL/MariaDB or SQLite database | Setup command |
 | Connect and activate TrekPress Core and the default theme | Setup command |
 | Configure starter navigation and the booking page | Setup command |
 | Install frontend dependencies and compile CSS | Setup command |

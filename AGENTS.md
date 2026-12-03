@@ -25,6 +25,22 @@ a finished project. For supplied designs read `docs/DESIGN-INTEGRATION.md`.
 System prerequisites, unavailable private design sources and hosting credentials
 can still require user input; state a concrete blocker rather than promising it away.
 
+## Choose the available database
+
+Inspect the intended environment before setup. Preserve an existing WordPress
+site's MySQL/MariaDB database and use the existing-site integration route. For a
+new local project, prefer available MySQL/MariaDB with usable authorized access:
+provision a dedicated empty project database/user when permitted, then pass its
+settings through TREKPRESS_DB_* environment variables to `npm run setup`.
+Read docs/AI-WORKFLOW.md for the settings and ownership checks. If no usable MySQL
+service/access is available, use SQLite for the isolated preview and record why.
+An installed mysql command alone does not prove a working database connection.
+Never guess passwords, reuse another project's database, expose credentials or
+silently fall back after a supplied MySQL connection fails. Ask only for missing
+access that cannot be resolved from the authorized environment. Record the engine
+and nonsecret connection context in PROJECT-BRIEF.md; never record passwords there.
+Setup reruns retain the original database; switching requires a separate migration.
+
 ## Automatic quality defaults for website builds
 
 Read `docs/PERFORMANCE.md` and the performance skill for every website build or
