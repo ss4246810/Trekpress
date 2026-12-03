@@ -16,7 +16,8 @@ Read `AGENTS.md`, the user request, `PROJECT-BRIEF.md` and `docs/AI-WORKFLOW.md`
 Record supplied requirements in the brief yourself; a blank brief is not a reason
 to stop. Inspect the source before choosing new-build or design-integration work.
 Ask for blocking information and the Git/review choices required below; continue
-independent implementation while optional answers are pending.
+read-only discovery while required project identity/history choices are pending.
+Independent implementation can continue after that startup checkpoint is satisfied.
 Use clearly identified placeholders for absent company content; do not invent
 operator facts, testimonials, credentials, prices or availability.
 Record review mode and the discovered page/section inventory in
@@ -26,11 +27,17 @@ honor an explicit user request for autonomous delivery instead of waiting.
 ## Establish client Git preferences
 
 Read `docs/GIT-WORKFLOW.md`. Inspect Git status/remotes and existing .gitignore
-before changing them. Automatically exclude standard generated/private files;
+before changing them. At each implementation task, verify the recorded project
+identity and history destination. Reuse answers already established. If unknown,
+ask for a project name and existing repo URL, new owner/name/visibility, or explicit
+local-only choice; wait for that answer before setup or implementation. Record the
+answer/source in PROJECT-BRIEF.md and maintain the task record in PROJECT-PROGRESS.md.
+Read-only inspection may continue while waiting. Automatically exclude standard generated/private files;
 ask once which additional files should remain local and which destination repo
 and commit/push behavior the client wants, unless already established. Show
 concrete proposed exclusions so the client need not write ignore patterns.
-Continue local work while these answers are pending. Keep unreviewed private
+After the required startup record is established, continue local work while optional
+exclusion/publication answers are pending. Keep unreviewed private
 inputs unstaged and do not publish until the destination and scope are authorized.
 Reuse prior answers/authorization; autonomous visual delivery does not choose a
 remote or authorize publication by itself. Record decisions in PROJECT-BRIEF.md.

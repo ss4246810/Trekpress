@@ -14,6 +14,13 @@ Do not mark checks complete from code inspection alone.
 
 ## Automated local bootstrap
 
+- Before setup/implementation for a new project, project identity and an existing/
+  new repository destination or explicit local-only choice are recorded using
+  GIT-WORKFLOW.md. Missing answers permit read-only inspection only. Existing
+  answers are reused for later tasks; inherited framework origin is not a client choice.
+- PROJECT-PROGRESS.md contains the task/request, status, performed checks and actual
+  commit/branch/push outcome or local-only result. No invented delivery records.
+
 - From a fresh clone run `npm run setup -- --demo`, then `npm run start`.
 - Verify the returned website URL and log into `/wp-admin/` using the generated
   credentials in `.cache/local/site.json`.

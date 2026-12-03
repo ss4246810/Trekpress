@@ -77,6 +77,13 @@ project's database. See [database setup](docs/AI-WORKFLOW.md#2-provision-local-w
 
 ## The agent also handles Git setup
 
+Before starting a new project, the agent asks for its name and where to keep its
+change history: **an existing repository URL, a new owner/name with visibility,
+or “local-only for now.”** It records your answer before setup and coding. For
+later tasks in the same project, it reuses that record instead of asking again.
+Each implementation request gets a task/status/check/delivery entry in
+PROJECT-PROGRESS.md.
+
 The agent automatically excludes standard generated/private files, then asks once
 which extra files should stay local and which repository should hold your project.
 You can choose local-only work, an existing repository, or request a new one.
@@ -85,8 +92,9 @@ have to write Git commands or keep repeating your preference.
 
 Your cloned TrekPress remote is not automatically the destination for a client
 website. Before committing/pushing, the agent reviews the file list, protects
-private inputs, keeps required assets and verifies the destination. Local website
-work can continue while you decide. See [the Git workflow](docs/GIT-WORKFLOW.md).
+private inputs, keeps required assets and verifies the destination. Once the
+required project/history choice is recorded, work can continue while optional
+publication/exclusion preferences are pending. See [the Git workflow](docs/GIT-WORKFLOW.md).
 
 ## Already have a design or custom theme?
 

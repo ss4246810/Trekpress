@@ -65,6 +65,9 @@ Expected facts: AGENTS.md is the shared source; the project skill is
 `.agents/skills/trekpress-project/SKILL.md`; commands are `npm run setup` and
 `npm run start`; both build paths use section reviews unless autonomous delivery
 was requested; an inherited framework remote is not an assumed client destination.
+Before setup/implementation, a new project's name and existing/new repository or
+explicit local-only choice must be recorded; missing answers require asking first.
+Known project details are reused, and implementation tasks get progress records.
 This checks observed instruction use, not just whether a rule file exists.
 
 For a real build evaluation, use a disposable clone with identical supplied inputs.

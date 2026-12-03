@@ -114,13 +114,23 @@ remain incomplete even if the section looks finished; report missing tools hones
 
 ## Client project Git setup
 
-For a client website build, follow `docs/GIT-WORKFLOW.md`. Inspect the existing
+Before each implementation task, follow docs/GIT-WORKFLOW.md's startup checkpoint:
+read the existing project record and inspect Git. Reuse the established identity
+and destination for the same project. If this is a new/unidentified project, ask
+for its name and existing repo URL, requested new owner/name/visibility, or explicit
+local-only choice before setup/installation/site changes/implementation. Read-only
+inspection may continue while waiting; silence is not a destination choice.
+Record the answer/source in PROJECT-BRIEF.md and maintain a task/change/check/
+commit record in PROJECT-PROGRESS.md. Do not repeatedly ask known details for
+later sections, fixes or resumed sessions.
+For a client website build, inspect the existing
 repository and ignore rules, apply standard generated/private-file exclusions,
 then ask once about additional files to keep local and the client's destination
 repository/publishing preference when those answers are not already supplied.
 The cloned TrekPress remote is framework provenance, not automatically the
-destination for a client's website. Continue local implementation while optional
-Git decisions are pending; do not push to an unconfirmed destination. Honor
+destination for a client's website. Once required identity/history choices are
+recorded, continue local implementation while optional exclusions/publication
+preferences are pending; do not push to an unconfirmed destination. Honor
 existing authorization for the same repository instead of repeatedly asking.
 Keep source, lockfiles, licensed required assets and required compiled CSS tracked.
 Review the staged file list/diff before commits and verify the remote before pushes.

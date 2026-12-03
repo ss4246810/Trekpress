@@ -4,7 +4,48 @@ Apply this when building a client website from TrekPress. The agent handles the
 Git commands and ignore patterns; the client supplies project-specific choices.
 For framework maintenance, retain the existing remote and established authorization.
 
-## Inspect first and ask once
+## Confirm the project record before implementation
+
+At the start of every implementation task, read the conversation, PROJECT-BRIEF.md
+and PROJECT-PROGRESS.md and inspect Git status/branch/remotes. Match the task to
+the recorded project and history destination before changing code. Reuse known
+answers for the same project; do not ask again for each section, fix or resumed
+session. Framework maintenance uses its already established repo/authorization.
+
+For a new or unidentified client project, obtain these minimum details before
+running setup, installing dependencies/plugins, changing site data or implementing:
+
+- Project/site name or a clearly supplied project identifier.
+- History destination: an existing repository URL; a requested new repository's
+  owner/name and visibility; or an explicit **local-only for now** choice.
+
+Inspect files/Git read-only while waiting. You may organize supplied requirements
+and record the answer, but do not begin implementation until those two details
+are established. Silence is not a local-only choice. An inherited TrekPress origin
+does not identify the client's destination. If a destination conflicts with the
+current record, clarify that specific discrepancy before dependent changes; never
+silently switch projects/remotes. Do not force a GitHub account for local-only work.
+
+Ask one concise startup question when needed:
+
+> What should I call this project, and where should its change history live?
+> Send an existing Git repository URL, give the owner/name and private/public
+> choice for a new repository, or say “local-only for now.”
+
+Bundle commit/push preference and extra exclusions when practical, but do not make
+the client repeat known answers. Record project identity, destination choice,
+branch (when known), when/how it was established and publication preference in
+PROJECT-BRIEF.md. If creating/connecting the requested remote lacks authentication,
+record the intended destination and remaining connection step; once identity and
+destination choice are clear, local implementation may continue. No push is implied.
+
+Add/update a task row in PROJECT-PROGRESS.md for each implementation request,
+including requested work, status, changed areas, actual checks and delivered
+commit/branch/push result where applicable. Update it as work completes; do not
+invent commits or mark unfinished work delivered. Keep credentials and personal
+client data out of these records. This is project tracking, not a public activity feed.
+
+## Inspect exclusions and publication preferences
 
 Inspect the working tree, branch, remotes, tracking branch, existing ignore rules
 and supplied project context. Preserve existing work. Redact any credentials in
@@ -26,7 +67,8 @@ Record the destination, branch, publication scope and extra exclusions in
 PROJECT-BRIEF.md. Ask for private/public visibility only if creating a repository;
 do not change an existing repository's visibility as an incidental setup step.
 
-Continue useful local setup/design work while optional Git answers are pending.
+Only after the required identity/destination choice above is recorded may local
+setup/design work continue while optional exclusion or publication answers are pending.
 Unanswered questions do not authorize publication. Keep unreviewed private inputs
 unstaged. If the client chooses local-only work, finish the website without
 repeatedly suggesting pushes. If pushing to a specified repo was already authorized,

@@ -2,10 +2,15 @@
 
 The AI agent fills this from the user’s description and supplied assets. Users
 do not need to complete it manually. Record unknowns explicitly. Ask for blocking
-details and the workflow's Git/review choices, while continuing independent work.
+details and the workflow's Git/review choices. Before implementation, establish
+project identity and the history destination using docs/GIT-WORKFLOW.md; only
+read-only discovery continues while those required answers are missing. Reuse
+established answers for later tasks and record their source without secrets.
 
 - Company/site name:
+- Project identifier/name for task records:
 - Project owner:
+- Startup identity/history choice established from (user answer/existing record, date):
 - Git destination repository/owner and branch (or keep local):
 - Git publication preference and established commit/push authorization:
 - Additional files/folders the client wants kept local; inclusion exceptions:

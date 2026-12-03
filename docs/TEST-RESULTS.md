@@ -153,3 +153,18 @@ tests before claiming completion. No new model-driven client build was run here.
 This update changes instructions and documentation, not the starter's PHP routing
 or a client's pages. Example About/Contact/Booking files must be implemented for
 the requested project; no new client page or template assignment is claimed here.
+
+## Project identity and history checkpoint — 2026-12-03
+
+- Made project name and existing/new repository destination or explicit local-only
+  choice prerequisites for new-project setup/implementation. Read-only discovery
+  can continue while missing answers are requested; known decisions are reused.
+- Updated Git onboarding, shared instructions, project skill, brief/progress
+  templates, README, compatibility expectations and QA guidance. Added a task log
+  for requests, status, checks and actual delivery/commit/push outcomes.
+- Repository checks, existing PHP regressions, fifteen Python tests and the edited
+  project skill validator passed; whitespace checks passed.
+
+This is an agent workflow update, not a shell-level interception of every command.
+No new client repository was created or published to test the onboarding question.
+Framework maintenance retains the already established repository and authorization.

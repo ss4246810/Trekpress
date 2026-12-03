@@ -14,6 +14,19 @@ Keep credentials, personal records and private source exports out of this file.
 - Current section and next action:
 - Missing reference information or agreed deviations:
 
+## Implementation task record
+
+Before implementation, verify this task belongs to the project/history destination
+recorded in PROJECT-BRIEF.md. Ask only for missing or conflicting details using
+docs/GIT-WORKFLOW.md. Reuse established decisions for later work.
+
+| Date / request | Project identifier / history destination | Status / changed areas | Actual checks / evidence | Delivered commit / branch / push result or local-only |
+| --- | --- | --- | --- | --- |
+| Agent records each implementation request | Confirm before implementation | Not started | Not run | No delivery yet |
+
+Update the row when work finishes or its status changes. Never claim a commit,
+push, test or delivery that did not happen; keep secrets out of the record.
+
 ## Page and template map
 
 | Page ID / title | URL / slug | Template entry file / displayed name | Assignment or special routing | Admin create/edit/select/save steps | Actual route / saved-edit evidence |

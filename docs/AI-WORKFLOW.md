@@ -10,6 +10,17 @@ The agent also maintains PROJECT-PROGRESS.md, applies PERFORMANCE.md automatical
 and follows CLIENT-EDITING.md for editable sections and reviews in both build paths.
 Supplied designs also use DESIGN-INTEGRATION.md for visual matching.
 
+## 0. Confirm the project and history destination
+
+Before implementation, inspect the existing brief/progress records and Git state.
+Reuse the established project and repository for subsequent work in the same
+project. If unidentified, ask for the project name and existing repository URL,
+requested new owner/name/visibility, or explicit local-only choice; wait for the
+answer before setup, installs, site changes or coding. Read-only discovery can
+continue. Record the answer/source in PROJECT-BRIEF.md and start/update the task
+record in PROJECT-PROGRESS.md. See GIT-WORKFLOW.md for the exact checkpoint.
+Do not ask again for known details or infer a client destination from the clone.
+
 ## 1. Turn the request into the project brief
 
 Populate PROJECT-BRIEF.md from the conversation. Distinguish supplied facts,
@@ -26,8 +37,9 @@ self-checks and progress updates. Users do not need to repeat either preference.
 Inspect Git status/remotes and apply GIT-WORKFLOW.md. Ask once about additional
 local-only files and the client's repository/commit/push preference if not supplied.
 Explain the proposed exclusions; the user does not have to edit .gitignore or
-write Git commands. Record answers in the brief and continue local website work
-while Git choices are pending. Never infer a client push destination from the
+write Git commands. Record answers in the brief; after the required startup
+checkpoint, continue local work while optional exclusion/publication choices are
+pending. Never infer a client push destination from the
 framework clone's origin, and never ask again for authorization already established.
 
 ## 2. Provision local WordPress
