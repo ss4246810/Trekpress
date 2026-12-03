@@ -87,14 +87,16 @@ PROJECT-PROGRESS.md.
 The agent automatically excludes standard generated/private files, then asks once
 which extra files should stay local and which repository should hold your project.
 You can choose local-only work, an existing repository, or request a new one.
-It also records whether you want local commits or authorized pushes, so you do not
-have to write Git commands or keep repeating your preference.
+A supplied project destination URL authorizes normal commits/pushes. The agent
+records this and any explicit local-only/no-push restriction; it does not require
+a second permission answer before publishing project source.
 
 Your cloned TrekPress remote is not automatically the destination for a client
 website. Before committing/pushing, the agent reviews the file list, protects
 private inputs, keeps required assets and verifies the destination. Once the
 required project/history choice is recorded, work can continue while optional
-publication/exclusion preferences are pending. See [the Git workflow](docs/GIT-WORKFLOW.md).
+exclusion answers are pending. Each completed section and verified fix is committed
+and pushed to your supplied repo, with actual push status reported. See [the Git workflow](docs/GIT-WORKFLOW.md).
 
 ## Continue tomorrow or switch AI agents
 
@@ -272,7 +274,9 @@ separate prompt. Performance results must be measured, not guessed.
 | Obtain required licensed fonts and manage CSS/image loading | AI agent |
 | Maintain ignore rules and connect the agreed project repository | AI agent |
 | Run code checks, tests and available browser checks | AI agent using repo tools |
-| Prepare staging and configure supported Git deployment | AI agent, with hosting access and agreed scope |
+| Commit/push each completed section and verified fix to your supplied repo | AI agent |
+| Provide the final source release and manual hosting instructions | AI agent |
+| Connect cPanel/Plesk/other hosting and deploy the site | You |
 | Review the design and approve company facts/content | You |
 
 The local setup is available directly too:
@@ -300,61 +304,67 @@ for prerequisites, another port, existing-site integration and verification.
 - **Keep content when the design changes.** Persistent trekking functionality
   belongs to the plugin; presentation belongs to the theme.
 
-## Go live with AI and Git
+## Delivery: AI pushes the project; you connect hosting
 
-Your project can use this release flow:
+**AI builds/tests → pushes to your GitHub repo → you connect cPanel/Plesk/your host.**
 
-**Client Git repository → checks/build → WordPress hosting → your live domain.**
+Development does not require your hosting login, a domain setup or a staging server.
+The AI delivers the tested WordPress project source, active theme/plugins, compiled
+production assets and manual hosting instructions. It reports any unfinished or
+unverified requirements rather than calling every pushed checkpoint production-ready.
 
-Git stores and delivers code. Hosting runs WordPress, its database and uploaded
-media. GitHub Pages cannot run this WordPress backend; choose hosting that supports
-WordPress. The local preview setup does not provision a public hosting account.
-
-1. **Provide the target:** your client repository/branch, WordPress host and domain.
-   The agent reuses details already recorded and requests only missing access
-   through a private mechanism. You choose any paid hosting/domain purchase.
-2. **Let the agent prepare deployment:** it inspects your host and connects the
-   supported Git deployment method, or configures an appropriate transfer workflow.
-   It builds and deploys the actual theme and required plugins to staging first.
-3. **Move website data:** it backs up and migrates the pages, treks, menus, settings
-   and uploads separately. Local SQLite needs a tested migration if the live host
-   uses MySQL/MariaDB. A Git push alone does not move this content.
-4. **Review the staging result:** the agent tests pages, admin edits, booking requests,
-   real email delivery and the deployment process, then shows the release and results.
-5. **Launch within your authorization:** the agent deploys the verified release,
-   configures the domain/HTTPS when authorized, checks the live site and records
-   the live URL, commit, backups and rollback steps.
-
-Use this prompt when ready:
+Give the agent your client repository URL:
 
 ```text
-Read AGENTS.md and docs/LAUNCH.md. Prepare this existing project for launch
-with Git-based code deployment to my WordPress hosting.
-
-Repository/branch: [use the recorded client repo, or provide it]
-Hosting: [your WordPress host/server]
-Domain: [your domain]
-Staging: [existing staging URL, or inspect how the host can provide one]
-
-Inspect my existing site and hosting first. Reuse access and decisions already
-provided; ask only for missing information through a private mechanism.
-Preserve my design, content and live customer data. Prepare backups, deploy
-and test staging, and show the exact release and rollback plan. If production
-launch is not already authorized, ask before the production cutover.
-
-Configure supported Git deployment for future code updates where available.
-Keep production database/uploads persistent; never replace them on every push.
-After an authorized launch, verify the actual live domain and give me the
-live URL, source commit, test results and any remaining issues.
+This is the project destination: git@github.com:MY-ACCOUNT/MY-PROJECT.git
+Commit and push each completed section and verified bug/error fix here.
+If access fails, tell me the exact problem and ask for the missing access.
+Deliver the final tested project and manual hosting instructions.
+I will connect and deploy it through my hosting panel myself.
 ```
 
-The included GitHub Actions workflow currently runs **checks, not live deployment**.
-Your host-specific deployment must be configured and tested. Credentials, database
-dumps and private backups stay out of Git. Local email interception must not be
-deployed; live booking email needs a real delivery test.
+Providing the project destination URL already authorizes normal commits/pushes
+unless you explicitly choose local-only/no-push work. This also applies to private
+repositories. The agent must test access, push every completed section/fix, verify
+its result and report **commit + branch + pushed/blocked status**. It must not wait
+for you to say “push” repeatedly or silently leave the completed project local.
+A private URL still needs working authenticated access; the agent asks if it fails.
 
-See [the complete launch workflow](docs/LAUNCH.md) for deployment, initial data
-migration, future updates and rollback.
+### Manually connect cPanel
+
+1. Install/use WordPress on your hosting and back up an existing site.
+2. In cPanel → Files → Git Version Control, clone your client repo into a private
+   directory outside the public WordPress root. For a private repo, configure the
+   hosting SSH public key as a repository deploy key first.
+3. Open Manage → Pull or Deploy → Update from Remote for the delivered branch.
+4. Use a reviewed .cpanel.yml mapping and Deploy HEAD Commit, or the hosting file
+   tools, to place only the required theme/plugins into WordPress's wp-content.
+5. Activate the actual theme/plugins, complete private database/uploads migration,
+   then configure your domain/HTTPS and verify the site.
+
+### Manually connect Plesk or another host
+
+In Plesk open Websites & Domains → Git → Add Repository, connect your client repo
+and private-repo key, and select a manual/non-public deployment setup. Pull Updates,
+then copy/deploy only the theme/plugin packages to the installed WordPress. Avoid
+a whole-project copy into the public site. Other panels follow the same principle;
+use their supported Git/file controls.
+
+[The full manual hosting guide](docs/LAUNCH.md) includes path mapping, an initial
+cPanel YAML example, private repo access, Plesk instructions, content/media migration
+and later updates. The agent fills project-specific slugs/paths and steps in the
+handover; unknown hosting paths remain clearly explained placeholders.
+
+**Git does not carry the database or uploads.** Install WordPress on hosting and
+migrate those through the supplied private procedure. Local SQLite requires a
+compatible migration if hosting uses MySQL/MariaDB. Do not copy local credentials,
+SQLite drop-ins or the local email blocker into production. Verify real email,
+admin edits, pages and booking requests after installation.
+
+The included GitHub Actions workflow runs checks, not deployment. Keep hosting
+pull/deployment manual so a development checkpoint does not unexpectedly go live.
+Future code updates preserve the live database/uploads. The AI does not need to
+configure your hosting unless you separately request that work.
 
 Booking currently saves **pending requests with USD estimates**. Payments and
 inventory-backed reservations require additional integration. Custom-code licensing
@@ -368,7 +378,7 @@ and inherited demo-image rights must be confirmed before public redistribution.
 - [Performance, fonts and generated CSS](docs/PERFORMANCE.md)
 - [Section progress and review record](PROJECT-PROGRESS.md)
 - [Git setup, exclusions and publication](docs/GIT-WORKFLOW.md)
-- [Go live with AI, Git and WordPress hosting](docs/LAUNCH.md)
+- [Manual cPanel/Plesk/other hosting after GitHub delivery](docs/LAUNCH.md)
 - [Architecture and template contracts](docs/ARCHITECTURE.md)
 - [Content model and available helpers](docs/CONTENT-MODEL.md)
 - [Customization](docs/CUSTOMIZATION.md) · [QA checklist](docs/QA-CHECKLIST.md)

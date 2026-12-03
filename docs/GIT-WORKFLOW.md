@@ -32,12 +32,24 @@ Ask one concise startup question when needed:
 > Send an existing Git repository URL, give the owner/name and private/public
 > choice for a new repository, or say “local-only for now.”
 
-Bundle commit/push preference and extra exclusions when practical, but do not make
-the client repeat known answers. Record project identity, destination choice,
+When the user supplies a repository URL as this project's output destination,
+that authorizes normal project-source commits and pushes there, including a private
+repository. Do not leave publication permission pending or ask for redundant push
+approval. A request to create the project's repository likewise includes normal
+source delivery once created. An explicit local-only/no-commit/no-push restriction
+overrides this default. A URL supplied only as a source/design reference is not
+an output destination; clarify its role only if genuinely ambiguous.
+On resume, correct stale agent-written "push permission pending" notes when a
+client destination was already supplied and no explicit user restriction exists.
+Do not preserve an earlier agent's assumed local-only mode as if the user chose it.
+Bundle extra exclusions when practical, but do not make the client repeat known
+answers. Record project identity, destination choice,
 branch (when known), when/how it was established and publication preference in
 PROJECT-BRIEF.md. If creating/connecting the requested remote lacks authentication,
-record the intended destination and remaining connection step; once identity and
-destination choice are clear, local implementation may continue. No push is implied.
+record the intended destination and report the actual access error immediately.
+Ask for the specific missing access through a private login mechanism; do not
+silently proceed as if delivery were local-only. Local implementation may continue
+while access is resolved, with all unpushed commits clearly recorded.
 
 Add/update a task row in PROJECT-PROGRESS.md for each implementation request,
 including requested work, status, changed areas, actual checks and delivered
@@ -54,10 +66,8 @@ already supplied, reuse them instead of asking again.
 
 When choices are missing, bundle a concise onboarding question such as:
 
-> Which repository should hold this client project, and should I keep changes
-> local, commit them, or also push them? You can give an existing repository URL,
-> or request a new one with its owner, name and private/public visibility.
-> I will exclude generated files and credentials automatically. Are there any
+> I will commit and push each completed section or verified fix to the project
+> repository you supplied. Generated files and credentials stay out of Git. Are there any
 > extra folders—such as original design exports or private client documents—that
 > you want kept out of Git?
 
@@ -68,11 +78,60 @@ PROJECT-BRIEF.md. Ask for private/public visibility only if creating a repositor
 do not change an existing repository's visibility as an incidental setup step.
 
 Only after the required identity/destination choice above is recorded may local
-setup/design work continue while optional exclusion or publication answers are pending.
-Unanswered questions do not authorize publication. Keep unreviewed private inputs
+setup/design work continue while optional exclusion answers are pending.
+The supplied project destination establishes normal source push authorization;
+do not wait for another publication preference answer. Keep unreviewed private inputs
 unstaged. If the client chooses local-only work, finish the website without
 repeatedly suggesting pushes. If pushing to a specified repo was already authorized,
 proceed with routine pushes within that scope without another confirmation loop.
+
+## Commit and push each completed section and verified fix
+
+Use the supplied branch if specified; otherwise inspect the recorded project or
+remote default branch, using main for a new empty repo when no other branch is
+established. Record the selected branch; do not block on a technical choice the
+agent can discover. Follow protections/PR requirements and report any pending merge.
+
+Check repository access early using existing credentials and read-only remote
+inspection. Do not wait until the end of the project to discover an inaccessible
+private repository. URL possession is authorization for this workflow, not proof
+that authentication/write access works. Try the intended push when a checkpoint
+is ready and verify its actual outcome.
+
+After every completed/self-checked section, verified bug/error fix, and meaningful
+finished backend feature: run the relevant build/checks/tests, review source and
+new/untracked files, stage the intended files, commit with a descriptive message,
+and push to the established client remote/branch. Include the actual custom theme,
+new plugin/template/test files, required compiled assets and updated progress/handoff
+records; do not stage only already-tracked files and leave the new theme behind.
+Do not make an empty commit when nothing changed. Interrupted/unfinished work can
+use a clearly identified checkpoint commit; never label its feature complete.
+
+Push a completed section before presenting its client-review checkpoint; approval
+of its appearance remains separate. Do not wait for a final whole-site delivery
+or a repeated "please push" prompt. Source checkpoints do not trigger hosting:
+the default hosting workflow is user-controlled manual pull/deployment.
+
+Verify the push tool succeeded and the remote branch contains the checkpoint commit
+(compare refs or fetch/check ancestry if the remote advanced). Report section/fix,
+actual checks, commit hash, branch and pushed/blocked status in each checkpoint
+update. Record the result in the task/handoff history without inventing a future
+commit's own hash. A local commit or an attempted push is not successful delivery.
+
+For example: "Hero complete; saved edits and responsive checks passed. Commit
+[actual hash], branch [actual branch], push verified to [client repo]. Review at
+[preview]; edit it in [actual admin path]." For failure, replace the push claim
+with the real blocked status and the specific access/correction request.
+
+If authentication, URL, permissions, network, branch protection or remote history
+blocks publication, report the specific redacted error and ask for the exact missing
+login/access/correction immediately. Use supported branch/PR workflows rather than
+bypassing protections; state the actual delivered branch and any pending merge.
+Never force-push, change visibility, publish private data or substitute framework
+upstream to get around a failure. Keep local work safe, track the unpushed queue
+and retry after the blocker changes; do not keep asking the same unanswered question.
+At final handover verify all intended checkpoints are pushed or prominently report
+what remains unpushed and why. Do not silently finish an unpushed client project.
 
 ## Apply sensible exclusions automatically
 
@@ -143,7 +202,6 @@ approval merely because a normal push is the next step of an already authorized 
 Return the actual commit hash, branch and push status. A local commit is not a
 successful push, and pushing source is not deploying the website. Record the
 final repository and any remaining Git setup in the client handover.
-For requested staging/live Git deployment, follow LAUNCH.md. Confirm the host's
-release mapping and authorization, test staging, preserve persistent data/config
-and verify the actual deployed site separately from Git/CI results. Do not assume
-the existing checks workflow deploys code or that later pushes should import a database.
+Default delivery ends with the tested project pushed to GitHub and manual hosting
+instructions from LAUNCH.md. The user connects cPanel/Plesk/another host. Do not
+request hosting access or configure deployment during ordinary development.

@@ -48,7 +48,9 @@ for the header, hero, fonts, CSS build or comparison.
    expanded or form/error states that apply. Record which reference variants were
    provided and which behaviors were inferred. Check that asset changes did not
    add duplicate loads, oversized media or new layout shifts.
-6. Present the completed section with a preview URL, reference/preview screenshot
+6. Commit/push the completed section or verified fix using GIT-WORKFLOW.md; report
+   actual commit/branch/push or blocked status and request missing access if needed.
+   Present the completed section with a preview URL, reference/preview screenshot
    evidence, a short comparison result and any remaining differences. Keep detailed
    measurements and saved-edit evidence in PROJECT-PROGRESS.md. Explain the actual
    admin path/fields and save action for this section, update ADMIN-GUIDE.md and

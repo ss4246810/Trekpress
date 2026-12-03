@@ -109,3 +109,12 @@ Official sources: [Codex AGENTS.md](https://developers.openai.com/codex/guides/a
 [Cursor-compatible rules](https://cursor.com/docs/context/rules),
 [Copilot instruction support](https://docs.github.com/en/copilot/reference/custom-instructions-support),
 [Windsurf-compatible customization](https://docs.windsurf.com/windsurf/cascade/memories).
+
+## Source delivery default
+
+A repository URL provided as the client project's output destination authorizes
+normal commits/pushes unless explicitly restricted. Each completed section or
+verified fix is committed/pushed with actual status reported. An inaccessible
+private repository requires a prompt access request and explicit blocked/unpushed
+record, not silent local-only delivery. Default hosting connection/deployment is
+manual by the user, following LAUNCH.md; development does not need hosting access.

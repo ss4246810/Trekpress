@@ -123,22 +123,25 @@ Do not mark checks complete from code inspection alone.
   reserve layout space and load appropriately. Keyboard/reduced-motion behavior survives.
 - Performance changes preserve the reference; reported gains are measured, not inferred.
 
-## Requested staging/live deployment
+## Source publication and manual hosting handover
 
-- LAUNCH.md: host supports the actual WordPress runtime/database; source package
-  mapping includes the active custom theme and required plugins/runtime assets.
-- Actual deployment method is configured and tested on staging. Existing CI is
-  checks-only unless the client project deliberately adds and verifies deployment.
-- Private backups and any SQLite-to-MySQL/content/media migration are verified
-  on staging. Preserve relationships/settings; no raw incompatible SQL import.
-- No local credentials/config, .cache, .git, SQLite drop-in, local mail interceptor
-  or synthetic data is mistakenly deployed. Preserve host config/uploads.
-- Verify real admin edits, dynamic pages/forms, private data protection, controlled
-  email delivery, domain/HTTPS, intended indexing and production error handling.
-- Cutover/DNS uses the established scope; a missing approval follows completed
-  staging/release preparation. Record source push, deploy and live checks separately.
-- Future code releases preserve live bookings/media/database; test deliberate
-  migrations, backups and compatible rollback without losing new customer records.
+- A client project destination URL (including private repos) establishes normal
+  commit/push authorization unless explicitly restricted. Test access early; do
+  not leave publication permission pending or ask for repeated push approval.
+- Every completed/self-checked section and verified bug/error fix has relevant
+  test evidence, intended new/changed source staged, a descriptive commit and an
+  attempted/verified push. Include the actual new custom theme and built assets.
+- Each checkpoint reports commit/branch/pushed or blocked status. Access failures
+  are explained promptly with the specific required login/access/correction;
+  track unpushed work and verify final delivery rather than silently finishing local.
+- Default development requires no hosting login, staging, DNS work or deployment
+  automation. Deliver tested source in GitHub and manual cPanel/Plesk/other-host
+  instructions in README/handover using LAUNCH.md.
+- Document actual package mapping, host prerequisites, private database/media
+  migration status and user-run live/email/admin checks. Do not claim a hosting
+  connection, migration or production verification that the agent did not perform.
+- Explain manual pulls/releases, persistent live database/uploads/config and backups.
+  The included CI is checks-only; development pushes must not be treated as live releases.
 
 ## Optional integration command
 

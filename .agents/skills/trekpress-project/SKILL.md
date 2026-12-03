@@ -41,14 +41,21 @@ ask for a project name and existing repo URL, new owner/name/visibility, or expl
 local-only choice; wait for that answer before setup or implementation. Record the
 answer/source in PROJECT-BRIEF.md and maintain the task record in PROJECT-PROGRESS.md.
 Read-only inspection may continue while waiting. Automatically exclude standard generated/private files;
-ask once which additional files should remain local and which destination repo
-and commit/push behavior the client wants, unless already established. Show
+ask once which additional files should remain local and confirm the destination
+only if not already established. A supplied project destination URL authorizes normal
+commits/pushes unless the user explicitly limits them; do not leave that pending. Show
 concrete proposed exclusions so the client need not write ignore patterns.
 After the required startup record is established, continue local work while optional
-exclusion/publication answers are pending. Keep unreviewed private
-inputs unstaged and do not publish until the destination and scope are authorized.
+exclusion answers are pending. Keep unreviewed private
+inputs unstaged and verify the actual destination before each push.
 Reuse prior answers/authorization; autonomous visual delivery does not choose a
-remote or authorize publication by itself. Record decisions in PROJECT-BRIEF.md.
+remote by itself. The supplied client destination establishes normal source
+publication; record that and any explicit restrictions in PROJECT-BRIEF.md.
+Check private-repo access early. After each completed section or verified fix, run
+relevant checks, commit intended new/changed source and push before its review
+update. Report the actual commit/branch/push result. If blocked, immediately explain
+the error and request missing access; track unpushed work instead of silently
+leaving it local. See GIT-WORKFLOW.md for protections and branch/PR handling.
 
 ## Establish a working preview
 
@@ -157,12 +164,12 @@ merely because that remote was inherited by the clone.
 Continue through implementation subject to the selected review checkpoints; a plan
 or static mockup alone is not completion. Recheck approved sections when shared
 fonts, tokens or components change their appearance, then check the assembled page.
-Public deployment requires a supplied target, credentials and authorization; local
-bootstrap does not grant those. Never deploy the ignored local database/mail blocker.
-For a requested live launch or Git deployment, follow docs/LAUNCH.md. Inspect host
-capabilities and use its supported release method; prepare/test staging, preserve
-private database/media state and connect source packages rather than deploying
-the starter root. Verify any SQLite-to-MySQL migration, real email and live URLs.
-Respect existing production authorization; if missing, prepare the concrete release
-and checks before asking for cutover. Do not replace live data on later code pushes.
-Report actual source push, deployment and health-check outcomes separately.
+Default delivery ends with the tested project source/compiled assets pushed to
+the supplied client repository, with manual hosting steps from docs/LAUNCH.md.
+Write the exact theme/plugin mapping and cPanel/Plesk/other-panel connection steps
+in the README/handover. The user configures hosting, domain, database/media and
+manual deployment. Do not ask for hosting credentials, require staging or configure
+live automation as part of ordinary development. Separate explicit hosting work
+can expand that scope. Final handover must identify the delivered commit/branch,
+actual tests and any remaining limitations/unpushed work. Never silently stop with
+only a local commit when the client supplied a repository destination.

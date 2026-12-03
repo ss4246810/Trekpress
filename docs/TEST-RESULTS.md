@@ -201,3 +201,26 @@ This change documents the launch workflow. No host, DNS or production credential
 were supplied, and no staging/production release, pipeline, SQLite-to-MySQL
 migration or live email delivery was configured or tested in this task. Those
 results must be verified against each client's actual authorized hosting target.
+
+## Manual hosting and section/fix source publication — 2026-12-03
+
+This supersedes the preceding default AI-managed launch guidance: ordinary
+development ends with tested source pushed to GitHub and manual hosting handover.
+
+- Rewrote README/LAUNCH.md for user-managed cPanel/Plesk/other hosting connection,
+  package mapping, private-repo keys, initial content/media steps and manual updates.
+  Checked current official cPanel and Plesk documentation. No hosting credentials
+  or staging deployment are required for ordinary development.
+- Made supplied client-output URLs authorize normal commits/pushes unless explicitly
+  restricted. Required each completed section/verified fix to be committed/pushed,
+  including new custom source, with actual commit/branch/push evidence. Added early
+  access checks, prompt failure/access requests, stale pending-note correction and
+  explicit unpushed queues/final delivery checks.
+- Repository checks, existing PHP regressions, fifteen Python tests and project
+  skill validation passed. Manual cPanel YAML parsed and its shell task syntax
+  passed without executing any hosting commands; whitespace/guide links passed.
+
+This is an instruction/documentation update. No client-private repository access
+or cPanel/Plesk installation was exercised; actual credentials, permissions and
+delivery must be verified in the relevant client project. Framework source push
+results are reported separately from any client's source or website deployment.

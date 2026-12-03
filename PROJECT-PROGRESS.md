@@ -106,11 +106,16 @@ or translate a local score into a claim about production visitors.
 - Check section spacing, responsive transitions, navigation, data and booking flow.
 - Record actual automated/browser checks and unresolved client reviews.
 
-## Staging and live release record (when requested)
+## Source delivery and manual hosting handover
 
-Use docs/LAUNCH.md. Git push, CI, deployment, data migration and live-site checks
-are separate results. Keep access values and private backup contents out of this file.
+Use docs/GIT-WORKFLOW.md and docs/LAUNCH.md. Commit/push each completed section or
+verified fix to the supplied project repo, unless explicitly restricted. Record
+actual push failures and requested access; no silent local-only completion.
 
-| Target / URL | Source commit / branch | Deployment method / actual result | Private backup/migration reference and verification | Site/email/admin checks / evidence | Launch scope / remaining gaps |
-| --- | --- | --- | --- | --- | --- |
-| Agent records the requested staging/live target | To verify | Not configured/run | Not verified | Not run | No launch claimed |
+| Section / fix | Actual checks | Source commit / branch | Push verification / blocked error and requested access | Final release / manual hosting guide status |
+| --- | --- | --- | --- | --- |
+| Agent records each completed checkpoint | Not run | No commit yet | Not pushed | No final release claimed |
+
+Default handover is tested source in Git plus user-facing cPanel/Plesk/other-host
+instructions. Live deployment and hosting configuration belong to the user unless
+separately requested; do not mark them completed from a Git push.

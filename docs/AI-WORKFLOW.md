@@ -212,18 +212,21 @@ Before stopping or switching agents, update SESSION-HANDOFF.md and progress/task
 records, save source and relevant private database/media state, and report actual
 local/commit/push/backup status with the next action. Checkpoint unfinished work
 honestly; a session boundary does not turn an incomplete feature into a delivery.
-For publishing, obtain the user's target and appropriate credentials, use staging,
-remove sample content, use a real production database and verify real email delivery.
-Follow docs/LAUNCH.md for the inspected host's Git deployment, private data/media
-migration, staging evidence, production authorization, live verification and rollback.
-Configure and test the actual pipeline; this repo's CI currently runs checks only.
-The local preview does not automatically deploy or configure domains/payments.
-For authorized source publication, review the staged diff and file list, verify
-the destination and branch, then report the actual commit/push result. Git
-publication and website hosting deployment are separate actions.
+Default delivery: commit and push each completed section and verified fix to the
+supplied client repo as specified in GIT-WORKFLOW.md. Supplying the project-output
+URL authorizes normal source pushes unless explicitly restricted. Report actual
+commit/branch/push outcomes and immediately request missing private-repo access
+when blocked; never silently finish with unpushed work.
+
+Finish with tested source, compiled runtime assets, admin/editing guides and manual
+hosting instructions from LAUNCH.md in the README/handover. The user connects Git
+to cPanel/Plesk/another host and deploys. Do not request hosting access, wait for
+staging, configure DNS or add deployment automation during ordinary development.
+Document database/media migration separately and report any unverified production
+requirements. Git publication is delivery of code, not a claim the website is live.
+Keep SESSION-HANDOFF.md/progress records current and report all remaining gaps.
 
 ## An existing WordPress installation
-
 If the user already has a site, inspect it first. Do not run the local bootstrap
 against it; the bootstrap has no arbitrary target-path option. Use the existing
 reversible installer when the two package destinations are absent:

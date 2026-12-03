@@ -104,7 +104,10 @@ Company details are public editorial data, not credentials or traveler records.
 5. Update ADMIN-GUIDE.md and PROJECT-PROGRESS.md with actual paths, role, save action,
    verification/evidence, limitations and review decision. A section lacking usable
    admin controls is unfinished even if its screenshot looks correct.
-6. Present a short update: what is complete, the preview, where to edit its content
+6. Follow GIT-WORKFLOW.md: commit/push the completed section or verified fix to the
+   supplied project repo before presenting it. Report actual commit/branch/push or
+   blocked status; prompt for missing access if needed. A push does not approve the design.
+7. Present a short update: what is complete, the preview, where to edit its content
    and how to save, what was verified and any material gap, then the review request.
    Explain only fields relevant to this section; do not dump the complete manual.
 

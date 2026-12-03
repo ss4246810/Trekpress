@@ -30,7 +30,10 @@ in the appropriate tracked project directory and connect the runtime to it;
 preserve existing behavior and review any move before changing references.
 Keep required final assets/lockfiles/build output with their source as appropriate.
 
-Honor GIT-WORKFLOW.md: if commits are authorized, make coherent reviewed checkpoint
+Honor GIT-WORKFLOW.md: a supplied project destination authorizes normal commits/
+pushes unless explicitly restricted. Push every completed section and verified fix,
+not only end-of-session work; report access failures and ask for missing access.
+For authorized commits, make coherent reviewed checkpoint
 commits including the handoff/progress record. Clearly label work-in-progress when
 unfinished; commit does not mean feature approval or tests passed. Push only to
 the established destination/branch when already authorized, verify the result,

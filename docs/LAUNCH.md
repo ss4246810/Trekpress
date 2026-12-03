@@ -1,146 +1,148 @@
-# Go live with AI and Git
+# Manual hosting setup after GitHub delivery
 
-Use this when the user requests staging, production launch or Git-based deployment.
-The repo supplies WordPress packages and project workflows, not a provisioned host
-or universal deployment integration. The agent completes preparation and testing
-with available tools, reuses supplied decisions/access, and reports concrete gaps.
+Default responsibility: the AI builds/tests the WordPress project, pushes source
+checkpoints and the final tested release to the client's Git repository, and
+writes the hosting handover. The user connects cPanel, Plesk or another host and
+performs deployment. Development must not wait for hosting credentials or staging.
+Do not ask for hosting login, change DNS, provision servers or configure deployment
+as part of ordinary development. Separate explicit hosting assistance can expand
+that scope later; do not assume it from a source repository URL.
 
-## 1. Establish the target and scope
+## What the AI delivers
 
-Read AGENTS.md, PROJECT-BRIEF.md, SESSION-HANDOFF.md and the actual project code.
-Confirm the client repository/branch, active theme and required project plugins,
-hosting account/server, staging and production URLs, intended domain and available
-access. Inspect the host's current official documentation and runtime/database/
-deployment capabilities. Reuse known values; ask only for missing choices/access.
-Never publish client code to framework upstream because the clone inherited it.
+- The actual active theme, Core and required project plugins, compiled production
+  CSS/JS and approved assets/runtime dependencies in Git. Keep source/lockfiles.
+- A verified final commit/branch (and release reference if used), build/test results,
+  any remaining limitations and the admin/content guide. Do not call unfinished or
+  untested features production-ready merely because source was pushed.
+- Project-specific handover in HANDOVER.md: repo/branch/release, actual theme/plugin
+  slugs, source-to-WordPress paths, runtime requirements and manual install steps.
+  Give cPanel/Plesk steps below, filling known values. If hosting paths are unknown,
+  show explicit placeholders and explain how the user finds them; do not block coding.
+- Private database/media backup or migration instructions/status for the user.
+  Git does not contain the site's pages, menus, settings or uploads. No credentials,
+  database dumps, local config, .cache or private references belong in Git.
 
-Use hosting that actually runs WordPress with supported PHP, a production
-MySQL/MariaDB database and HTTPS. GitHub stores source; GitHub Pages serves static
-sites and does not run this PHP/WordPress backend. A PHP development server and
-the ignored local preview are not production hosting. Do not purchase a domain,
-plan or paid integration without that decision/authorization. Obtain secrets
-through the environment's private mechanism, not committed files or public chat.
+GitHub is the source delivery point, not WordPress hosting. Install WordPress on
+hosting with compatible PHP and a production MySQL/MariaDB database. The repository
+root is not a WordPress document root; deploy only its intended runtime packages.
+Existing .github/workflows/checks.yml runs checks, not hosting deployment.
 
-Record the target, branch, deployment method, access locations without values,
-backup owner and launch/update authorization in the brief. Git push permission
-does not itself authorize changing a production site or DNS. If production launch
-is not yet authorized, prepare a concrete staging release and verification first,
-then ask for the specific cutover. Do not repeat approval already given for the
-same target and action. Existing live sites require inspection and a preserved
-backup before changes; do not overwrite them with the local preview.
+## Before connecting any hosting panel
 
-## 2. Prepare a reproducible source release
+1. Choose the final tested commit/branch from the handover. During development the
+   agent pushes sections/fixes, including work still awaiting client review; these
+   checkpoints are not automatically a complete release. Keep hosting deployment
+   manual so development pushes do not unexpectedly publish unfinished sections.
+2. Use the host's WordPress installer or an existing authorized WordPress site.
+   Confirm its actual root and back up any existing site before replacing packages.
+3. For a private GitHub repo, authorize the hosting account's SSH public key as a
+   read-only repository deploy key. Keep the private key on the hosting account.
+   Development-agent write access and hosting read access are separate credentials.
+4. Keep the Git checkout outside the public WordPress directory. Map packages:
 
-Review source/diffs, .gitignore and required assets. Run the active theme's actual
-production build, repository checks, regression tests and relevant real WordPress/
-browser tests. Include compiled CSS, required fonts/images/notices, lockfiles and
-runtime dependencies in the deployable packages. Include the actual custom theme,
-not just the optional default TrekPress theme. Record the source commit and results.
-
-Keep credentials, .git, node_modules/dev tools, .cache, private references, database
-dumps and local wp-config.php out of the public release. Production configuration,
-WordPress core, media and database are managed by the host/deployment plan. Do not
-point the web root at this entire starter repository; its root is not WordPress.
-
-This repo's .github/workflows/checks.yml validates builds/tests; it is **not** a
-configured production deployment workflow. Do not claim automatic deployment just
-because CI passes or a commit was pushed.
-
-## 3. Connect Git to the host
-
-Prefer the host's supported native Git/release integration when it meets the
-project's needs. Otherwise configure an appropriate CI-to-host SSH/SFTP or existing
-deployment system. Inspect current provider/tool documentation before configuring
-it; do not invent provider settings or install an unrelated hosting stack.
-
-Map only the required packages into the host's installed WordPress, for example:
-
-| Source | Host destination |
+| Repository source | Destination inside the host's installed WordPress |
 | --- | --- |
-| wp-content/plugins/trekking-platform-core/ | WordPress wp-content/plugins/trekking-platform-core/ |
-| wp-content/themes/ACTUAL-ACTIVE-THEME/ | WordPress wp-content/themes/ACTUAL-ACTIVE-THEME/ |
-| Required project plugins/child theme/runtime assets | Their inspected WordPress destinations |
+| wp-content/plugins/trekking-platform-core/ | wp-content/plugins/trekking-platform-core/ |
+| wp-content/themes/YOUR-ACTIVE-THEME/ | wp-content/themes/YOUR-ACTIVE-THEME/ |
+| Required project plugins or child theme | Their matching inspected wp-content paths |
 
-Use restricted deployment access and verified server identity; keep keys/tokens
-in private host/CI secrets. Configure the agreed branch/environment trigger and
-test the mapping on staging. Build before delivery or use the host's supported
-build stage; never ship a browser Tailwind compiler. Preserve host config, uploads,
-unrelated plugins/themes and persistent directories. Do not use whole-site delete
-syncs or deploy local symlinks pointing to a developer machine.
+Replace YOUR-ACTIVE-THEME with the actual slug in your handover. Do not deploy the
+optional default theme instead of your custom theme. Preserve wp-config.php,
+uploads, unrelated plugins/themes and host-owned files. Do not copy local symlinks,
+.git, node_modules, local email interception or SQLite database drop-ins to hosting.
 
-For automatic updates, run checks before deployment, serialize deployments to the
-same environment and use the agreed production approval/authorization policy.
-Protect deployment secrets from untrusted pull-request code. Record a manual
-recovery path if the host lacks native Git automation. A config file alone is not
-a verified deployment: test one actual staging release and observe its result.
+## cPanel: connect and pull manually
 
-## 4. Migrate initial content and media separately
+Menu availability depends on the hosting plan; ask the provider if Git/SSH is absent.
 
-Source deployment does not transfer pages, treks, menus, template assignments,
-settings, users or media. Follow SESSION-CONTINUITY.md for a consistent private
-backup and test restoration into staging. Preserve record/attachment relationships
-and serialized settings. Use WordPress-aware URL migration, such as a scoped,
-dry-run-first WP-CLI search-replace, instead of blind SQL/text replacements.
-Inspect site-specific plugin tables/options and verify the migration's scope.
+1. Open cPanel → Files → Git Version Control → Create. Enable cloning, enter your
+   private repository's SSH clone URL, choose a non-public repository path such as
+   /home/CPANEL_USER/repositories/PROJECT, and complete creation.
+2. Configure the hosting SSH key/private-repository access first if cloning fails.
+   Follow the provider's SSH configuration and verify the repository can be read.
+3. In the repository's Manage screen select the intended branch and use Pull or
+   Deploy → Update from Remote to fetch the delivered release.
+4. cPanel's Deploy HEAD Commit requires a committed .cpanel.yml at the repository
+   root. Its tasks must map only your owned packages into the installed WordPress.
+   Adapt this initial-copy example to the real account/site/theme paths before use.
+   Commit/push the adapted file in the source repo, then Update from Remote again;
+   an uncommitted file edited only in the hosting checkout is not enough:
 
-If local data uses SQLite and the host uses MySQL/MariaDB, choose and test a
-compatible migration/conversion process on staging. Do not import a raw SQLite
-dump as MySQL, copy the SQLite database drop-in into production, or claim the
-local bootstrap performs cross-engine migration. A WordPress content export alone
-may omit settings, plugin tables and other required state; verify the full result.
+```yaml
+---
+deployment:
+  tasks:
+    - /bin/mkdir -p /home/CPANEL_USER/public_html/wp-content/plugins/trekking-platform-core
+    - /bin/mkdir -p /home/CPANEL_USER/public_html/wp-content/themes/YOUR_THEME
+    - /bin/cp -R wp-content/plugins/trekking-platform-core/. /home/CPANEL_USER/public_html/wp-content/plugins/trekking-platform-core/
+    - /bin/cp -R wp-content/themes/YOUR_THEME/. /home/CPANEL_USER/public_html/wp-content/themes/YOUR_THEME/
+```
 
-Provision the correct production config/salts and credentials privately. Do not
-copy the local email-intercept mu-plugin, local admin credentials/debug settings,
-test accounts, demo data or localhost URLs. Configure real mail and verify delivery
-to controlled inboxes with synthetic booking requests. Keep public contact email
-and notification routing distinct. Actual payments/inventory require their own
-implemented and verified integrations; pending requests remain pending requests.
+5. After reviewing the paths and backup, choose Deploy HEAD Commit and inspect the
+   deployment result. If you do not use deployment tasks, copy only these packages
+   from the private checkout with File Manager or the host's supported file tools.
+   The YAML above does not install WordPress or migrate its database/media.
+6. In WordPress admin activate the required plugins and your actual theme. Complete
+   the initial content/media steps below and verify the site.
 
-For an existing live site, agree how to preserve edits/bookings arriving during
-migration and cutover. After launch, production is the authority for customer data.
-Subsequent code pushes must not reimport the development database or overwrite
-new bookings/uploads. Apply only deliberate, versioned, verified schema/content
-migrations where required, with a compatible backup/rollback plan.
+The example is an initial copy, not an atomic update/rollback system. For later
+releases account for removed files: back up and replace only the owned code packages
+using your host's release mechanism, rather than leaving obsolete files behind.
+Never delete or replace the entire WordPress tree to update a theme/plugin.
 
-## 5. Verify staging, then the authorized live release
+Official steps: [cPanel Git management](https://docs.cpanel.net/cpanel/files/git-version-control/),
+[deployment tasks](https://docs.cpanel.net/knowledge-base/web-services/guide-to-git-deployment/),
+[private repository access](https://docs.cpanel.net/knowledge-base/web-services/guide-to-git-set-up-access-to-private-repositories/).
 
-On staging test the real URLs, header/footer/menu links, every page/template,
-media/local fonts, responsive layouts and admin editing. Verify intended staff
-access and denied/public access, private booking visibility, validation/errors,
-stored requests and actual mail delivery. Record per-feature results under the
-normal QA workflow. Check host runtime/build logs without exposing secrets.
+## Plesk: connect and pull manually
 
-Prepare the exact release commit/artifact, staging evidence, backup/restore
-references and rollback steps before any missing production confirmation. Once
-authorized, deploy the release, apply only planned data changes, configure the
-domain/DNS and HTTPS through available authorized access, and clear relevant
-caches. DNS cutover can affect an existing site; preserve current records and
-avoid incidental email/MX changes. Do not repeatedly ask permission for actions
-already included in the established launch scope.
+1. Open Websites & Domains → Git → Add Repository and enter the client repo URL.
+   For private SSH access, register Plesk's public key as a GitHub deploy key.
+2. Choose No deployment initially, or Manual deployment to a provider-approved
+   non-public target. Avoid copying the whole repository into httpdocs.
+3. Pull Updates for the delivered branch. Copy only the mapped packages into
+   WordPress using File Manager or reviewed deployment actions with verified paths.
+4. For configured manual actions, choose Deploy and inspect results. Activate the
+   theme/plugins, then complete the content steps below.
 
-Verify the actual live domain after cutover: HTTPS/redirects, key public routes,
-admin login/editing, media, booking storage/errors and controlled email delivery.
-Confirm intended search visibility and production error/log handling; staging
-should remain appropriately restricted. Run representative performance checks
-on the deployed host; local scores are not production evidence. Report DNS/TLS
-propagation or failed checks as pending rather than declaring the launch complete.
+Keep webhooks/automatic deployment off for this workflow. Confirm provider paths/settings.
+[Official Plesk instructions](https://docs.plesk.com/en-US/obsidian/customer-guide/websites-and-domains/git-support/using-remote-git-hosting.75848/).
 
-Record the live URL, delivered commit, pipeline/release result, performed checks,
-unresolved issues, backup owner and recovery steps in PROJECT-PROGRESS.md,
-SESSION-HANDOFF.md and HANDOVER.md. A successful push, CI run and live-site health
-check are distinct outcomes; report each accurately.
+## Another hosting panel
 
-## Roll back and maintain
+Use its Git/repository connection and private SSH-key instructions. Clone into a
+private location, select the delivered release and manually map only theme/plugin
+packages into WordPress. If Git is unavailable, use the host's file tools to copy
+the same packages from the delivered source. No ZIP-based workflow is required.
+The AI supplies project-specific paths/instructions; the user performs connection
+and deployment. Check the provider's official docs for its exact controls.
 
-Keep the previous deployable source artifact and identify database compatibility
-before rollout. On a failed release, restore compatible prior code using the
-host's release mechanism, preserve new customer data and verify the site again.
-Do not blindly restore an old database over new bookings; data recovery needs its
-own explicit plan. Configure/update backups and deployment monitoring only within
-the requested scope. Document how future authorized Git updates deploy and how
-the client edits content through WordPress without a code deployment.
+## Initial content and live verification: user steps
 
-References: [WordPress hosting requirements](https://wordpress.org/about/requirements/),
-[GitHub Pages limitations](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site),
-[WordPress migration](https://developer.wordpress.org/advanced-administration/upgrade/migrating/),
-[serialization-aware search-replace](https://developer.wordpress.org/cli/commands/search-replace/).
+- Restore/migrate the private database and uploaded media using the provided tested
+  procedure; preserve IDs, relationships, options, menus and template assignments.
+  If development used SQLite and hosting uses MySQL/MariaDB, use a compatible,
+  separately tested migration. A raw SQLite dump is not a MySQL import, and a
+  content-only WordPress export may omit settings/plugin data. Ask for migration
+  help if no verified procedure/artifact was delivered; Git alone cannot restore it.
+- Use WordPress-aware URL replacement with a reviewed dry run where needed.
+  Configure production database access/salts privately. Do not deploy local
+  credentials, test users, sample claims, debug output or trekpress-local-mail.php.
+- Configure domain/HTTPS using your hosting provider. Verify public pages, links,
+  responsive layout, Media Library images, admin editing, booking storage/errors
+  and real delivery to controlled inboxes. Local preview mail tests did not prove
+  production email. Pending booking requests remain requests unless additional
+  transactional functionality was implemented and tested.
+- Confirm intended search visibility, remove test/demo content, retain a backup
+  and record the deployed release. Keep an existing live site's new bookings/edits
+  safe during migration; do not replace them with an older development database.
+
+For future updates: the AI pushes a verified fix/section to GitHub; the user chooses
+which release to pull/deploy in the panel. Update code only, preserving live
+uploads/database/config. Apply explicit migrations separately when needed. Keep
+prior code and a compatible rollback plan; do not restore an old database over new
+customer records as a routine code rollback.
+
+References: [WordPress migration](https://developer.wordpress.org/advanced-administration/upgrade/migrating/),
+[serialization-aware URL updates](https://developer.wordpress.org/cli/commands/search-replace/).

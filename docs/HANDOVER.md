@@ -15,10 +15,10 @@
 - Booking follow-up owner and notification delivery test:
 - Privacy/data retention decisions:
 - Hosting/deployment/backup owner:
-- Live/staging URLs, deployed source commit and actual deployment/health-check results:
-- Git deployment trigger/branch, private access locations and future code-update steps:
-- Initial data/media migration, production-data preservation and rollback compatibility:
-- ZIP checksums and deployment date:
+- Final source repository/branch/commit, remote verification and any unpushed checkpoints:
+- Manual cPanel/Plesk/other-host connection steps, actual package paths and future pull/update steps:
+- Private initial data/media migration instructions/status, production prerequisites and user-owned backups:
+- Source release/artifact reference and delivery date (user deploys separately):
 - Staging QA results and unperformed checks:
 - Section review decisions, approved deviations and outstanding client reviews:
 - Font sources/licenses and measured CSS/font/image loading evidence:
@@ -28,5 +28,7 @@
 - Source save/commit/push level and private database/uploads restore verification:
 - Remaining issues / maintenance agreement:
 
-Use a staging deployment and verified backup before production. Keep plugin data
-when changing the theme. Deliver the new client repo separately from framework upstream.
+The default AI deliverable is tested source pushed to the client repo and manual
+hosting instructions from LAUNCH.md; the user performs hosting connection/deployment.
+List production checks the user must perform rather than claim they ran locally.
+Keep plugin data when changing themes and deliver separately from framework upstream.

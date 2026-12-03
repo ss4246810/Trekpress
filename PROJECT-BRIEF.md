@@ -12,7 +12,7 @@ established answers for later tasks and record their source without secrets.
 - Project owner:
 - Startup identity/history choice established from (user answer/existing record, date):
 - Git destination repository/owner and branch (or keep local):
-- Git publication preference and established commit/push authorization:
+- Git publication mode (supplied destination = commit/push each completed section/fix; record explicit restrictions):
 - Working environment, continuity/private backup location or owner, and any planned machine transfer:
 - Additional files/folders the client wants kept local; inclusion exceptions:
 - Domain and local WordPress URL:
@@ -35,8 +35,8 @@ established answers for later tasks and record their source without secrets.
 - Languages and accessibility requirements:
 - Integrations (mail, analytics, SEO, optional payment provider):
 - Hosting, PHP/WordPress versions and deployment process:
-- Staging/live domains, release branch/method and established launch/DNS authorization:
-- Private deployment access locations, initial data migration and persistent-data/rollback owners (no secrets):
+- Manual hosting handover: delivered repo/branch/release and known theme/plugin paths (hosting access not needed):
+- Private data/media migration instructions/status and user-owned hosting/backup responsibilities (no secrets):
 - Acceptance criteria and launch date:
 - Performance targets and measurement conditions, if supplied:
 

@@ -31,7 +31,7 @@ Use `npm run setup` for an isolated local WordPress environment, implement the
 design/content, run checks and return a verified preview. Do not stop with a plan,
 give the user avoidable admin setup chores, or describe an unimplemented mockup as
 a finished project. For supplied designs read `docs/DESIGN-INTEGRATION.md`.
-System prerequisites, unavailable private design sources and hosting credentials
+System prerequisites, unavailable private design sources and repository access
 can still require user input; state a concrete blocker rather than promising it away.
 
 ## Choose the available database
@@ -135,30 +135,39 @@ later sections, fixes or resumed sessions.
 For a client website build, inspect the existing
 repository and ignore rules, apply standard generated/private-file exclusions,
 then ask once about additional files to keep local and the client's destination
-repository/publishing preference when those answers are not already supplied.
+repository when not already supplied; record any explicit publication restrictions.
 The cloned TrekPress remote is framework provenance, not automatically the
 destination for a client's website. Once required identity/history choices are
-recorded, continue local implementation while optional exclusions/publication
-preferences are pending; do not push to an unconfirmed destination. Honor
+recorded, continue local implementation while optional exclusions are pending.
+A supplied project-output repo URL authorizes normal commits/pushes; do not wait
+for redundant publication approval. Never push to an unconfirmed destination. Honor
 existing authorization for the same repository instead of repeatedly asking.
 Keep source, lockfiles, licensed required assets and required compiled CSS tracked.
 Review the staged file list/diff before commits and verify the remote before pushes.
 Framework maintenance retains the established repository and authorization.
 
-## Requested staging and production launch
+## Source delivery and manual hosting
 
-For launch/deployment requests read docs/LAUNCH.md. Reuse the established client
-repo and inspect the actual hosting target, active theme/plugins, database and
-access. Prepare/test a reproducible staging release and private data/media backup;
-configure supported Git deployment for that host when requested. Source push,
-CI success, content migration and verified live launch are separate outcomes.
-Never deploy the local preview tree/config/email interception, overwrite live
-customer data on code pushes or assume GitHub Pages can run WordPress. SQLite
-to MySQL migration needs a separately tested process. Preserve uploads/config and
-existing records, verify real email, domain/HTTPS and dynamic behavior, and record
-release/rollback evidence. Complete staging/preparation before requesting any
-missing production cutover approval; honor launch authorization already supplied.
-This repository's current CI checks do not constitute configured live deployment.
+The default development deliverable is the tested WordPress project source,
+compiled production assets and project guides pushed to the client's GitHub repo.
+A supplied project destination URL authorizes normal commits/pushes unless the
+user explicitly restricts them. After every completed/self-checked section or
+verified error/bug fix, run relevant checks, review/stage intended new and changed
+source, commit and push to that destination before the section review update.
+Report actual commit/branch/push status; do not wait for another push prompt or
+whole-project completion. Try private-repo access early. If access/push fails,
+report the error and ask for the specific missing access immediately, keep an
+explicit unpushed queue and never silently finish as local-only. Follow
+GIT-WORKFLOW.md for destination verification and supported branch protections.
+
+Follow docs/LAUNCH.md to provide manual cPanel, Plesk or other hosting instructions
+in the README/handover. The user connects the repository and deploys the site;
+ordinary development must not request hosting credentials, set up servers/DNS or
+wait for staging. Do not add deployment automation or copy the local preview to
+hosting by default. Git stores code, while database/media migration remains a
+separate documented private step. Hosting support requires a separate explicit
+request. Report code/test/push results accurately; do not claim an untested feature
+or an undeployed site is production-verified.
 
 ## Project Objective
 Build a professional, responsive WordPress trekking and
