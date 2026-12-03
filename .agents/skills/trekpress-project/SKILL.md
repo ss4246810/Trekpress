@@ -20,7 +20,7 @@ independent implementation while optional answers are pending.
 Use clearly identified placeholders for absent company content; do not invent
 operator facts, testimonials, credentials, prices or availability.
 Record review mode and the discovered page/section inventory in
-`PROJECT-PROGRESS.md`. Supplied designs default to section review checkpoints;
+`PROJECT-PROGRESS.md`. Both new builds and supplied designs default to section review;
 honor an explicit user request for autonomous delivery instead of waiting.
 
 ## Establish client Git preferences
@@ -57,7 +57,12 @@ to fetch or read every reference before implementation.
 
 ## Implement the project
 
-Read `docs/PERFORMANCE.md` and the performance skill for every website build. Resolve
+Read `docs/CLIENT-EDITING.md`, `docs/PERFORMANCE.md` and the performance skill for
+every website build. Implement each section with its admin editing controls,
+verify saved edits on the public page and maintain ADMIN-GUIDE.md. Reuse existing
+WordPress/plugin editors and extend them for concrete gaps; add another plugin
+only when needed and after checking compatibility, licensing and performance.
+Routine client content must not require code changes or a CSS rebuild. Resolve
 shared fonts/assets before visual comparisons; obtain only required licensed font
 files, serve them locally and keep CSS source-driven and compiled. Measure resource
 costs and behavior; do not promise a speed score from code inspection.
@@ -65,18 +70,25 @@ costs and behavior; do not promise a speed score from code inspection.
 For a new design, read the theme, Tailwind and travel UI skills as needed. Implement
 the brief in the theme using the actual plugin data contract. Create and populate
 pages/menus through WordPress APIs or the local WP-CLI; do not give the user admin
-chores that the agent can complete with the available tools.
+chores that the agent can complete with the available tools. Work header, hero,
+each planned section and footer in order. Complete the frontend and admin editing
+experience, check responsive output against the brief/agreed direction, and present
+it for client review before the next dependent section. In every completed-section
+update explain the actual admin path/field and save action in plain language,
+with the preview, verification and any gaps. Honor autonomous delivery instead of
+waiting when explicitly requested; never invent an exact reference for a new design.
 
 For supplied design/theme work, read `docs/DESIGN-INTEGRATION.md` before modifying
 files. Inventory source format, assets, template ownership, build system and any
 existing content model. Reuse the supplied design and preserve its working behavior.
 Work in reference order: header, hero, each remaining section and footer. For each,
-implement, connect real data, build, compare screenshots at matching viewports and
-fix observed differences before presenting the result. Update PROJECT-PROGRESS.md
-with evidence, remaining mismatches and the review decision. Default to awaiting
-the client's review before the next dependent visual section; continue independent
+implement, connect real editable data and verify saved admin changes, build,
+compare screenshots at matching viewports and fix observed differences before presenting the result. Update PROJECT-PROGRESS.md
+with evidence, admin field mappings, remaining mismatches and the review decision.
+Explain where the client edits this section and how to save alongside its preview.
+Default to awaiting the client's review before the next dependent visual section; continue independent
 work where useful. When asking at a checkpoint, explain that the supplied-design
-review mode in this skill and docs/DESIGN-INTEGRATION.md is the reason, and link
+review mode in this skill and docs/CLIENT-EDITING.md is the reason, and link
 the applicable instruction. In autonomous mode, continue after self-review and mark
 client approval as pending. Never invent approval or claim an unverified exact match.
 If the pause follows this skill's default rather than an explicit client review
@@ -99,7 +111,9 @@ Start the preview with `npm run start` in a persistent terminal; run `npm run de
 when continued styling work needs a watcher. Verify the URL actually responds.
 
 Return the preview/admin URLs, local login location (`.cache/local/site.json`),
-implemented pages, verification and any material gaps. Keep credentials out of Git.
+implemented pages, ADMIN-GUIDE.md, verification of saved edits/staff access and
+any material gaps. A section without usable editing controls remains unfinished.
+Keep credentials out of Git.
 Before an authorized commit/push, inspect staged files/diffs, confirm required
 assets remain included and verify the actual push destination and branch. Report
 the commit and push status honestly. Do not send client code to framework upstream

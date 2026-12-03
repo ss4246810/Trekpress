@@ -60,3 +60,12 @@ currency requires backend, frontend, emails and formatting changes together.
 Booking records use inherited WordPress `post` capabilities, while trip content
 uses custom capabilities. Validate staff roles against your privacy requirements;
 Trek Manager is not a dedicated booking-management role in this version.
+
+## Shared company details
+
+`trekking_get_company_details()` returns the plugin-owned `trekking_company_details`
+option as a known-key array: `email`, `phone`, `address`, `hours`, `facebook`,
+`instagram`, `youtube`. Each value is a string; unset fields return empty strings.
+Edit through Settings → TrekPress Company Details (administrator). The starter
+footer hides absent fields. Escape values for the output context in custom themes.
+These are public editorial details; they do not change administrator/booking emails.

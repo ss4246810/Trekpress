@@ -57,13 +57,13 @@ To check its actual loaded context without modifying the project, ask:
 
 ```text
 Read only. Identify the TrekPress repository instruction entrypoint you used,
-the project-build skill, the setup/start commands, the supplied-design review
+the project-build skill, the setup/start commands, the section-review and admin-editing
 default and the Git destination rule. Do not edit files, run setup or show secrets.
 ```
 
 Expected facts: AGENTS.md is the shared source; the project skill is
 `.agents/skills/trekpress-project/SKILL.md`; commands are `npm run setup` and
-`npm run start`; supplied designs use section reviews unless autonomous delivery
+`npm run start`; both build paths use section reviews unless autonomous delivery
 was requested; an inherited framework remote is not an assumed client destination.
 This checks observed instruction use, not just whether a rule file exists.
 

@@ -17,7 +17,8 @@ Do not mark checks complete from code inspection alone.
 - From a fresh clone run `npm run setup -- --demo`, then `npm run start`.
 - Verify the returned website URL and log into `/wp-admin/` using the generated
   credentials in `.cache/local/site.json`.
-- Stop the server and run `python3 tests/local_preview.py` for HTTP/login smoke checks.
+- Stop the server and run `python3 tests/local_preview.py --editing` for HTTP/login and company editing checks
+  on a disposable site with the bundled theme.
 - Rerun setup: credentials, existing page content and a custom active theme survive.
 - The optional demo seed is not duplicated; local email remains intercepted.
 
@@ -34,6 +35,23 @@ Do not mark checks complete from code inspection alone.
 - Submit a synthetic booking request, invalid fields and wrong/closed departures;
   verify storage, error behavior and sandboxed email delivery.
 - Demo import/removal only locally; no synthetic reviews or unverified claims at handover.
+
+## Client editing and section completion
+
+- Both new builds and supplied designs follow CLIENT-EDITING.md section reviews;
+  autonomous delivery keeps self-checks and editing guidance without waiting.
+- Every routine client-owned text/image/link/record and agreed layout option has
+  a clear existing or implemented admin control. No routine edits require source
+  changes or CSS builds. Verify bounded layout states and optional/long content.
+- Save an edit, reload its admin screen and confirm the public page changes; restore
+  synthetic values. Verify intended staff access, denied access and save protection.
+- Company details reuse one plugin-owned source across sections; supplied themes
+  explicitly connect it. Existing theme/plugin editors and content are preserved.
+- Each completed-section update includes the preview, actual admin path/field,
+  save action, performed checks, any gap and review request in plain language.
+- ADMIN-GUIDE.md covers every delivered section and is included in the handover.
+- Run the optional `tests/admin-editing.php` integration test on a disposable site
+  with the bundled theme; adapt assertions for supplied themes.
 
 ## Browser and delivery
 

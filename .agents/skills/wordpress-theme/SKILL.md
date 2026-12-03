@@ -27,6 +27,18 @@ To add a trip detail page, first discover the registered trip post type. If it i
 
 For a block theme, use its HTML templates, patterns, and supported editor styling rather than adding a classic PHP template that WordPress will not select.
 
+## Client editing
+
+For website builds read docs/CLIENT-EDITING.md. Native menus and Site Identity own
+shared navigation/branding. Use the active theme's supported page/block fields
+and constrained appearance controls for editable sections and layout choices;
+preserve a supplied theme's editors. Connect every routine client text/image/link
+to its real data source. Do not move portable company/trip data into theme mods.
+Save a synthetic change and verify the editor and public page; test blank/long
+content and the offered layout states. Document actual admin paths/save actions in
+ADMIN-GUIDE.md and explain them in each completed-section update. A visual mockup
+without working editors is incomplete.
+
 ## Completion checks
 
 Verify the affected template with populated, empty, and unavailable content; pagination and 404 behavior where applicable; logged-in admin bar; mobile navigation; and plugin output within the page. Run available PHP lint and frontend build checks. Summarize changed templates and any data assumptions without claiming an unperformed theme activation or deployment.

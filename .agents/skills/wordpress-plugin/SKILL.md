@@ -29,6 +29,15 @@ Inspect existing plugin headers, namespaces or prefixes, autoloading, hooks, dat
 
 A “Trek Departures” plugin can own departure records and expose a public read endpoint containing date, published price, currency, and availability label. Administrative seat adjustments use a separate protected route. Its theme-facing render callback returns a responsive departure list; reservation creation must revalidate availability server-side rather than trusting that public response.
 
+## Client editing
+
+For website builds read docs/CLIENT-EDITING.md. Reuse existing TrekPress fields
+and company details before adding another plugin or duplicate data model. Extend
+portable content with clear grouped editor fields, native Media Library/record
+pickers, repeatable rows where needed and concise help text. Use the Settings API
+or protected metadata saves; preserve existing values and verify staff access.
+Save/reload/verify rendered changes and document exact admin paths in ADMIN-GUIDE.md.
+
 ## Verification
 
 Exercise first activation, an upgrade from the previous schema, repeated migration execution, deactivation/reactivation, and relevant failure paths in a disposable environment. Check endpoint access as anonymous, low-privilege, and authorized users. Use existing integration tests and lint tools; do not perform destructive lifecycle tests on live records.

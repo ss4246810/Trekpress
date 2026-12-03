@@ -7,6 +7,8 @@
 - Theme and optional child theme:
 - Design/content approval:
 - Staff roles and training:
+- ADMIN-GUIDE.md with actual section/content/layout editing paths and save actions:
+- Saved-edit, public-output and staff-access verification; remaining editing gaps:
 - Booking follow-up owner and notification delivery test:
 - Privacy/data retention decisions:
 - Hosting/deployment/backup owner:

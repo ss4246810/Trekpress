@@ -7,7 +7,8 @@ Use AGENT-COMPATIBILITY.md for supported entrypoints and capability checks. Nati
 skill discovery is optional; read the relevant files directly with the current
 agent's tools. No specific model SDK or MCP server is required.
 The agent also maintains PROJECT-PROGRESS.md, applies PERFORMANCE.md automatically,
-and follows DESIGN-INTEGRATION.md's section review workflow for supplied designs.
+and follows CLIENT-EDITING.md for editable sections and reviews in both build paths.
+Supplied designs also use DESIGN-INTEGRATION.md for visual matching.
 
 ## 1. Turn the request into the project brief
 
@@ -16,7 +17,8 @@ visual preferences, required pages, integrations and unknowns. Proceed with usef
 work when a missing optional asset does not block implementation. Keep placeholders
 visibly identified; user review is still needed for factual content.
 Record the reference source/viewports, actual section inventory and review mode.
-Supplied designs default to section review: compare and fix each section before
+Both new builds and supplied designs default to section review: complete the
+section and its editable admin controls, verify saved edits, compare and fix it before
 presenting it to the client and waiting for approval of the next dependent section.
 An explicit autonomous-delivery request overrides that wait while retaining
 self-checks and progress updates. Users do not need to repeat either preference.
@@ -114,13 +116,20 @@ process facility, or tell the user the exact start command if one is unavailable
 
 ## 3. Implement and populate
 
-Read docs/CUSTOMIZATION.md and docs/CONTENT-MODEL.md. Use the theme for presentation
-and the plugin for persistent content and business logic. Populate the actual
+Read docs/CLIENT-EDITING.md, docs/CUSTOMIZATION.md and docs/CONTENT-MODEL.md.
+Inventory existing editors/plugins and map each section to real editable fields.
+Extend the existing system for missing controls; install a plugin only for a concrete
+gap after checking its current official documentation and compatibility. Maintain
+ADMIN-GUIDE.md with actual paths, field labels, save actions and staff access.
+Use the theme for presentation and the plugin for persistent content and business logic. Populate the actual
 WordPress site with user-supplied content using WordPress APIs. The bootstrap
 alone provides a default shell; the AI agent must implement the requested design.
 Resolve required licensed local fonts and source-driven CSS builds before fine
-layout matching. For a supplied design, build and review header, hero and each
-reference section in order. Use real screenshots and track mismatches/decisions;
+layout matching. For either build path, complete and review the header, hero,
+each actual planned section and footer in order. Verify admin saves and public
+output for each before review. Explain its editing path and save action alongside
+every section preview. For supplied designs, compare with the actual reference.
+Use real screenshots and track mismatches/decisions;
 do not replace the reference with a generic travel layout. For a concept without
 a supplied reference, build from the brief and describe the result as a new design.
 
@@ -143,9 +152,10 @@ npm run build
 npm run check
 npm test
 TREKPRESS_TESTS=1 php .cache/local/tools/wp-cli.phar --path=.cache/local/wordpress eval-file tests/wordpress.php
+TREKPRESS_TESTS=1 php .cache/local/tools/wp-cli.phar --path=.cache/local/wordpress eval-file tests/admin-editing.php
 ```
 
-The last command targets the default TrekPress theme. Adapt theme-specific
+The integration commands target the default TrekPress theme. Adapt theme-specific
 assertions for a supplied custom theme. Test changed templates and workflows in
 WordPress, then check mobile/desktop, navigation, missing content, booking errors
 and successful pending requests with synthetic travelers. Follow QA-CHECKLIST.md.
@@ -154,7 +164,9 @@ Recheck the assembled page and approved sections affected by shared style change
 Record actual font/CSS/image loading and comparable performance evidence; a local
 lab score is not a production performance guarantee.
 
-Return working URLs, local login location, implemented features and actual checks.
+Return working URLs, local login location, implemented features, ADMIN-GUIDE.md
+and actual checks including saved-edit verification. Complete a role-appropriate
+editing walkthrough; list any content still needing developer changes as unfinished.
 For publishing, obtain the user's target and appropriate credentials, use staging,
 remove sample content, use a real production database and verify real email delivery.
 The local preview does not automatically deploy or configure domains/payments.

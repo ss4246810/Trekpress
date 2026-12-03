@@ -24,3 +24,8 @@ confirm inherited image rights before distribution.
 
 Repository docs provide full setup, content schema, booking scope and QA steps.
 BASE-BLUEPRINT.md is retained historical source context, not the current release status.
+
+Public company details are managed under Settings → TrekPress Company Details
+using the native Settings API. `trekking_get_company_details()` returns the shared
+contact/address/hours/social fields. The starter footer uses them; other themes
+must connect the helper. These fields do not change booking notification recipients.

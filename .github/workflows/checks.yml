@@ -30,7 +30,9 @@ jobs:
         if: matrix.php == '8.3'
       - run: TREKPRESS_TESTS=1 php .cache/local/tools/wp-cli.phar --path=.cache/local/wordpress eval-file tests/wordpress.php
         if: matrix.php == '8.3'
-      - run: python3 tests/local_preview.py
+      - run: TREKPRESS_TESTS=1 php .cache/local/tools/wp-cli.phar --path=.cache/local/wordpress eval-file tests/admin-editing.php
+        if: matrix.php == '8.3'
+      - run: python3 tests/local_preview.py --editing
         if: matrix.php == '8.3'
       - run: npm run package
       - uses: actions/upload-artifact@v4

@@ -50,6 +50,13 @@ if (!defined('ABSPATH')) {
                 ));
                 ?>
             </nav>
+            <?php
+            $button_label = get_theme_mod('trekpress_header_button_label', '');
+            $button_url = get_theme_mod('trekpress_header_button_url', '');
+            ?>
+            <?php if ($button_label !== '' && $button_url !== '') : ?>
+                <a class="trekking-button" href="<?php echo esc_url($button_url); ?>"><?php echo esc_html($button_label); ?></a>
+            <?php endif; ?>
         </div>
     </header>
     <main id="primary" class="site-main">

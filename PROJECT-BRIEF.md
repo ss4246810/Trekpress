@@ -14,11 +14,12 @@ details and the workflow's Git/review choices, while continuing independent work
 - Audience and primary visitor action:
 - Design references and what to adopt from each:
 - Exact integration or a new design; supplied desktop/mobile reference sizes:
-- Review mode (supplied designs default to section review; autonomous on request):
+- Review mode (both build paths default to section review; autonomous on request):
 - Logo, brand colors and font licenses:
 - Required font families/weights/languages and approved download sources:
 - Supplied photography and usage rights:
 - Navigation and required pages:
+- Staff editing roles, existing editors/plugins and required section/layout controls:
 - Destinations, treks and approved itinerary source:
 - Units (altitude in meters; duration in days/nights):
 - Pricing policy (framework currently estimates in USD):

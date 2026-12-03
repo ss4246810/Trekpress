@@ -50,15 +50,36 @@ check measured resource costs. Users should not have to request these basics.
 "Dynamic CSS" means automatic source-driven builds, not a browser compiler or
 expensive stylesheet generation on each WordPress request.
 
-For a supplied design, reproduce it faithfully and follow
-`docs/DESIGN-INTEGRATION.md`: foundation/assets, header, hero, then each actual
-reference section and footer. Build, compare, fix and present each section for
+For both a new design and a supplied design, follow docs/CLIENT-EDITING.md:
+foundation/assets, header, hero, then each actual planned section and footer.
+For a supplied design, reproduce it faithfully using docs/DESIGN-INTEGRATION.md.
+Build, connect editable data, verify admin saves, compare, fix and present each section for
 client review before moving to the next dependent visual section. Record progress,
 evidence and actual decisions in `PROJECT-PROGRESS.md`; never treat silence as
 approval. This is a visual review checkpoint, not repeated permission to run tools.
 If the user requests uninterrupted/autonomous delivery, self-review each section,
 share progress and continue without waiting; record client review as pending.
 These checkpoints apply to website implementation, not repository documentation edits.
+
+## Client-friendly editing is part of every section
+
+Read docs/CLIENT-EDITING.md for every website build. All routine client-owned
+content and agreed layout choices need clear working admin controls. Reuse native
+menus/Site Identity, page editing, existing TrekPress fields and plugin settings;
+extend the appropriate plugin/theme or add a necessary compatible plugin for real
+gaps. Do not leave hardcoded client content or require code/CSS edits for routine
+updates. Preserve a supplied theme's functioning editing system and content.
+Shared company details belong in the plugin; theme-specific appearance belongs
+in the active theme. Use Settings → TrekPress Company Details for the bundled
+public contact fields and Appearance → Customize → TrekPress Sections for bundled
+classic-theme display controls. Custom designs need explicit field connections.
+Before calling a section complete, save a synthetic change, reload the editor and
+verify its public output and blank/long-content/layout states. Check actual staff
+access. Maintain ADMIN-GUIDE.md and the editing map in PROJECT-PROGRESS.md.
+Every completed-section update must explain in plain language what was built,
+where the client edits its content (actual admin path/field), how to save, what was
+verified and any limitation, alongside the preview/review request. Routine tool
+updates need not repeat the manual. Never claim an untested control is working.
 
 ## Client project Git setup
 

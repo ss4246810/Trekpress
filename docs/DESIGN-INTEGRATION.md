@@ -5,6 +5,9 @@ brand assets or an accessible design link. Put local references in `design-refer
 or use the source path/link supplied by the user. That directory's inputs are
 ignored by Git; copy only approved final assets into the deliverable.
 
+Read CLIENT-EDITING.md for admin editing and client communication requirements.
+These apply alongside visual matching; a section is complete only when both work.
+
 ## Match the supplied design
 
 Reproduce the supplied layout and visual identity; do not turn an exact-integration
@@ -30,8 +33,10 @@ for the header, hero, fonts, CSS build or comparison.
 2. Implement the header first, then the hero, then each actual reference section
    in order, then the footer. Use the reference's sections rather than inserting
    generic travel sections. Handle additional pages in their own recorded order.
-3. For each section, connect the actual TrekPress data and interactions as it is
-   built. Preserve exact supplied assets, alignment, dimensions, spacing, font
+3. For each section, connect the actual TrekPress data, admin editing controls and
+   interactions as it is built. Map every routine content item and agreed layout
+   choice to a usable editor; verify a saved edit reaches the public page. Preserve
+   exact supplied assets, alignment, dimensions, spacing, font
    weights, colors, borders, shadows, image crops and visible states. Extract
    reusable parts without changing their appearance.
 4. Run the active theme's CSS build. Open the real WordPress preview, wait for
@@ -45,7 +50,9 @@ for the header, hero, fonts, CSS build or comparison.
    add duplicate loads, oversized media or new layout shifts.
 6. Present the completed section with a preview URL, reference/preview screenshot
    evidence, a short comparison result and any remaining differences. Keep detailed
-   measurements in PROJECT-PROGRESS.md; the client gets a concise review request.
+   measurements and saved-edit evidence in PROJECT-PROGRESS.md. Explain the actual
+   admin path/fields and save action for this section, update ADMIN-GUIDE.md and
+   give the client a concise review request.
    Do not make the client discover obvious mismatches that the agent can already fix.
 7. In the default **section review** mode, wait for client approval or corrections
    before the next dependent visual section. Continue useful independent work

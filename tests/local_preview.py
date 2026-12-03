@@ -1,4 +1,6 @@
 """Smoke-test a provisioned local site, including the real browser login route."""
+import argparse
+from html.parser import HTMLParser
 from http.cookiejar import CookieJar
 import json
 import os
@@ -14,7 +16,72 @@ from urllib.request import build_opener, HTTPCookieProcessor, Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 
 
+class SettingsFields(HTMLParser):
+    """Read the real Settings API form, including its nonce and saved values."""
+    def __init__(self):
+        super().__init__()
+        self.fields = {}
+        self.in_form = False
+        self.textarea = None
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == 'form':
+            self.in_form = attrs.get('action', '').endswith('/options.php')
+        if self.in_form and attrs.get('name'):
+            if tag == 'input':
+                self.fields[attrs['name']] = attrs.get('value', '')
+            elif tag == 'textarea':
+                self.textarea = attrs['name']
+                self.fields[self.textarea] = ''
+
+    def handle_data(self, data):
+        if self.textarea:
+            self.fields[self.textarea] += data
+
+    def handle_endtag(self, tag):
+        if tag == 'textarea':
+            self.textarea = None
+        elif tag == 'form':
+            self.in_form = False
+
+
+def check_company_editing(opener, site_url):
+    page_url = site_url + '/wp-admin/options-general.php?page=trekpress-company-details'
+    original = SettingsFields()
+    original.feed(opener.open(page_url, timeout=20).read().decode())
+    assert original.fields.get('option_page') == 'trekking_company', 'Company settings form missing.'
+    assert original.fields.get('_wpnonce'), 'Settings nonce missing.'
+    edited = dict(original.fields)
+    edited.update({'trekking_company_details[email]': 'editing-smoke@example.test',
+                   'trekking_company_details[address]': 'Synthetic editing smoke office'})
+    try:
+        opener.open(Request(site_url + '/wp-admin/options.php', data=urlencode(edited).encode()), timeout=20).read()
+        reloaded = SettingsFields()
+        reloaded.feed(opener.open(page_url, timeout=20).read().decode())
+        assert reloaded.fields['trekking_company_details[email]'] == 'editing-smoke@example.test'
+        public = urlopen(site_url + '/', timeout=20).read().decode()
+        assert 'editing-smoke@example.test' in public and 'Synthetic editing smoke office' in public, 'Saved details absent from public footer.'
+        invalid = dict(edited, _wpnonce='invalid-smoke-nonce')
+        invalid['trekking_company_details[email]'] = 'must-not-save@example.test'
+        try:
+            opener.open(Request(site_url + '/wp-admin/options.php', data=urlencode(invalid).encode()), timeout=20)
+            raise AssertionError('Invalid settings nonce was accepted.')
+        except HTTPError as error:
+            assert error.code == 403
+        assert 'must-not-save@example.test' not in urlopen(site_url + '/', timeout=20).read().decode()
+        customizer = opener.open(site_url + '/wp-admin/customize.php', timeout=20).read().decode()
+        for setting in ('trekpress_header_button_label', 'trekpress_home_treks_count', 'trekpress_footer_links_title', 'trekpress_brand_color'):
+            assert setting in customizer, 'Missing Customizer UI setting: ' + setting
+        print('Company details HTTP save/reload/public rendering, invalid-nonce refusal and Customizer UI passed.')
+    finally:
+        opener.open(Request(site_url + '/wp-admin/options.php', data=urlencode(original.fields).encode()), timeout=20).read()
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--editing', action='store_true', help='Also test bundled-theme company editing on a disposable site')
+    args = parser.parse_args()
     state = json.loads((ROOT / '.cache/local/site.json').read_text())
     if state.get('managed_by') != 'trekpress-local-v1':
         raise RuntimeError('A managed local setup is required.')
@@ -57,6 +124,8 @@ def main():
         response = opener.open(request, timeout=20)
         assert urlparse(response.url).path == '/wp-admin/', 'Admin login must reach the dashboard.'
         assert 'Dashboard' in response.read().decode(), 'Dashboard did not render.'
+        if args.editing:
+            check_company_editing(opener, state['url'])
         print('Local homepage, pretty links, booking page, private config and generated admin login passed.')
         return 0
     finally:

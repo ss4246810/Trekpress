@@ -74,6 +74,18 @@ class Trekking_Admin
         echo '<h1>Trek Framework</h1>';
         echo '<p class="trekking-dashboard-intro">Overview of the trekking content model. Check how much content exists, open each CPT list, add new records, and manage demo data.</p>';
 
+        echo '<div class="trekking-dashboard-actions">';
+        if (current_user_can('manage_options')) {
+            echo '<a class="button" href="' . esc_url(admin_url('options-general.php?page=trekpress-company-details')) . '">' . esc_html__('Update company details', 'trekking-platform-core') . '</a>';
+        }
+        if (current_user_can('edit_theme_options')) {
+            $appearance = wp_is_block_theme() ? 'site-editor.php' : 'customize.php';
+            $menus = wp_is_block_theme() ? 'site-editor.php' : 'nav-menus.php';
+            echo '<a class="button" href="' . esc_url(admin_url($appearance)) . '">' . esc_html__('Customize your website', 'trekking-platform-core') . '</a>';
+            echo '<a class="button" href="' . esc_url(admin_url($menus)) . '">' . esc_html__('Edit navigation', 'trekking-platform-core') . '</a>';
+        }
+        echo '</div>';
+
         if ($is_imported) {
             echo '<div class="notice notice-success is-dismissible">';
             echo '<p><strong>Demo data imported.</strong> The importer created or updated demo treks, destinations, departures, FAQ sets, testimonials, bookings, taxonomy terms, and generated media.</p>';

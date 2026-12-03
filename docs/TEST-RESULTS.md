@@ -102,3 +102,25 @@ These were disposable local databases with synthetic content. Production hosting
 remote/TLS database configurations, live email and a separate Oracle MySQL server
 were not tested. Agent service discovery remains an instructed workflow; the
 bootstrap selects MySQL from supplied settings rather than guessing credentials.
+
+## Editable sections and client guidance — 2026-12-03
+
+- Added shared section/editing requirements for both new builds and supplied
+  designs, a maintained ADMIN-GUIDE.md, per-section editing evidence and handover
+  checks. Validated the project, theme and plugin skills.
+- On a disposable WordPress site, tested the plugin company settings through the
+  real Settings API form: administrator login, nonce-protected save, editor reload
+  and logged-out footer output. An invalid nonce returned 403 without saving.
+- Verified Customizer settings/controls and capability checks, saved header/footer
+  text, homepage heading/link/visibility, bounded trek counts, cleared optional
+  fields, rejected unsafe URLs/invalid field shapes and validated color variables.
+  Public company settings and theme appearance values were restored after tests.
+- Existing WordPress content/helper/template assertions, PHP regressions, fifteen
+  Python tests, production build and repository checks passed. CI is configured
+  to run the new editing integration and HTTP checks; no CI result is inferred.
+
+This validates the bundled classic theme's baseline controls. No supplied client
+theme or complete new client design was integrated in this change. Design-specific
+editors, visual/responsive comparisons and each client's staff roles still need
+implementation and verification under CLIENT-EDITING.md. No universal visual match
+or production security/performance certification is claimed.

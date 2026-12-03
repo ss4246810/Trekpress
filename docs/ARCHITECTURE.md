@@ -11,6 +11,7 @@ data; a theme switch must retain treks and booking requests.
 | `includes/class-trek-post-types.php` | Post types, taxonomies, admin columns and destination relationships |
 | `includes/class-trek-meta.php` | Native edit forms, scalar and structured metadata, display-order backfill |
 | `includes/admin/class-trek-relationships.php` | Departure and FAQ relationships |
+| `includes/admin/class-trek-company-details.php` | Plugin-owned public company settings and `trekking_get_company_details()` |
 | `includes/admin/class-trek-capabilities.php` | Administrator and Trek Manager content permissions |
 | `includes/class-trek-booking.php` | Pricing estimates, pending requests and notification attempts |
 | `includes/class-trek-pages.php` | Activation-time starter pages and empty Reading assignments |
@@ -71,3 +72,15 @@ The inherited detail template emits Product schema. Offers are omitted when no
 price exists, and no inventory status is inferred. Output is encoded for an HTML
 script context. Integrations can use `trekking_trek_schema` to replace its array
 or return `false` to disable it when an SEO plugin owns that output.
+
+## Client editing contracts
+
+The starter theme registers native Customizer controls in `inc/customizer.php`
+under TrekPress Sections. Navigation and identity reuse native WordPress controls.
+Appearance choices are theme mods; shared public company details use the plugin
+option `trekking_company_details` and the Settings API under Settings → TrekPress
+Company Details. These public details do not replace booking notification settings.
+The default footer consumes them; supplied themes must explicitly connect the helper.
+Only validated color variables are emitted for admin branding changes; utility CSS
+remains compiled at build time. Routine content edits do not trigger a CSS build.
+Read CLIENT-EDITING.md and maintain ADMIN-GUIDE.md when adding custom sections.

@@ -26,6 +26,7 @@ class Trekking_Framework
             'includes/class-trek-booking.php',
             'includes/class-trek-pages.php',
             'includes/admin/class-trek-admin.php',
+            'includes/admin/class-trek-company-details.php',
             'includes/admin/class-trek-capabilities.php',
             'includes/admin/class-trek-relationships.php',
             'includes/admin/class-trek-demo-importer.php',
@@ -59,6 +60,7 @@ class Trekking_Framework
         Trekking_Template_Loader::register();
         Trekking_Shortcodes::register();
         Trekking_Trek_Demo_Importer::register();
+        Trekking_Company_Details::register();
 
         register_activation_hook(TREKKING_FILE, array(__CLASS__, 'activate'));
         register_deactivation_hook(TREKKING_FILE, array(__CLASS__, 'deactivate'));

@@ -4,6 +4,8 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+require_once get_template_directory() . '/inc/customizer.php';
+
 add_action('after_setup_theme', function () {
     load_theme_textdomain('trekking-platform-theme', get_template_directory() . '/languages');
     add_theme_support('title-tag');
@@ -23,6 +25,17 @@ add_action('wp_enqueue_scripts', function () {
     $asset = get_theme_file_path('/assets/css/app.css');
     if (file_exists($asset)) {
         wp_enqueue_style('trekpress-app', get_theme_file_uri('/assets/css/app.css'), array('trekpress-base'), (string) filemtime($asset));
+    }
+    $colors = '';
+    foreach (array('brand_color' => '--color-brand', 'brand_hover_color' => '--color-brand-hover') as $key => $variable) {
+        $color = sanitize_hex_color(get_theme_mod('trekpress_' . $key, ''));
+        if ($color) {
+            $colors .= $variable . ':' . $color . ';';
+        }
+    }
+    if ($colors !== '') {
+        // Bounded validated variables let clients change branding without a CSS build.
+        wp_add_inline_style(file_exists($asset) ? 'trekpress-app' : 'trekpress-base', ':root{' . $colors . '}');
     }
     if (is_child_theme()) {
         wp_enqueue_style('trekpress-child', get_stylesheet_uri(), array('trekpress-app'), wp_get_theme()->get('Version'));

@@ -115,25 +115,54 @@ The default theme is a starting point. A supplied WordPress theme can remain you
 active theme while TrekPress Core provides the trekking functionality. Integration
 is work performed by the agent; adding a screenshot alone does not change the site.
 
-## The agent follows your design section by section
+## Build and review one complete section at a time
 
-You do not need to write a new instruction for every section. For a supplied
-design, the agent automatically:
+This applies whether you describe a new website or supply your own design. You
+should not need another prompt to request editable content or explain each section.
 
-1. Inspects the reference, required fonts/assets and page sections.
-2. Builds the header, compares the preview with the reference and fixes differences.
-3. Shows you the header with a preview/screenshot for review.
-4. Applies your corrections, then repeats the process for the hero, each remaining
-   section and footer.
-5. Checks the assembled page, mobile behavior, data and booking flow.
+1. The agent plans the actual sections and inspects the existing editors/plugins.
+2. It builds the header, then the hero, the remaining sections and the footer.
+3. For each section it connects the content and agreed layout controls to WordPress
+   admin, so routine updates do not need code changes.
+4. It saves a test edit, checks the public result and responsive behavior, and
+   compares supplied designs with their reference.
+5. It shows the completed section and tells you **exactly where to edit its content
+   in admin and how to save**, then asks for your review.
+6. It applies your feedback before moving to the next dependent section.
 
-The target is faithful integration of your supplied design. The agent tracks
-comparisons and decisions in `PROJECT-PROGRESS.md`. It reports missing assets or
-unverified comparisons instead of claiming an exact match it has not checked.
+For example: “The header is ready. Change your logo in Appearance → Customize →
+Site Identity, navigation in Appearance → Menus, and the button in Appearance →
+Customize → TrekPress Sections → Header. Use Publish or Save Menu to save.”
+The agent must use the actual paths for your active theme.
 
-By default, supplied designs use section review checkpoints. If you prefer the
-agent to finish without waiting between sections, say **“Use autonomous delivery.”**
-It will still compare and fix each section, but leave your final review pending.
+Both build paths default to section reviews. Say **“Use autonomous delivery”** if
+you want it to continue after self-review without waiting between sections. Your
+final review remains pending. Progress and actual checks go in PROJECT-PROGRESS.md.
+
+## Update the finished website from admin
+
+The bundled classic theme and plugin provide these starting controls:
+
+| Change | Admin location |
+| --- | --- |
+| Site name and tagline | Settings → General |
+| Logo | Appearance → Customize → Site Identity |
+| Header/footer menus | Appearance → Menus |
+| Header button, homepage trek section, brand colors and footer labels | Appearance → Customize → TrekPress Sections |
+| Public email, phone, address, office hours and social links | Settings → TrekPress Company Details |
+| Homepage introduction | Pages → your assigned Homepage |
+| Treks, itineraries, destinations, departures, FAQs and testimonials | Trek Framework → the relevant content list |
+
+For your own design, the agent preserves its editor where possible and implements
+any missing section fields, media pickers, repeatable content and required layout
+controls. It reuses or extends existing functionality and adds another plugin only
+for a concrete need. Simply installing a plugin or adding a field does not complete
+an integration: the controls must actually update the public section.
+
+The agent maintains [ADMIN-GUIDE.md](ADMIN-GUIDE.md) with the exact paths, save steps
+and staff access for your project. Classic and block themes can have different
+editing screens. See [the editing workflow](docs/CLIENT-EDITING.md) for what the
+agent must implement and verify. The starter does not prebuild every custom design's editor.
 
 ## Performance is part of the default workflow
 
@@ -160,7 +189,8 @@ separate prompt. Performance results must be measured, not guessed.
 | Install frontend dependencies and compile CSS | Setup command |
 | Turn your description into pages, layouts and populated content | AI agent |
 | Adapt your supplied design/theme to TrekPress records and forms | AI agent |
-| Build, compare and present each supplied-design section | AI agent |
+| Build, connect admin controls, verify and present each section in either build path | AI agent |
+| Explain where to edit each section and maintain the admin guide | AI agent |
 | Obtain required licensed fonts and manage CSS/image loading | AI agent |
 | Maintain ignore rules and connect the agreed project repository | AI agent |
 | Run code checks, tests and available browser checks | AI agent using repo tools |

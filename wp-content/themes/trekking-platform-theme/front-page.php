@@ -11,11 +11,14 @@ get_header();
             <div class="mt-6"><?php the_content(); ?></div>
         </section>
     <?php endwhile; ?>
-    <?php if (shortcode_exists('trek_list')) : ?>
+    <?php if (shortcode_exists('trek_list') && get_theme_mod('trekpress_home_show_treks', true)) : ?>
         <section class="py-8" aria-labelledby="trekpress-treks">
-            <h2 id="trekpress-treks" class="mb-6 text-3xl font-bold"><?php esc_html_e('Explore our treks', 'trekking-platform-theme'); ?></h2>
-            <?php echo do_shortcode('[trek_list limit="6"]'); ?>
-            <p class="mt-6"><a href="<?php echo esc_url(get_post_type_archive_link('trek')); ?>"><?php esc_html_e('View all treks', 'trekking-platform-theme'); ?></a></p>
+            <h2 id="trekpress-treks" class="mb-6 text-3xl font-bold"><?php echo esc_html(get_theme_mod('trekpress_home_treks_title', __('Explore our treks', 'trekking-platform-theme'))); ?></h2>
+            <?php echo do_shortcode('[trek_list limit="' . trekpress_sanitize_trek_count(get_theme_mod('trekpress_home_treks_count', 6)) . '"]'); ?>
+            <?php $link_label = get_theme_mod('trekpress_home_treks_link_label', __('View all treks', 'trekking-platform-theme')); ?>
+            <?php if ($link_label !== '') : ?>
+                <p class="mt-6"><a href="<?php echo esc_url(get_post_type_archive_link('trek')); ?>"><?php echo esc_html($link_label); ?></a></p>
+            <?php endif; ?>
         </section>
     <?php endif; ?>
 </div>
