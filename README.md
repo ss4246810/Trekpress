@@ -1,18 +1,12 @@
 # TrekPress
 
-**Clone the repo. Describe your trekking website. Let your AI agent build it.**
+**Build a trekking website with an AI agent. Start here; detailed explanations follow below.**
 
-TrekPress gives an AI coding agent a working WordPress trekking framework, project
-instructions, skills, developer references and automated local setup. The agent
-uses these to build your website—or connect your own design to the same system.
+Clone → open your agent → describe the project → review sections → receive the GitHub project → connect hosting yourself.
 
-You bring the company idea, content and design preferences. TrekPress supplies the
-reusable foundation: treks, destinations, itineraries, departures, price estimates,
-FAQs, testimonials and booking requests.
+## Start: follow these steps
 
-## Start here
-
-### 1. Clone TrekPress
+### 1. Clone the project
 
 ```sh
 git clone https://github.com/ss4246810/Trekpress.git my-trekking-site
@@ -21,37 +15,109 @@ cd my-trekking-site
 
 ### 2. Open the folder in your AI coding agent
 
-Codex, Google Antigravity and the other coding agents listed below have repository
-entry files included. Open the cloned repository root as the workspace.
+Open **my-trekking-site** as the workspace. The agent needs file editing and
+terminal access. Use the same folder throughout the project.
 
-Use an agent that can read the project files, edit code and run terminal commands.
-The development machine needs **Git, Node 20+ with npm, Python 3.9+, and PHP 8+
-with the extension for the selected database**. The agent checks available
-database services first. It uses MySQL/MariaDB when usable access is available,
-or SQLite for a local preview without a database server. Docker is not required.
+### 3. Send this project request
 
-### 3. Tell the agent what to build
-
-Copy this prompt and change the company details:
+Replace the brackets. Choose **new design** or **my supplied design**.
 
 ```text
 Read AGENTS.md and .agents/skills/trekpress-project/SKILL.md.
 
-Build a trekking website for [company name].
-Style: [describe colors, layout and the feeling you want].
+Project name: [your company/project name]
+Project repository: [your destination Git URL, or request a new private
+owner/repo, or say local-only for now]
+Build mode: [new design OR integrate my supplied design at this path/link]
+Style: [colors and preferences, or follow my supplied design]
 Pages: Home, Treks, Destinations, About, Contact and Booking.
-Content/assets: [provide what you have, or ask for clearly labeled placeholders].
+Content/assets: [what you have; use clearly labeled placeholders for gaps]
 
-Write my requirements into PROJECT-BRIEF.md. Run the automated local setup,
-implement the website with the existing TrekPress framework, configure its
-pages and navigation, and test the result. Start the local preview and give
-me the website URL and admin login location. Complete the implementation;
-do not stop after giving me a plan or manual installation instructions.
+Set up the local WordPress preview and build the actual website.
+Make routine content editable from admin. Follow the built-in section review,
+backend selection, performance, testing and session checkpoint workflow.
+Commit and push every completed section and verified fix to my supplied repo.
+If access fails, explain the problem and ask for the missing access.
+Give me the preview URL and admin login location.
+I will connect hosting manually after receiving the tested project.
 ```
 
-The agent does the setup and development. You review the preview and ask for
-changes in ordinary language: “make the homepage more minimal,” “change the brand
-to blue,” or “use these supplied trek details.”
+For a supplied design, place the files in **design-reference/** or provide an
+accessible path/link. For a new design, describe the appearance you want.
+
+### 4. Answer only the missing questions
+
+The agent checks your project details, repository access, tools and content.
+Provide missing company facts/assets or complete the required private sign-in.
+You do not need to fill the project documents or configure WordPress manually.
+Hosting credentials are not required during development; keep secrets out of chat/Git.
+
+### 5. Review each completed section
+
+Open the preview the agent provides. Reply with feedback or approval, for example:
+
+```text
+Make the logo smaller and show me the header again.
+```
+
+```text
+Header approved. Continue with the hero.
+```
+
+The agent repeats this for the hero, remaining sections, footer and other pages.
+Say **“Use autonomous delivery”** if you want it to continue after self-review
+without waiting between sections; your final review still remains pending.
+
+### 6. Continue later when needed
+
+Reopen the same project folder and send:
+
+```text
+Continue this project. Read AGENTS.md, SESSION-HANDOFF.md and
+PROJECT-PROGRESS.md. Verify the saved state and continue the next step.
+```
+
+### 7. Receive the project and connect hosting yourself
+
+After final checks, the agent returns the delivered GitHub commit/branch, admin
+editing guide and manual hosting instructions, plus any unresolved gaps.
+You connect cPanel, Plesk or your other WordPress host and deploy the selected
+release. Use [the manual hosting guide](docs/LAUNCH.md). Database/uploads move
+separately from Git; development pushes do not automatically make the site live.
+
+## What the AI should return—and what you do next
+
+These are expected responses, not claims that checks already ran for your project.
+
+| Stage | The AI should tell you | Your next action |
+| --- | --- | --- |
+| Missing setup/access | The exact missing detail, tool or repository access | Supply that detail or complete private sign-in |
+| Preview ready | Working website URL and local admin login location | Open the preview |
+| Section complete | Preview, actual checks, admin editing path/save action, commit/branch and verified push status | Approve it or request corrections |
+| Error fixed | What changed, how the fix was verified and its commit/push result | Review the corrected behavior |
+| Push blocked | The actual error, unpushed work and specific missing access | Resolve the access issue; the agent retries |
+| Session checkpoint | Saved state, pending work/reviews and exact next action | Resume later in the same folder |
+| Final source delivery | GitHub release reference, test results, admin/hosting guides and remaining gaps | Follow the manual hosting steps |
+
+You should not need to repeat “make it dynamic,” “test this,” “push this” or
+“where do I edit this?” for every completed section. These are project defaults.
+
+## Details: how TrekPress supports this workflow
+
+TrekPress supplies an AI coding agent with a WordPress trekking plugin, starter
+theme, instructions, skills, developer references and automated local setup.
+The agent uses them to create a new design or integrate your existing design.
+The backend starts with treks, destinations, itineraries, departures, price
+estimates, FAQs, testimonials and pending booking requests, and can be extended
+for your project's missing requirements.
+
+### Development requirements
+
+The development machine needs **Git, Node 20+ with npm, Python 3.9+, and PHP 8+
+with the selected database's extensions**. The agent checks prerequisites and
+reports missing tools. It uses available authorized MySQL/MariaDB access or SQLite
+for the isolated local preview. Docker is not required. See
+[database and setup details](docs/AI-WORKFLOW.md#2-provision-local-wordpress).
 
 ## Which AI coding agents can I use?
 
