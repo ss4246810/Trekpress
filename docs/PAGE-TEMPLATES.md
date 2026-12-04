@@ -5,6 +5,10 @@ each designed editorial page. Map the file to the actual WordPress page and URL.
 Templates define layout; WordPress page content/fields provide editable content.
 Do not put every page layout into a large conditional in page.php or functions.php.
 Share header/footer and reusable sections through template parts to avoid duplication.
+Every designed route/template must also follow DESIGN-INTEGRATION.md's section
+workflow, including single trek and destination templates. Separate files alone
+do not provide section-level quality: inventory, implement, populate, test,
+compare and review each actual section, then verify the assembled page.
 
 ## Classic theme file convention
 

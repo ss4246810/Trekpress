@@ -23,6 +23,9 @@ responsive behavior and checks before requesting review. Await the client's revi
 before the next dependent visual section; continue independent work when useful.
 Never infer approval from silence. Explicit autonomous delivery removes waiting,
 not self-review, admin verification or concise progress updates.
+This rule applies anew to each page/template, including trek detail, destination
+and blog pages. Record that page's section inventory and complete each section's
+editing/data/rendering checks and review before its next dependent section.
 
 ## Map the editor before writing section markup
 

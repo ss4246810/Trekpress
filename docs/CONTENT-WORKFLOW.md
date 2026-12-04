@@ -33,6 +33,30 @@ records instead of maintaining separate photo/title/custom-link copies.
    the exact editor path, field and save action. Record the checks and any missing
    content; publish the verified section to client main as usual.
 
+## Import real data from the supplied design
+
+If the reference contains content, the agent must feed it into WordPress after
+the corresponding editor exists. Do not ask the client to retype available data.
+Extract from accessible HTML/source files; transcribe legible screenshot content
+carefully and request clarification for uncertain text, amounts or units.
+
+| Supplied design data | Saved WordPress source |
+| --- | --- |
+| Trek title, overview, duration, price, itinerary, inclusions and images | Existing trek record, supported metadata and Media Library attachments |
+| Destination, region, difficulty or season | Existing destination records/taxonomy terms and real trek relationships |
+| Blog title, article text, image and categories | WordPress post, attachments and taxonomy terms |
+| Header/footer, company details and page-section copy | Appropriate existing menus, shared settings or page fields |
+| Recommended/popular cards | References to the imported or matched main records, in the design's order |
+
+Match existing records before creating new ones, keep a source-to-record mapping
+and verify saved values through admin and public output. Create missing controls
+for real model gaps; do not discard supplied content because the starter lacks a
+field. Preserve exact known amounts/units and add currency support deliberately
+if required; never treat a different currency as USD. Leave missing itinerary,
+dates, prices or availability absent rather than inventing bookable trip facts.
+Resolve conflicting source values and protect existing client edits. Import each
+section's needed data before its visual comparison, with safe reruns as below.
+
 ## Empty means hidden
 
 - A cleared heading, paragraph, image or link stays absent. Do not display the

@@ -189,3 +189,16 @@ Verify central title/image/price/permalink edits update every consuming card.
 Test invalid/deleted/draft/private records, denied writes, bounded automatic
 filters if offered and cache invalidation. Empty selections must not query all
 posts or substitute unrelated records. Restore test fixtures and record evidence.
+
+
+## Every page uses section-level integration
+
+Maintain a page/template/URL → section → admin/data source → checks/comparison →
+review-status map. Verify the workflow repeats on single trek, destination and
+blog pages, not just Home. Each actual section needs populated data, saved-edit
+and removal checks, responsive/interaction checks and reference evidence before
+review. In autonomous mode keep the same checks and mark approval pending.
+Check the assembled page after its sections and representative records using
+shared templates; do not count a full-page screenshot as all section checks.
+Supplied trek/article/destination data must exist in the appropriate admin records
+and relationships, with source identity mapping and no invented missing facts.

@@ -90,6 +90,11 @@ approval. This is a visual review checkpoint, not repeated permission to run too
 If the user requests uninterrupted/autonomous delivery, self-review each section,
 share progress and continue without waiting; record client review as pending.
 These checkpoints apply to website implementation, not repository documentation edits.
+Repeat section-by-section implementation, data/admin verification, reference
+comparison and review for every designed route/template, including single trek,
+destination and blog pages. Before switching pages record that page's own section
+inventory and resume point. Do not build/review inner pages as one bulk task;
+autonomous delivery removes waiting, not per-section quality checks.
 
 ## Client-friendly editing is part of every section
 

@@ -43,14 +43,21 @@ Connect an available local MySQL/MariaDB database; create a dedicated one
 with authorized access or ask me for missing database setup/access.
 Build and preview the actual website in that project folder.
 Make routine content editable from admin.
-Create the admin controls first, import my supplied content into WordPress, then
-render it from saved data. If I clear or remove content, hide it without default
+Create the admin controls first and import my supplied content into WordPress.
+If my design contains trek details, destinations, articles or other real data,
+extract it and populate the appropriate existing records, fields and relationships.
+Do not make me retype supplied data or invent missing facts. Render the website
+from saved data. If I clear or remove content, hide it without default
 text/images/cards or automatic reseeding. Verify editing and removal for each section.
 For recommended/popular treks, blog and destination cards, let me search/select
 real records and drag to reorder. Use their central saved content and permalinks,
 so changing a record updates its cards everywhere; do not duplicate photo/custom links.
 Follow the built-in section review, backend selection, performance, testing and
 session checkpoint workflow.
+Apply section-by-section integration to EVERY page, including trek detail,
+destination and blog pages. Inventory each page's actual sections, finish/test/
+compare each section and request its review before the next dependent section.
+Do not switch to whole-page bulk integration after completing the homepage.
 Commit and push every completed section and verified fix to main in my supplied repo.
 Preserve existing work and reconcile branch history without force-pushing.
 If access fails, explain the problem and ask for the missing access.

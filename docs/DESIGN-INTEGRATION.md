@@ -34,13 +34,50 @@ line wrapping and section geometry; record those differences explicitly.
 The agent initiates this workflow; the client should not need separate prompts
 for the header, hero, fonts, CSS build or comparison.
 
+### Apply the same quality checkpoints to every page
+
+The homepage is not the only section-based task. Repeat the full workflow for
+each designed page/template: single trek, destination detail, destination/trek
+listing, blog detail/archive, About, Contact and any other requested route.
+Switching pages never switches to a whole-page implementation/review shortcut.
+
+Before editing the next page, inspect its own reference and record its actual
+sections, interactions, source content, data/admin mapping and viewport variants.
+Identify the exact page/template/URL and current section in PROJECT-PROGRESS.md.
+Do not reuse the homepage inventory as the plan for a different design.
+
+For example, a trek detail reference might contain a gallery, summary/pricing,
+overview, itinerary, departures, inclusions, FAQs and related treks. A destination
+reference might contain a hero, introduction, filters, trek listing and practical
+information. These are examples only: follow the actual reference order and do
+not insert sections the supplied design does not contain. A sidebar, sticky
+booking panel, tabs and mobile variants need explicit interaction checkpoints
+alongside the sections they affect; do not postpone them to final page cleanup.
+
+Complete one section's real admin controls, imported content, frontend layout,
+responsive/interaction checks, saved-edit/removal tests and reference comparison
+before presenting it. In section-review mode await that section's review before
+the next dependent section, on every page. Autonomous mode changes waiting only;
+it still requires per-section implementation, evidence and progress updates.
+Never use one full-page screenshot or a bulk template commit as evidence that
+every section has been checked. Reuse verified shared header/footer components,
+but recheck their appearance and behavior in the new page context.
+
+At page completion compare the assembled page for section transitions, spacing,
+sticky/sidebar behavior and navigation. Test representative records with different
+content lengths and optional/empty states when a template serves many records.
+Keep per-page status: a finished homepage does not make destination or single
+templates complete. Preserve earlier approved work and resume the actual next
+unfinished section instead of rebuilding entire pages.
+
 1. Inventory the reference and establish shared containers, tokens, licensed local
    fonts and the asset/build pipeline. Create the section plan in PROJECT-PROGRESS.md.
    Preparing that plan is followed by implementation, not a request for permission
    to perform every routine coding action.
 2. Implement the header first, then the hero, then each actual reference section
    in order, then the footer. Use the reference's sections rather than inserting
-   generic travel sections. Handle additional pages in their own recorded order.
+   generic travel sections. For every additional page, repeat this section-level
+   sequence using its own recorded reference inventory and review checkpoints.
 3. For each section, connect the actual TrekPress data, admin editing controls and
    interactions as it is built. Map every routine content item and agreed layout
    choice to a usable editor; verify a saved edit reaches the public page. Preserve

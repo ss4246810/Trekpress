@@ -133,6 +133,12 @@ waiting when explicitly requested; never invent an exact reference for a new des
 For supplied design/theme work, read `docs/DESIGN-INTEGRATION.md` before modifying
 files. Inventory source format, assets, template ownership, build system and any
 existing content model. Reuse the supplied design and preserve its working behavior.
+Apply the same section-level workflow to every page/template, including single
+trek, destination detail/listing and blog routes. On each page switch inventory
+its actual reference sections and record the current page/URL/section. Never skip
+to bulk whole-page implementation after finishing the homepage. Autonomous mode
+still requires section-level verification and evidence. Recheck the assembled page
+and shared components after its sections are complete.
 Work in reference order: header, hero, each remaining section and footer. For each,
 implement, connect real editable data and verify saved admin changes, build,
 compare screenshots at matching viewports and fix observed differences before presenting the result. Update PROJECT-PROGRESS.md
@@ -147,6 +153,11 @@ If the pause follows this skill's default rather than an explicit client review
 request, name/link this SKILL.md and briefly quote its checkpoint instruction.
 
 Connect visible trip cards/details/departures/forms to actual TrekPress records.
+When the supplied design contains real trek or other content, extract and import
+it into the correct WordPress records/fields, not only static templates. Map
+supplied trek titles, images, durations, prices, itineraries and destinations to
+existing fields/relationships; do not invent missing details. Follow
+docs/CONTENT-WORKFLOW.md for identity mapping, imports and preservation of edits.
 Read docs/CONTENT-COLLECTIONS.md for all record-driven sections. Build or reuse
 searchable trek/post/destination/term selection with add/remove and drag/keyboard
 ordering. Store references; fetch saved content and actual permalinks. Do not

@@ -301,3 +301,20 @@ engine conversion and supplied an AI prompt requiring an isolated verified full
 migration. Linked the hosting guide. Checked official WordPress SQLite integration,
 export/import and WP-CLI documentation. No converter or live migration was run.
 Repository checks, changed-file whitespace and documented shell syntax passed.
+
+
+## Per-page section quality and supplied design data — 2026-12-04
+
+Clarified that section-level implementation, saved-data verification, visual
+comparison and review repeat on every designed page/template, including trek
+detail, destination and blog routes. Added per-page inventories, shared component
+rechecks, assembled-page acceptance and representative-record checks. Explicitly
+mapped supplied design data to WordPress records/metadata/terms/media with safe
+imports, existing-record matching and no invented missing facts.
+
+This changes shared instructions, the project skill, README and implementation/QA
+guides. No client templates or database records were modified; actual inner-page
+quality and imports still require project-specific implementation and evidence.
+
+Repository checks, project skill validation, changed-file whitespace and guide
+links passed. No client runtime checks were claimed for this instruction update.
