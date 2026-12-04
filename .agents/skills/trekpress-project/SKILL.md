@@ -52,7 +52,8 @@ Reuse prior answers/authorization; autonomous visual delivery does not choose a
 remote by itself. The supplied client destination establishes normal source
 publication; record that and any explicit restrictions in PROJECT-BRIEF.md.
 Check private-repo access early. After each completed section or verified fix, run
-relevant checks, commit intended new/changed source and push before its review
+relevant checks, then use project:publish (or git -C projects/<slug>) to commit
+only that runtime repo and push before its review
 update. Report the actual commit/branch/push result. If blocked, immediately explain
 the error and request missing access; track unpushed work instead of silently
 leaving it local. See GIT-WORKFLOW.md for protections and branch/PR handling.
@@ -62,17 +63,20 @@ leaving it local. See GIT-WORKFLOW.md for protections and branch/PR handling.
 Inspect available database services and authorized access first, following
 AGENTS.md's database rule and docs/AI-WORKFLOW.md. Prefer a dedicated MySQL/MariaDB
 database when usable; preserve the database of an existing WordPress installation.
-Pass new local MySQL settings through TREKPRESS_DB_*; use SQLite only when no
-usable MySQL is available. Record the choice without credentials in the brief.
-Run `npm run setup -- --name "<supplied site name>"`. It provisions the isolated
-local site in `.cache/local/`, installs/builds dependencies and connects the theme
-and plugin. Add `--demo` only for a requested sample-data preview. Setup needs
-PHP 8+ with mysqli for MySQL or SQLite extensions for SQLite, Node 20+, npm,
-Python 3.9+ and network access. Failed supplied MySQL settings are a blocker to fix,
-not permission to silently choose SQLite. Reruns never migrate database engines.
-Report exact missing prerequisites; do not silently switch to an unrelated stack.
-Repeat setup to resume failures; preserve existing local content and custom themes.
-Use the existing-site route in `docs/AI-WORKFLOW.md` if that is the user's target.
+Pass new local MySQL settings through TREKPRESS_DB_*; ask for missing database access or create the dedicated database when authorized;
+choose SQLite explicitly if that is intended. Record the choice without credentials in the brief.
+Read docs/PROJECT-WORKSPACE.md. For a new client site use
+`npm run setup -- --project <slug> --name "<site name>" --repo <client-url>` with
+chosen database settings. Missing MySQL access needs a user-created database or
+authorized --create-database; SQLite requires explicit --database sqlite.
+The actual site is projects/<slug>/, containing full WordPress core and copied
+project theme/plugins, with an independent client Git repository. Edit and build
+those real files. The outer clone retains skills, tooling, brief/progress/handoff;
+never publish that framework root or its history as the client's website.
+Add --demo only for a requested synthetic preview. Reruns retain project source,
+data and active theme. Existing legacy sites need a backed-up migration rather
+than reinstallation; --project does not overwrite/adopt an unowned directory.
+Record both paths and the inner client Git branch in the brief/handoff.
 Fetch relevant optional source references yourself with
 `npm run references -- <reference-name>` when they help; do not require the user
 to fetch or read every reference before implementation.
@@ -147,13 +151,14 @@ progress/task records. Verify what is saved locally/committed/pushed and backed
 up, note uncommitted source and missing artifacts, and provide the resume prompt.
 Never call unfinished work complete merely because a session limit is near.
 
-Run the production build, `npm run check`, `npm test`, and relevant WordPress/browser
-checks. For a custom active theme, adapt the WordPress assertions to that theme
+For a client site run project:build, project:check --lint and relevant real
+WordPress/browser/feature tests against projects/<slug>. Framework npm run check
+and npm test cover the starter/tooling and do not replace those client checks. For a custom active theme, adapt the WordPress assertions to that theme
 rather than switching away from the supplied design just to pass a default-theme test.
-Start the preview with `npm run start` in a persistent terminal; run `npm run dev`
-when continued styling work needs a watcher. Verify the URL actually responds.
+Start the preview with `npm run start -- --project <slug>` in a persistent
+terminal; run the actual project theme build/watcher for styling. Verify the URL actually responds.
 
-Return the preview/admin URLs, local login location (`.cache/local/site.json`),
+Return the preview/admin URLs, local login location (`.cache/projects/<slug>/site.json`),
 implemented pages, ADMIN-GUIDE.md, verification of saved edits/staff access and
 any material gaps. A section without usable editing controls remains unfinished.
 Keep credentials out of Git.
@@ -165,7 +170,7 @@ Continue through implementation subject to the selected review checkpoints; a pl
 or static mockup alone is not completion. Recheck approved sections when shared
 fonts, tokens or components change their appearance, then check the assembled page.
 Default delivery ends with the tested project source/compiled assets pushed to
-the supplied client repository, with manual hosting steps from docs/LAUNCH.md.
+the supplied client repository from its independent site folder, with manual hosting steps from docs/LAUNCH.md.
 Write the exact theme/plugin mapping and cPanel/Plesk/other-panel connection steps
 in the README/handover. The user configures hosting, domain, database/media and
 manual deployment. Do not ask for hosting credentials, require staging or configure

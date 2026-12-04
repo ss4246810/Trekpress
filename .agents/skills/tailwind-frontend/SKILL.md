@@ -5,6 +5,15 @@ description: Build or fix Tailwind CSS components and responsive layouts in Word
 
 # Tailwind frontend
 
+## Client runtime location
+
+For new client builds read docs/PROJECT-WORKSPACE.md. Work on real source inside
+projects/<slug>/wp-content, using that site's copied theme/plugin and independent
+Git repo. Keep framework tools/AI notes outside it; do not edit/publish the outer
+starter as the client website. Use project:build/project:check and real runtime
+checks, then project:publish for completed sections/fixes. Preserve legacy sites
+through a deliberate backed-up migration rather than reinstallation.
+
 ## Activation and project fit
 
 Activate for requests such as “make the trek archive responsive” or “implement this booking form design.” Locate the actual theme, template partials, asset enqueue hooks, package manifest, lockfile, and CSS entrypoint before changing code. This workspace includes classic themes and a Trek Blank Shell using browser Tailwind; these are context, not required dependencies or a reason to migrate another theme.

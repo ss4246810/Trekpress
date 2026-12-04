@@ -20,7 +20,16 @@ try {
     }
     $connection = mysqli_init();
     $connection->options(MYSQLI_OPT_CONNECT_TIMEOUT, 5);
-    $connection->real_connect($host, $settings['user'], $settings['password'], $settings['name'], $port, $socket);
+    $connection->real_connect($host, $settings['user'], $settings['password'], null, $port, $socket);
+    try {
+        $connection->select_db($settings['name']);
+    } catch (mysqli_sql_exception $error) {
+        if ($error->getCode() !== 1049 || empty($settings['create_database']) || !preg_match('/^[A-Za-z0-9_]{1,64}$/', $settings['name'])) {
+            throw $error;
+        }
+        $connection->query('CREATE DATABASE IF NOT EXISTS `' . $settings['name'] . '` CHARACTER SET utf8mb4');
+        $connection->select_db($settings['name']);
+    }
     $tables = $connection->query('SHOW TABLES')->fetch_all(MYSQLI_NUM);
     $names = array_column($tables, 0);
     if (!$names) {

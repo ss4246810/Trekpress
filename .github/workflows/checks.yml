@@ -34,6 +34,16 @@ jobs:
         if: matrix.php == '8.3'
       - run: python3 tests/local_preview.py --editing
         if: matrix.php == '8.3'
+      - run: npm run setup -- --project ci-site --database sqlite --demo --skip-build --port 8091
+        if: matrix.php == '8.3'
+      - run: npm run project:build -- --project ci-site
+        if: matrix.php == '8.3'
+      - run: npm run project:check -- --project ci-site --lint
+        if: matrix.php == '8.3'
+      - run: TREKPRESS_TESTS=1 php .cache/projects/ci-site/tools/wp-cli.phar --path=projects/ci-site eval-file tests/wordpress.php
+        if: matrix.php == '8.3'
+      - run: python3 tests/local_preview.py --project ci-site --editing
+        if: matrix.php == '8.3'
       - run: npm run package
       - uses: actions/upload-artifact@v4
         if: matrix.php == '8.3'

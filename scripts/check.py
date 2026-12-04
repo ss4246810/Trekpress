@@ -31,7 +31,7 @@ def main():
         if not path.read_text().startswith('---\nname:'):
             errors.append(f'Invalid skill metadata: {path.relative_to(ROOT)}')
     for path in ROOT.rglob('*.json'):
-        if any(part in ('node_modules', '.cache', 'dev-references', '.git') for part in path.relative_to(ROOT).parts):
+        if any(part in ('node_modules', '.cache', 'projects', 'dev-references', '.git') for part in path.relative_to(ROOT).parts):
             continue
         try:
             json.loads(path.read_text())

@@ -4,6 +4,17 @@ Apply this when building a client website from TrekPress. The agent handles the
 Git commands and ignore patterns; the client supplies project-specific choices.
 For framework maintenance, retain the existing remote and established authorization.
 
+## Publish from the independent WordPress folder
+
+For new projects follow PROJECT-WORKSPACE.md. The outer framework clone keeps its
+own history/tools/instructions and ignores projects/. The actual WordPress site
+and client Git repository are projects/<slug>/; use git -C projects/<slug> or
+project:publish for every client commit/push. Never reconfigure/publish the outer
+framework root as the client's site. Source edits, full WordPress core and compiled
+assets live in the inner repo; AI/brief/progress/handoff records stay outside it.
+Legacy framework-filled client repositories need a backed-up migration and a new
+runtime branch rather than force-overwriting old history.
+
 ## Confirm the project record before implementation
 
 At the start of every implementation task, read the conversation, SESSION-HANDOFF.md,
@@ -102,8 +113,8 @@ After every completed/self-checked section, verified bug/error fix, and meaningf
 finished backend feature: run the relevant build/checks/tests, review source and
 new/untracked files, stage the intended files, commit with a descriptive message,
 and push to the established client remote/branch. Include the actual custom theme,
-new plugin/template/test files, required compiled assets and updated progress/handoff
-records; do not stage only already-tracked files and leave the new theme behind.
+new plugin/template files, required compiled assets and project hosting README. Keep development test harnesses outside the runtime folder. Update progress/handoff separately in the outer
+workspace/private backup, never include those agent records in the runtime repo; do not stage only already-tracked files and leave the new theme behind.
 Do not make an empty commit when nothing changed. Interrupted/unfinished work can
 use a clearly identified checkpoint commit; never label its feature complete.
 
@@ -161,8 +172,9 @@ printing the secret and address credential rotation/history work within authoriz
 
 ## Connect the correct repository
 
-An ordinary clone inherits TrekPress as origin. Do not assume a new client's
-website should be pushed back there. After the client supplies a destination,
+The outer clone inherits TrekPress as origin and keeps it for provenance. Create
+the separate client origin only in projects/<slug>/. Never push a client website
+or its local planning records back to framework upstream. After the client supplies a destination,
 inspect it for existing history and connect it deliberately; retain an upstream
 reference if useful. Do not delete .git, reset history, force-push or overwrite
 remote commits as a shortcut to project setup.
@@ -177,11 +189,11 @@ Repository creation alone is not permission to publish every local file.
 
 Follow SESSION-CONTINUITY.md during multi-session work. Keep progress and handoff
 files saved with source at meaningful milestones. If commits are authorized,
-include reviewed checkpoint records in coherent commits; push only within the
+commit reviewed runtime source in the inner repo and save agent records separately; push only within the
 established authorization. Otherwise retain local files and clearly report
 uncommitted/unpushed state. Do not auto-stash/reset/clean to hide unfinished edits.
-Verify the active custom theme/plugin source is preserved outside ignored runtime
-folders. Git does not include ignored WordPress databases/uploads; preserve and
+Verify active custom theme/plugin source is real project-owned files under
+projects/<slug>, tracked by its own Git repo rather than ignored by that repo. Git does not include ignored WordPress databases/uploads; preserve and
 verify private data/media checkpoints separately when relevant. Record only their
 locations/status in shared notes, never their contents or credentials.
 

@@ -16,7 +16,10 @@
     "check": "python3 scripts/check.py",
     "test": "php tests/template-loader.php && php tests/pages.php && php tests/booking.php && python3 -m unittest discover -s tests -p 'test_*.py'",
     "package": "python3 scripts/package.py",
-    "references": "python3 scripts/references.py"
+    "references": "python3 scripts/references.py",
+    "project:build": "python3 scripts/project.py build",
+    "project:check": "python3 scripts/project.py check",
+    "project:publish": "python3 scripts/project.py publish"
   },
   "devDependencies": {
     "@tailwindcss/cli": "4.2.2",

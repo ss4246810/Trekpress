@@ -81,14 +81,20 @@ def check_company_editing(opener, site_url):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--editing', action='store_true', help='Also test bundled-theme company editing on a disposable site')
+    parser.add_argument('--project', help='Test an independent projects/<slug> site')
     args = parser.parse_args()
-    state = json.loads((ROOT / '.cache/local/site.json').read_text())
-    if state.get('managed_by') != 'trekpress-local-v1':
+    site = ROOT / '.cache/local/wordpress'
+    state_path = ROOT / '.cache/local/site.json'
+    if args.project:
+        sys.path.insert(0, str(ROOT / 'scripts'))
+        from setup import project_paths
+        site, _, state_path = project_paths(ROOT, args.project)
+    state = json.loads(state_path.read_text())
+    if state.get('managed_by') != 'trekpress-local-v1' or (args.project and state.get('project') != args.project):
         raise RuntimeError('A managed local setup is required.')
     port = int(state['port'])
     with socket.socket() as probe:
         probe.bind(('127.0.0.1', port))
-    site = ROOT / '.cache/local/wordpress'
     env = os.environ.copy()
     env['TREKPRESS_WORDPRESS_PATH'] = str(site)
     server = subprocess.Popen(['php', '-S', '127.0.0.1:' + str(port), '-t', str(site),

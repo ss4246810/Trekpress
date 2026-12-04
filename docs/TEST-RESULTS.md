@@ -224,3 +224,27 @@ This is an instruction/documentation update. No client-private repository access
 or cPanel/Plesk installation was exercised; actual credentials, permissions and
 delivery must be verified in the relevant client project. Framework source push
 results are reported separately from any client's source or website deployment.
+
+
+## Independent client WordPress workspace — 2026-12-04
+
+New projects use projects/<slug>/ as their real local WordPress root and independent
+Git repository. This supersedes earlier guidance that delivered the framework tree
+to a client repository; existing sites require deliberate migration.
+
+- Added project setup/build/check/preview/publication with physical source copies,
+  destination checks and ordinary verified pushes after section/fix checkpoints.
+- Isolated real MariaDB setup with authorized database creation, and explicitly
+  selected SQLite setup, passed local installation/build/runtime/admin-editing
+  checks. Reruns preserved project edits. These tests used disposable fixtures.
+- Git fixture tests exercised repeated pushes, preservation of newer remote work,
+  rejection of framework/private/linked source, multiple or changed push targets,
+  and required core excluded from delivery.
+- Framework build, syntax/distribution checks, PHP regressions, Python regressions
+  and packaging are checked before this framework checkpoint is published.
+
+No existing HikingTrek database/site was migrated, no client GitHub history was
+rewritten, and no production hosting installation was executed. Git delivery
+contains runtime code; database, uploads and private configuration require separate
+backup and initial migration. Per-project production readiness still requires its
+actual feature, design, runtime and content checks.

@@ -1,6 +1,8 @@
 # Client delivery record
 
 - Client / domain / repository:
+- Inner projects/<slug> WordPress/Git root and outer private development workspace:
+- Delivered WordPress core version, actual theme/plugin paths and tp_ migration prefix:
 - Git branch / delivered commit / push status / agreed local-only exclusions:
 - TrekPress version / commit:
 - WordPress / PHP / database versions:

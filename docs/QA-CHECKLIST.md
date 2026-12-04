@@ -12,7 +12,21 @@ Do not mark checks complete from code inspection alone.
 - `npm run package`: plugin/theme ZIPs and SHA-256 manifest.
 - GitHub Actions: PHP 8.0/8.3/8.5 after publishing; local results cover the local runtime only.
 
-## Automated local bootstrap
+## Independent client WordPress project
+
+- PROJECT-WORKSPACE.md: full core and real copied packages under projects/<slug>,
+  with its own .git/client origin; parent framework ignores it. No outer framework
+  history/AI files enter the runtime repo. Verify active source and build paths.
+- Connect a dedicated authorized MySQL/MariaDB database (create only with explicit
+  --create-database capability) or choose SQLite explicitly. Verify persistence,
+  ownership refusal, setup rerun/source preservation and no secret/config publication.
+- Run project:build and project:check --lint, real WordPress/admin/browser checks
+  against that project root, then reviewed project:publish. Verify remote source
+  includes core/theme/plugins and excludes local config/mail/SQLite/private media.
+- A contaminated old client branch is preserved; migration uses a verified new
+  runtime branch, never a force push or silent reset/reinstallation.
+
+## Legacy automated local bootstrap
 
 - Before setup/implementation for a new project, project identity and an existing/
   new repository destination or explicit local-only choice are recorded using
@@ -129,7 +143,7 @@ Do not mark checks complete from code inspection alone.
   commit/push authorization unless explicitly restricted. Test access early; do
   not leave publication permission pending or ask for repeated push approval.
 - Every completed/self-checked section and verified bug/error fix has relevant
-  test evidence, intended new/changed source staged, a descriptive commit and an
+  test evidence, intended runtime source staged only in projects/<slug>, a descriptive commit and an
   attempted/verified push. Include the actual new custom theme and built assets.
 - Each checkpoint reports commit/branch/pushed or blocked status. Access failures
   are explained promptly with the specific required login/access/correction;

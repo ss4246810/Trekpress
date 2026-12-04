@@ -27,12 +27,28 @@ When the user asks to build a trekking website or integrate a supplied design,
 start with `.agents/skills/trekpress-project/SKILL.md` and `docs/AI-WORKFLOW.md`.
 The intended user experience is clone, describe the site, then let the agent
 provision and implement it. Populate PROJECT-BRIEF.md from the request yourself.
-Use `npm run setup` for an isolated local WordPress environment, implement the
-design/content, run checks and return a verified preview. Do not stop with a plan,
+For new client sites read docs/PROJECT-WORKSPACE.md and use
+`npm run setup -- --project <slug>` for the real projects/<slug>/ WordPress site.
+Implement the design/content, run checks and return a verified preview. Do not stop with a plan,
 give the user avoidable admin setup chores, or describe an unimplemented mockup as
 a finished project. For supplied designs read `docs/DESIGN-INTEGRATION.md`.
 System prerequisites, unavailable private design sources and repository access
 can still require user input; state a concrete blocker rather than promising it away.
+
+## Independent client site and Git root
+
+For new projects the outer clone is the agent/tool workspace. Create a full real
+WordPress site in projects/<slug>/ with its own independent .git and client remote;
+projects/ is ignored by the outer framework repo. Edit copied theme/plugin files
+inside that site, not the outer starter packages or .cache WordPress. Build/check
+with project:build/project:check and publish only with git -C projects/<slug> or
+project:publish. Never push the outer framework history, AI files or progress notes
+to the client runtime repo. Keep those records in the outer workspace/private backup.
+Keep credentials/local runtime state outside Git. Core/runtime files and built
+project assets go to the client repo; database/uploads/config require private
+preservation and initial migration. Use docs/PROJECT-WORKSPACE.md for commands,
+manual hosting and safe legacy migration; do not replace an existing working site
+or force-push an old framework-filled client branch to adopt the new layout.
 
 ## Choose the available database
 
@@ -41,8 +57,9 @@ site's MySQL/MariaDB database and use the existing-site integration route. For a
 new local project, prefer available MySQL/MariaDB with usable authorized access:
 provision a dedicated empty project database/user when permitted, then pass its
 settings through TREKPRESS_DB_* environment variables to `npm run setup`.
-Read docs/AI-WORKFLOW.md for the settings and ownership checks. If no usable MySQL
-service/access is available, use SQLite for the isolated preview and record why.
+Read docs/AI-WORKFLOW.md for the settings and ownership checks. If MySQL access is missing, ask for a dedicated local database/account or create
+the named database with authorized access using --create-database. Project mode
+requires an explicit --database sqlite choice rather than silently falling back.
 An installed mysql command alone does not prove a working database connection.
 Never guess passwords, reuse another project's database, expose credentials or
 silently fall back after a supplied MySQL connection fails. Ask only for missing
@@ -149,7 +166,8 @@ Framework maintenance retains the established repository and authorization.
 ## Source delivery and manual hosting
 
 The default development deliverable is the tested WordPress project source,
-compiled production assets and project guides pushed to the client's GitHub repo.
+compiled production assets and its hosting README pushed from projects/<slug>
+to the client repo. AI/development guides remain in the outer workspace.
 A supplied project destination URL authorizes normal commits/pushes unless the
 user explicitly restricts them. After every completed/self-checked section or
 verified error/bug fix, run relevant checks, review/stage intended new and changed
@@ -248,7 +266,9 @@ Existing rules above apply to this extracted framework.
 - Read docs/CUSTOMIZATION.md before overriding templates, especially booking controls.
 - Booking means a pending request, not payment or guaranteed seats. For new
   transactional work read docs/BOOKING.md and the booking skill first.
-- Do not add core, wp-config.php, credentials, uploads, logs or reference trees to Git.
+- Do not add WordPress core to the outer framework Git repo. The independent
+  client runtime repo includes core. Never commit wp-config.php, credentials,
+  uploads, logs or reference trees to either repo.
 - Optional reference revisions live in dev-references/manifest.json; fetch with
   `npm run references -- <name>`. Reference repositories are read-only context.
 - New company work starts with PROJECT-BRIEF.md. Do not invent operator facts,
@@ -274,7 +294,9 @@ All skill paths are relative to this repository:
 
 ## Required verification
 
-Run `npm run build`, `npm run check` and `npm test` after relevant changes;
+For framework changes run `npm run build`, `npm run check` and `npm test`.
+For client projects build with `npm run project:build -- --project <slug>`, run
+`npm run project:check -- --project <slug> --lint` and real project/WordPress tests;
 run `npm run package` for a deliverable. Commit compiled CSS with source changes.
 For behavior changes, use a disposable WordPress installation and follow
 `docs/QA-CHECKLIST.md`. Report actual runtime/browser checks and unavailable tools.

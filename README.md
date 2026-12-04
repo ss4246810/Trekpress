@@ -2,7 +2,7 @@
 
 **Build a trekking website with an AI agent. Start here; detailed explanations follow below.**
 
-Clone → open your agent → describe the project → review sections → receive the GitHub project → connect hosting yourself.
+Clone the framework → AI creates projects/your-site → build/review there → push only that WordPress folder → connect hosting yourself.
 
 ## Start: follow these steps
 
@@ -33,7 +33,12 @@ Style: [colors and preferences, or follow my supplied design]
 Pages: Home, Treks, Destinations, About, Contact and Booking.
 Content/assets: [what you have; use clearly labeled placeholders for gaps]
 
-Set up the local WordPress preview and build the actual website.
+Create a separate full WordPress site in projects/[project-slug]/ with its
+own Git repository pointing to my destination. Work on its actual files.
+Keep the framework, AI instructions and progress records outside that folder.
+Connect an available local MySQL/MariaDB database; create a dedicated one
+with authorized access or ask me for missing database setup/access.
+Build and preview the actual website in that project folder.
 Make routine content editable from admin. Follow the built-in section review,
 backend selection, performance, testing and session checkpoint workflow.
 Commit and push every completed section and verified fix to my supplied repo.
@@ -49,7 +54,9 @@ accessible path/link. For a new design, describe the appearance you want.
 
 The agent checks your project details, repository access, tools and content.
 Provide missing company facts/assets or complete the required private sign-in.
-You do not need to fill the project documents or configure WordPress manually.
+You do not need to fill project documents. The agent configures WordPress; it
+asks for a local database/account only when it cannot create/connect one with
+available authorized access. SQLite is an explicit alternative, not a silent fallback.
 Hosting credentials are not required during development; keep secrets out of chat/Git.
 
 ### 5. Review each completed section
@@ -81,7 +88,8 @@ PROJECT-PROGRESS.md. Verify the saved state and continue the next step.
 
 After final checks, the agent returns the delivered GitHub commit/branch, admin
 editing guide and manual hosting instructions, plus any unresolved gaps.
-You connect cPanel, Plesk or your other WordPress host and deploy the selected
+The client repo contains WordPress runtime files at its root, not this setup
+workspace. You connect cPanel, Plesk or another host and deploy the selected
 release. Use [the manual hosting guide](docs/LAUNCH.md). Database/uploads move
 separately from Git; development pushes do not automatically make the site live.
 
@@ -115,9 +123,29 @@ for your project's missing requirements.
 
 The development machine needs **Git, Node 20+ with npm, Python 3.9+, and PHP 8+
 with the selected database's extensions**. The agent checks prerequisites and
-reports missing tools. It uses available authorized MySQL/MariaDB access or SQLite
-for the isolated local preview. Docker is not required. See
+reports missing tools. Project mode uses configured local MySQL/MariaDB access
+(or explicitly selected SQLite) for the actual WordPress site. Docker is not required. See
 [database and setup details](docs/AI-WORKFLOW.md#2-provision-local-wordpress).
+
+## The project folder is the deliverable
+
+```text
+my-trekking-site/             Framework + AI/dev workspace (outer Git repo)
+├── AGENTS.md, .agents/, docs/, scripts/
+├── PROJECT-BRIEF.md, PROJECT-PROGRESS.md, SESSION-HANDOFF.md
+├── .cache/projects/my-site/  Private local database/state/tools
+└── projects/my-site/         Actual local WordPress + its own client Git repo
+    ├── index.php, wp-admin/, wp-includes/
+    ├── wp-content/themes/my-theme/
+    ├── wp-content/plugins/
+    └── wp-config.php         Private local file, excluded from Git
+```
+
+The agent develops the real site inside projects/my-site and pushes **that folder's
+repository only**. Framework instructions, references and development history stay
+outside it. The client receives full WordPress code, its project theme/plugins and
+compiled assets. Real database content/uploads still need a private migration.
+See [project workspace and commands](docs/PROJECT-WORKSPACE.md).
 
 ## Which AI coding agents can I use?
 
@@ -135,8 +163,8 @@ for entry files, a context check and what has actually been tested.
 ## The agent chooses the available database
 
 For a new project, the agent checks for usable MySQL/MariaDB access and uses a
-dedicated project database when available. If none is usable, it uses SQLite for
-the local preview. Existing WordPress sites keep their configured database.
+dedicated project database when available. If access is missing, it creates the dedicated database when authorized or asks
+you to create/provide it. SQLite can be chosen explicitly. Existing WordPress sites keep their configured database.
 You do not need to repeat this instruction. The agent handles configuration and
 asks only when access is missing. Setup never silently switches an existing
 project's database. See [database setup](docs/AI-WORKFLOW.md#2-provision-local-wordpress).
@@ -162,7 +190,7 @@ website. Before committing/pushing, the agent reviews the file list, protects
 private inputs, keeps required assets and verifies the destination. Once the
 required project/history choice is recorded, work can continue while optional
 exclusion answers are pending. Each completed section and verified fix is committed
-and pushed to your supplied repo, with actual push status reported. See [the Git workflow](docs/GIT-WORKFLOW.md).
+and pushed from the independent projects/<slug> repo to your destination, with actual push status reported. See [the Git workflow](docs/GIT-WORKFLOW.md).
 
 ## Continue tomorrow or switch AI agents
 
@@ -348,12 +376,12 @@ separate prompt. Performance results must be measured, not guessed.
 The local setup is available directly too:
 
 ```sh
-npm run setup -- --name "My Trekking Company"
-npm run start
+npm run setup -- --project my-site --name "My Trekking Company" --database mysql
+npm run start -- --project my-site
 ```
 
 The default preview is `http://127.0.0.1:8090`. Local admin credentials are saved in
-`.cache/local/site.json`. Add `--demo` to setup for one clearly labeled sample trek.
+`.cache/projects/my-site/site.json`. Add `--demo` to setup for one clearly labeled sample trek.
 Setup reruns retain local content. See [the agent workflow](docs/AI-WORKFLOW.md)
 for prerequisites, another port, existing-site integration and verification.
 
@@ -398,13 +426,14 @@ A private URL still needs working authenticated access; the agent asks if it fai
 
 ### Manually connect cPanel
 
-1. Install/use WordPress on your hosting and back up an existing site.
+1. Choose the WordPress site root on hosting; back up any existing site. The
+   client repo already includes core, theme/plugins and built assets.
 2. In cPanel → Files → Git Version Control, clone your client repo into a private
    directory outside the public WordPress root. For a private repo, configure the
    hosting SSH public key as a repository deploy key first.
 3. Open Manage → Pull or Deploy → Update from Remote for the delivered branch.
 4. Use a reviewed .cpanel.yml mapping and Deploy HEAD Commit, or the hosting file
-   tools, to place only the required theme/plugins into WordPress's wp-content.
+   tools, to deploy the runtime files into the intended WordPress site root.
 5. Activate the actual theme/plugins, complete private database/uploads migration,
    then configure your domain/HTTPS and verify the site.
 
@@ -412,7 +441,7 @@ A private URL still needs working authenticated access; the agent asks if it fai
 
 In Plesk open Websites & Domains → Git → Add Repository, connect your client repo
 and private-repo key, and select a manual/non-public deployment setup. Pull Updates,
-then copy/deploy only the theme/plugin packages to the installed WordPress. Avoid
+then copy/deploy the WordPress runtime into the intended site root. Avoid
 a whole-project copy into the public site. Other panels follow the same principle;
 use their supported Git/file controls.
 
@@ -421,8 +450,9 @@ cPanel YAML example, private repo access, Plesk instructions, content/media migr
 and later updates. The agent fills project-specific slugs/paths and steps in the
 handover; unknown hosting paths remain clearly explained placeholders.
 
-**Git does not carry the database or uploads.** Install WordPress on hosting and
-migrate those through the supplied private procedure. Local SQLite requires a
+**Git does not carry the database or uploads.** Deploy the supplied WordPress
+runtime, configure host database credentials privately and migrate initial data
+through the supplied private procedure. Local SQLite requires a
 compatible migration if hosting uses MySQL/MariaDB. Do not copy local credentials,
 SQLite drop-ins or the local email blocker into production. Verify real email,
 admin edits, pages and booking requests after installation.
@@ -438,6 +468,7 @@ and inherited demo-image rights must be confirmed before public redistribution.
 
 ## Documentation
 
+- [Independent WordPress project folder and publication](docs/PROJECT-WORKSPACE.md)
 - [AI workflow and automated setup](docs/AI-WORKFLOW.md)
 - [Coding agent compatibility and verification](docs/AGENT-COMPATIBILITY.md)
 - [Integrate a supplied design or theme](docs/DESIGN-INTEGRATION.md)

@@ -93,8 +93,8 @@ working behavior merely to satisfy a preferred toolchain.
 
 ## Existing WordPress theme
 
-Keep its identity and files. For local integration, link its folder into the
-managed site's `wp-content/themes/` and activate its actual slug using the local
+Keep its identity and files. For new project integration, copy its actual source as real files into
+`projects/<slug>/wp-content/themes/` and activate its actual slug using the local
 WP-CLI. Keep TrekPress Core active; the default TrekPress theme is optional.
 Setup reruns retain the active custom theme after the first completed bootstrap.
 

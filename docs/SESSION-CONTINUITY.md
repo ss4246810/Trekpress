@@ -22,11 +22,16 @@ ADMIN-GUIDE.md. Preserve actual approvals, requested corrections, autonomous/rev
 mode, repository choices and publication authorization. Do not turn a pending
 review into approval when a different agent resumes.
 
-At a checkpoint inspect Git status/diffs, including new files, and verify source
+For new clients read PROJECT-WORKSPACE.md: record both the outer workspace and
+projects/<slug> runtime/independent Git root. AI records stay in the outer workspace
+and need a separate private backup for machine transfers; do not ship them in the
+client runtime repo. Private state is .cache/projects/<slug>/.
+
+At a checkpoint inspect the inner Git status/diffs, including new files, and verify source
 really belongs to the project. Resolve the active theme/plugin paths and symlinks.
 Do not leave the only copy of custom source in ignored .cache/local WordPress,
 temporary folders or an unrecorded external directory. Keep deliverable source
-in the appropriate tracked project directory and connect the runtime to it;
+as real files in projects/<slug> and track them in its own Git repository;
 preserve existing behavior and review any move before changing references.
 Keep required final assets/lockfiles/build output with their source as appropriate.
 
@@ -34,7 +39,7 @@ Honor GIT-WORKFLOW.md: a supplied project destination authorizes normal commits/
 pushes unless explicitly restricted. Push every completed section and verified fix,
 not only end-of-session work; report access failures and ask for missing access.
 For authorized commits, make coherent reviewed checkpoint
-commits including the handoff/progress record. Clearly label work-in-progress when
+commits in the runtime repo, saving handoff/progress separately in the outer workspace/private backup. Clearly label work-in-progress when
 unfinished; commit does not mean feature approval or tests passed. Push only to
 the established destination/branch when already authorized, verify the result,
 and report the actual save level. If commits/pushes are not authorized, preserve

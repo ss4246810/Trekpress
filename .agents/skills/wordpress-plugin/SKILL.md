@@ -5,6 +5,15 @@ description: Build or extend WordPress plugins for portable trek content, admini
 
 # WordPress plugin development
 
+## Client runtime location
+
+For new client builds read docs/PROJECT-WORKSPACE.md. Work on real source inside
+projects/<slug>/wp-content, using that site's copied theme/plugin and independent
+Git repo. Keep framework tools/AI notes outside it; do not edit/publish the outer
+starter as the client website. Use project:build/project:check and real runtime
+checks, then project:publish for completed sections/fixes. Preserve legacy sites
+through a deliberate backed-up migration rather than reinstallation.
+
 ## Establish ownership
 
 Inspect existing plugin headers, namespaces or prefixes, autoloading, hooks, data ownership, and integration points. Prefer extending the current plugin through its supported APIs over building a parallel feature. Workspace travel projects include custom payment and authentication plugins; their presence alone does not authorize editing or replacing them.

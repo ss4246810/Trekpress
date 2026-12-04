@@ -2,6 +2,7 @@ node_modules/
 /vendor/
 /dist/
 .cache/
+/projects/
 /dev-references/*/
 /.wp-env.override.json
 /wp-config.php

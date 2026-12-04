@@ -2,12 +2,12 @@
 
 The agent updates this compact checkpoint during implementation, not only when
 ending a session. Read AGENTS.md, PROJECT-BRIEF.md and PROJECT-PROGRESS.md too.
-Use docs/SESSION-CONTINUITY.md. This starter has no client work checkpoint yet.
+Use docs/SESSION-CONTINUITY.md and docs/PROJECT-WORKSPACE.md. This starter has no client work checkpoint yet.
 
 ## Latest checkpoint
 
 - Updated at (date/time/timezone):
-- Project identifier and working directory:
+- Project identifier, outer workspace and inner projects/<slug> working/Git directory:
 - Repository/branch and base commit inspected (no credentials in URLs):
 - Source save status (files on disk / local commit / verified push; say which):
 - Current task/page/section and precise status:

@@ -8,6 +8,7 @@ agent switches or session limits; use docs/SESSION-CONTINUITY.md. It summarizes
 the latest verified state and exact next action; this file keeps detailed history.
 
 - Project/reference source and revision:
+- Outer agent workspace and independent runtime/Git root (projects/<slug>):
 - Coding agent/client version, model and available tools (when reported):
 - Repository instruction entrypoint/context check:
 - Review mode: section review (default for both build paths); record an explicit
@@ -108,8 +109,8 @@ or translate a local score into a claim about production visitors.
 
 ## Source delivery and manual hosting handover
 
-Use docs/GIT-WORKFLOW.md and docs/LAUNCH.md. Commit/push each completed section or
-verified fix to the supplied project repo, unless explicitly restricted. Record
+Use docs/PROJECT-WORKSPACE.md, docs/GIT-WORKFLOW.md and docs/LAUNCH.md. Commit/push each completed section or
+verified fix from projects/<slug> to the supplied project repo, unless explicitly restricted. Record
 actual push failures and requested access; no silent local-only completion.
 
 | Section / fix | Actual checks | Source commit / branch | Push verification / blocked error and requested access | Final release / manual hosting guide status |

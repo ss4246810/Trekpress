@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import secrets
 import shutil
 import subprocess
@@ -22,6 +23,32 @@ WP_CLI_SHA512 = '1483f4d6e463633adf961044b8dee3d231e74a5b44351cc37705ae42d483142
 SQLITE_URL = 'https://downloads.wordpress.org/plugin/sqlite-database-integration.3.1.3.zip'
 SQLITE_SHA256 = 'f6ce35e8419d0b9326221a907627d905e25c2a5ba2afc86492811f14c851efe0'
 PACKAGES = ('plugins/trekking-platform-core', 'themes/trekking-platform-theme')
+
+
+def project_paths(root, slug):
+    if not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,62}', slug):
+        raise RuntimeError('Project slug must use lowercase letters, numbers and hyphens (1–63 characters).')
+    site = root / 'projects' / slug
+    local = root / '.cache/projects' / slug
+    for path in (root / 'projects', site, root / '.cache', root / '.cache/projects', local):
+        if path.is_symlink() or (path.exists() and not path.is_dir()):
+            raise RuntimeError('Project paths must be real directories, not links or files.')
+    return site, local, local / 'site.json'
+
+
+def copy_package(source, destination):
+    """Copy once; future edits belong to the project, not the starter."""
+    if destination.is_symlink():
+        raise RuntimeError('Project packages must be real files, not framework symlinks.')
+    if destination.exists():
+        if not destination.is_dir():
+            raise RuntimeError('Package destination is not a directory.')
+        return
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=destination.parent, prefix='.trekpress-copy-') as temporary:
+        staged = Path(temporary) / 'package'
+        shutil.copytree(source, staged)
+        staged.rename(destination)
 
 
 def download(url, target, digest, algorithm='sha256'):
@@ -156,9 +183,9 @@ def select_database(state, requested='auto'):
     return database
 
 
-def prepare_mysql(database):
+def prepare_mysql(database, create=False):
     result = subprocess.run(['php', str(ROOT / 'scripts/setup-mysql.php')],
-                            input=json.dumps(database), text=True, capture_output=True)
+                            input=json.dumps(dict(database, create_database=create)), text=True, capture_output=True)
     if result.returncode:
         raise RuntimeError(result.stderr.strip() or 'MySQL preflight failed.')
 
@@ -190,21 +217,40 @@ def configure_wordpress(database=None):
 
 
 def main(argv=None):
+    global SITE, LOCAL, STATE
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--name', help='Local site name; retained on later runs')
     parser.add_argument('--port', type=int, help='Local preview port (default 8090)')
     parser.add_argument('--demo', action='store_true', help='Add one clearly labeled synthetic trek')
     parser.add_argument('--skip-build', action='store_true', help='Use existing compiled CSS instead of npm ci/build')
     parser.add_argument('--database', choices=('auto', 'mysql', 'sqlite'), default='auto',
-                        help='Preserve existing choice; on first setup auto uses supplied MySQL settings, otherwise SQLite')
+                        help='Preserve existing choice; new project auto requires MySQL settings, or explicitly select sqlite. Legacy mode may default to SQLite.')
+    parser.add_argument('--project', help='Create/resume an independent WordPress project in projects/<slug>')
+    parser.add_argument('--repo', help='Client destination URL for the independent project Git repository')
+    parser.add_argument('--branch', default=None, help='Project delivery branch (new project default: main)')
+    parser.add_argument('--create-database', action='store_true', help='Create the named missing MySQL database if this account is permitted')
     args = parser.parse_args(argv)
     try:
+        if args.project:
+            SITE, LOCAL, STATE = project_paths(ROOT, args.project)
+            if not shutil.which('git'):
+                raise RuntimeError('Git is required for the independent client repository.')
+        elif args.repo or args.branch:
+            raise RuntimeError('--repo/--branch require --project; never reconfigure the framework remote.')
         state = load_state(args.port, args.name)
+        if args.project:
+            if state.get('project') not in (None, args.project):
+                raise RuntimeError('Project state belongs to another project.')
+            state['project'] = args.project
+            if args.database == 'auto' and 'database' not in state and not (SITE / 'wp-config.php').exists() and not any(key.startswith('TREKPRESS_DB_') for key in os.environ):
+                raise RuntimeError('Provide the local MySQL database settings (or ask/create a dedicated database). Choose --database sqlite explicitly if that is your intended local database.')
         database = select_database(state, args.database)
+        if args.create_database and database['engine'] != 'mysql':
+            raise RuntimeError('--create-database is only for MySQL/MariaDB.')
         require_tools(database['engine'])
         save_state(state)
         if database['engine'] == 'mysql':
-            prepare_mysql(database)
+            prepare_mysql(database, args.create_database)
         print('Local database: ' + database['engine'], flush=True)
         tools = LOCAL / 'tools'
         tools.mkdir(exist_ok=True)
@@ -233,8 +279,9 @@ def main(argv=None):
 
         SITE.mkdir(parents=True, exist_ok=True)
         if not (SITE / 'wp-load.php').exists():
-            wp('core', 'download')
+            wp('core', 'download', *(['--skip-content'] if args.project else []))
         plugin_dir = SITE / 'wp-content/plugins'
+        plugin_dir.mkdir(parents=True, exist_ok=True)
         integration = plugin_dir / 'sqlite-database-integration'
         if database['engine'] == 'sqlite' and not (integration / 'load.php').exists():
             archive = tools / 'sqlite-3.1.3.zip'
@@ -255,7 +302,8 @@ def main(argv=None):
                '--admin_user=' + state['admin_user'], '--admin_email=admin@example.test',
                '--skip-email', '--prompt=admin_password', input_text=state['admin_password'] + '\n')
         for package in PACKAGES:
-            link_package(ROOT / 'wp-content' / package, SITE / 'wp-content' / package)
+            installer = copy_package if args.project else link_package
+            installer(ROOT / 'wp-content' / package, SITE / 'wp-content' / package)
         wp('plugin', 'activate', 'trekking-platform-core')
         if not state.get('configured'):
             wp('theme', 'activate', 'trekking-platform-theme')
@@ -264,14 +312,22 @@ def main(argv=None):
         if args.name:
             wp('option', 'update', 'blogname', state['name'])
         wp('eval-file', str(ROOT / 'scripts/setup-local.php'))
+        if args.project:
+            # Kept outside the site Git history: only runtime files are delivered.
+            from project import initialize
+            initialize(ROOT, args.project, state, args.repo, args.branch)
+            save_state(state)
         if not args.skip_build:
             subprocess.run(['npm', 'ci'], cwd=ROOT, check=True)
-            subprocess.run(['npm', 'run', 'build'], cwd=ROOT, check=True)
+            build = ['python3', str(ROOT / 'scripts/project.py'), 'build', '--project', args.project] if args.project else ['npm', 'run', 'build']
+            subprocess.run(build, cwd=ROOT, check=True)
         state['configured'] = True
         save_state(state)
         print('\nLocal setup complete: ' + state['url'])
-        print('Start the preview: npm run start')
-        print('Admin login details: .cache/local/site.json (local only; excluded from Git)')
+        print('Start the preview: npm run start' + (' -- --project ' + args.project if args.project else ''))
+        print('Admin login details: ' + str(STATE.relative_to(ROOT)) + ' (private; excluded from Git)')
+        if args.project:
+            print('Edit and publish only this WordPress project: ' + str(SITE.relative_to(ROOT)))
         return 0
     except (RuntimeError, OSError, ValueError, subprocess.CalledProcessError) as error:
         print('Setup stopped: ' + str(error), file=sys.stderr)

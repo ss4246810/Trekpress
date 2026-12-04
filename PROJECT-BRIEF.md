@@ -9,6 +9,8 @@ established answers for later tasks and record their source without secrets.
 
 - Company/site name:
 - Project identifier/name for task records:
+- Project slug, outer workspace and independent projects/<slug> runtime/Git path:
+- Private .cache/projects/<slug>/ state location and selected database/create authorization:
 - Project owner:
 - Startup identity/history choice established from (user answer/existing record, date):
 - Git destination repository/owner and branch (or keep local):

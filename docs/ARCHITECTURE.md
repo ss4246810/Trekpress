@@ -1,5 +1,15 @@
 # Architecture and extension contracts
 
+## Workspace and runtime roots
+
+New client projects use projects/<slug>/ as a complete WordPress runtime, active
+source tree and independent client Git repo. The outer clone contains starter
+packages, AI instructions and development tools; its Git ignores projects/. Starter
+packages are copied once, not symlinked back. All client template/plugin edits and
+build output belong to the inner runtime. Private state/tools/backups are outside
+it under .cache/projects/<slug>/. Read PROJECT-WORKSPACE.md for commands and legacy
+migration. Client publication rejects framework source, config/state and symlinks.
+
 ## Two layers
 
 `trekking-platform-core.php` loads `Trekking_Framework`. It loads its classes,

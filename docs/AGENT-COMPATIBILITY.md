@@ -118,3 +118,10 @@ verified fix is committed/pushed with actual status reported. An inaccessible
 private repository requires a prompt access request and explicit blocked/unpushed
 record, not silent local-only delivery. Default hosting connection/deployment is
 manual by the user, following LAUNCH.md; development does not need hosting access.
+
+## Independent runtime delivery
+
+For new builds use PROJECT-WORKSPACE.md: projects/<slug>/ holds full WordPress and
+its own client Git. AI instructions/history stay in the outer clone; private state
+stays in .cache/projects/<slug>/. Build/check/publish that inner runtime, not the
+framework. Existing old layouts require a verified migration; do not restart them.
