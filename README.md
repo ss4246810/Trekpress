@@ -585,19 +585,48 @@ explains that switching engines does not transfer the content.
 
 | Method | What you get | What you must do |
 | --- | --- | --- |
+| Built-in SQLite Integration 3.x converter | SQL export preserving saved IDs, settings, relationships and supported plugin tables | Export, import into an empty test MySQL database, compare, then verify WordPress before live import |
 | WordPress Export/Import below | Supported WordPress content transferred into a fresh MySQL installation | Rebuild settings and verify/remap relationships; this is not a full database conversion |
-| Full database migration | Intended preservation of the complete database, including IDs/settings/plugin tables | Use an explicitly SQLite-to-MySQL compatible converter or procedure tested against your actual site before launch |
+| Unsupported/custom schemas | Requires a separate migration | Do not discard unsupported objects or assume a generic plugin converts them |
 
-TrekPress does not currently bundle a tested full-database converter. Do not
-assume a generic backup plugin supports this engine change. If you need the exact
-existing site with all admin settings and custom tables, use the AI request below
-to prepare and test that migration privately before following its hosting steps.
+### Convert your supported local database
+
+From the outer TrekPress workspace, replace my-site with your managed project slug:
+
+```sh
+npm run db:convert -- --project my-site --output .cache/migrations/my-site-export
+```
+
+Your private MySQL file is `.cache/migrations/my-site-export/site.mysql.sql`.
+The bundle also contains a consistent SQLite snapshot and a schema/count/checksum
+manifest. The command leaves your working site unchanged and refuses to overwrite
+an existing bundle. No credentials or database files go to GitHub.
+
+Import the SQL into a **separate empty test MySQL/MariaDB database**, then configure
+private `TREKPRESS_MIGRATION_DB_NAME`, `_USER`, `_PASSWORD` and `_HOST` environment
+settings for that target and run:
+
+```sh
+npm run db:verify -- --bundle .cache/migrations/my-site-export
+```
+
+The verifier compares table data, supported schema, indexes and sequences without
+writing to the target. Test the actual WordPress runtime/admin too. Then manually
+import the tested SQL into an empty live database through phpMyAdmin/your host,
+copy uploads separately and configure the real prefix, credentials and URLs.
+Do not install fresh WordPress tables before importing this full SQL export.
+
+Read [the complete conversion, verification and hosting steps](docs/SQLITE-MYSQL.md)
+for password prompts, standalone `.sqlite` files, supported schema limits, safe
+failure recovery and demo/local-data cleanup. SQLite Integration 3.x MySQL metadata
+is required; unsupported objects fail rather than being silently omitted. SQL
+generation alone does not prove a successful migration or a working live site.
 
 ### Manual WordPress content transfer
 
 1. **Back up the local site first.** Keep its source, uploads, config and a
    consistent SQLite backup privately. For a managed project, inspect the database
-   location in `.cache/projects/<slug>/site.json`; do not assume a filename. Stop
+   DB_PATH in the private `projects/<slug>/wp-config.php`; do not assume a filename. Stop
    the local preview and other writers before taking a backup, then restart it for
    export. Use a SQLite-aware backup method, not a copy of only a live database file.
    Record important page, trek, destination, menu and section settings with their
@@ -671,8 +700,9 @@ Read README.md's SQLite migration section and docs/LAUNCH.md. Preserve my workin
 site. Inventory its actual database path/prefix, tables, plugin data, options,
 IDs/relationships, users, media and local-only components. Make private backups.
 
-Choose and document a currently verified SQLite-to-MySQL compatible procedure;
-do not assume a generic plugin, XML export or raw SQLite dump is a full conversion.
+Use docs/SQLITE-MYSQL.md and the built-in db:convert/db:verify tools when the source
+schema is supported. Stop and report unsupported objects instead of omitting them.
+Do not assume a generic plugin, XML export or raw SQLite dump is a full conversion.
 Test the full migration on a separate authorized local MySQL database first.
 Verify data/IDs/relationships, settings, ordered cards, media, admin changes,
 booking data, schema/indexes and actual runtime behavior. Do not silently omit

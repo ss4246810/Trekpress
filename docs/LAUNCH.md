@@ -131,8 +131,10 @@ and deployment. Check the provider's official docs for its exact controls.
 For SQLite development, start with the README's
 [SQLite-to-MySQL instructions](../README.md#move-a-local-sqlite-website-to-live-mysqlmariadb).
 It distinguishes a manual content transfer with explicit settings/relationship
-reconstruction from a separately tested full database migration. There is no
-bundled universal converter; do not present XML export as a complete site restore.
+reconstruction from the built-in supported-schema converter. Follow
+[SQLITE-MYSQL.md](SQLITE-MYSQL.md) to generate a private SQL bundle, verify an
+isolated MySQL import and test WordPress before live import. Unsupported schemas
+need a separately reviewed procedure; XML export is not a complete site restore.
 
 - Restore/migrate the private database and uploaded media using the provided tested
   procedure; preserve IDs, relationships, options, menus and template assignments.

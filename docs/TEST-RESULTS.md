@@ -345,3 +345,42 @@ it. Autonomous mode retains self-review without inventing client approval.
 This is an instruction/documentation change; no existing client page or production
 functionality was reviewed by this checkpoint. Actual page acceptance remains
 project-specific and requires recorded runtime evidence.
+
+
+## Implemented SQLite-to-MySQL conversion — 2026-12-04
+
+Supersedes the earlier statement that TrekPress has no database converter.
+
+- Added db:convert: readonly source backup (including committed WAL), Integration
+  3.x schema reconstruction on an isolated copy, strict CREATE/INSERT SQL with hex
+  text/blob values, original IDs/serialized bytes and deleted-ID sequences, private
+  snapshot/manifest/checksums and no overwrite of existing bundles. Unsupported or
+  stale schemas stop rather than dropping tables/constraints/indexes.
+- Added db:verify: read-only target snapshot, exact table set, supported column/
+  default/collation/index/sequence comparison and row-count/multiset digests. No
+  private row values are printed. Every attempt clears stale success evidence.
+- Added synthetic real-driver tests for Unicode/NUL/quotes, serialized settings,
+  blobs, decimal/double/null/zero values, source preservation/WAL, schema guards,
+  zero IDs and sequence 501 after deleting ID 500, private outputs, bundle tamper
+  and deliberate target-data mismatch.
+- Local isolated MariaDB 11.8.8: full regression suite passed (32 Python tests with
+  no skipped migration tests, template/page PHP checks and 24 booking cases).
+- A private HikingTrek snapshot imported and compared successfully (12 tables,
+  1279 rows at that checkpoint). Source SQLite/config were not changed. This is
+  snapshot data evidence, not current-client production acceptance or deployment.
+- A separate synthetic managed WordPress site was exported/imported and compared
+  using the current code. WordPress API/metadata/template/booking/admin regressions
+  passed, followed by actual HTTP homepage/pretty routes/private-config protection,
+  administrator login, settings save/reload/public rendering, invalid nonce refusal
+  and Customizer checks on the MySQL-backed runtime. Test server was stopped.
+- Build, repository syntax/distribution checks, project skill validation, changed
+  guide links/shell syntax and workflow YAML checks passed. Added CI matrix jobs
+  for MySQL 8.4 and MariaDB 11.4 with fidelity and WordPress-runtime scenarios;
+  those remote jobs have not been run/verified in this local task.
+
+No hosting import/deployment, source engine switch, live-data replacement, URL
+rewrite, sample cleanup or media transfer was performed. The converter is limited
+to supported Integration 3.x schemas, not arbitrary SQLite databases. Unsupported
+views/triggers/virtual/generated/foreign/check/partial-expression objects require
+an explicit migration. Target schema/collation compatibility and actual project
+runtime/data/media acceptance remain required before initial manual live import.

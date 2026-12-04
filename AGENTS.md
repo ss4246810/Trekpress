@@ -322,6 +322,13 @@ All skill paths are relative to this repository:
 
 ## Required verification
 
+For requested SQLite-to-MySQL migration read docs/SQLITE-MYSQL.md. Use db:convert
+for supported SQLite Integration 3.x schemas, verify an isolated empty-target
+import with db:verify, then test the actual WordPress runtime. Preserve source
+config/engine and private backups. Never skip unsupported objects, commit private
+bundles or treat export alone as verified migration. Live hosting/import stays
+manual unless explicitly requested otherwise.
+
 For framework changes run `npm run build`, `npm run check` and `npm test`.
 For client projects build with `npm run project:build -- --project <slug>`, run
 `npm run project:check -- --project <slug> --lint` and real project/WordPress tests;

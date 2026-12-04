@@ -50,3 +50,44 @@ jobs:
         with:
           name: trekpress-wordpress-packages
           path: dist/
+  sqlite-migration:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        database: ['mysql:8.4', 'mariadb:11.4']
+        scenario: ['fidelity', 'wordpress-runtime']
+    services:
+      database:
+        image: ${{ matrix.database }}
+        env:
+          MYSQL_ROOT_PASSWORD: fixture-root-only
+          MYSQL_DATABASE: fixture_migration_test
+          MYSQL_USER: trekpress
+          MYSQL_PASSWORD: fixture-only
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -utrekpress -pfixture-only || mariadb-admin ping -h 127.0.0.1 -utrekpress -pfixture-only"
+          --health-interval=10s --health-timeout=5s --health-retries=15
+    env:
+      TREKPRESS_MIGRATION_TESTS: '1'
+      TREKPRESS_MIGRATION_DB_NAME: fixture_migration_test
+      TREKPRESS_MIGRATION_DB_USER: trekpress
+      TREKPRESS_MIGRATION_DB_PASSWORD: fixture-only
+      TREKPRESS_MIGRATION_DB_HOST: 127.0.0.1:3306
+      TREKPRESS_SQLITE_DRIVER: projects/migration-fixture/wp-content/plugins/sqlite-database-integration
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_sqlite, sqlite3, mysqli, mbstring, openssl
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run setup -- --project migration-fixture --database sqlite --demo --skip-build
+      - run: python3 -m unittest discover -s tests -p test_migration.py
+        if: matrix.scenario == 'fidelity'
+      - run: python3 tests/migration-runtime.py --project migration-fixture
+        if: matrix.scenario == 'wordpress-runtime'

@@ -165,6 +165,11 @@ one clearly labeled local demo when needed, populate the actual design's admin
 fields and relationships, and show its edit/preview links. Verify the detail page
 section by section and its selected cards. A setup --demo seed alone is insufficient.
 Keep sample data out of live migration and real booking/email flows.
+When SQLite data must move to MySQL hosting, follow docs/SQLITE-MYSQL.md and use
+db:convert for supported Integration 3.x schemas, then db:verify against a separate
+empty-target import and real WordPress runtime checks. Export alone is not verified
+migration. Never omit unsupported objects or change the working site's engine;
+keep private bundles out of Git and leave live hosting/import to the user.
 When the supplied design contains real trek or other content, extract and import
 it into the correct WordPress records/fields, not only static templates. Map
 supplied trek titles, images, durations, prices, itineraries and destinations to
