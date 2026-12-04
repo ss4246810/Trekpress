@@ -554,6 +554,121 @@ history using [the Git workflow](docs/GIT-WORKFLOW.md); never force-push over it
 Database, uploads and private configuration are excluded. To host the populated
 website, follow [manual hosting and initial data migration](docs/LAUNCH.md).
 
+## Move a local SQLite website to live MySQL/MariaDB
+
+**Git moves code; it does not move your database or uploaded media.** Use the
+steps below for an initial site launch. If you already developed with MySQL,
+follow the normal private database migration in [LAUNCH.md](docs/LAUNCH.md).
+
+A SQLite `.sqlite` file or raw SQLite SQL dump is **not** a phpMyAdmin/MySQL
+import. Disabling SQLite or changing database credentials does not convert it.
+The [SQLite integration documentation](https://wordpress.org/plugins/sqlite-database-integration/)
+explains that switching engines does not transfer the content.
+
+### Choose the transfer method
+
+| Method | What you get | What you must do |
+| --- | --- | --- |
+| WordPress Export/Import below | Supported WordPress content transferred into a fresh MySQL installation | Rebuild settings and verify/remap relationships; this is not a full database conversion |
+| Full database migration | Intended preservation of the complete database, including IDs/settings/plugin tables | Use an explicitly SQLite-to-MySQL compatible converter or procedure tested against your actual site before launch |
+
+TrekPress does not currently bundle a tested full-database converter. Do not
+assume a generic backup plugin supports this engine change. If you need the exact
+existing site with all admin settings and custom tables, use the AI request below
+to prepare and test that migration privately before following its hosting steps.
+
+### Manual WordPress content transfer
+
+1. **Back up the local site first.** Keep its source, uploads, config and a
+   consistent SQLite backup privately. For a managed project, inspect the database
+   location in `.cache/projects/<slug>/site.json`; do not assume a filename. Stop
+   the local preview and other writers before taking a backup, then restart it for
+   export. Use a SQLite-aware backup method, not a copy of only a live database file.
+   Record important page, trek, destination, menu and section settings with their
+   selected records so they can be checked or rebuilt.
+2. **Export the content locally.** Sign in and open **Tools → Export → All content
+   → Download Export File**. Save the XML privately. WordPress exports supported
+   posts/pages/custom posts, terms, custom fields and menus; this is not a backup
+   of all options, users/passwords, media binaries or arbitrary plugin tables.
+   See [the official export guide](https://wordpress.org/documentation/article/tools-export-screen/).
+3. **Prepare a separate MySQL target.** In cPanel/Plesk create a new dedicated
+   MySQL/MariaDB database and user and grant access. Deploy your tested client
+   repository's **main** runtime code using [LAUNCH.md](docs/LAUNCH.md). Configure
+   `wp-config.php` privately with those credentials and install fresh WordPress on
+   a private test location first. This route creates a new database; it does not
+   restore the original table IDs. Choose its table prefix deliberately.
+4. **Use the MySQL runtime.** Exclude the local SQLite integration plugin,
+   `wp-content/db.php` SQLite drop-in, local SQLite path constants and
+   `trekpress-local-mail.php`. Inspect an existing target's drop-ins before changing
+   anything; never delete an unrelated host-owned file. Activate TrekPress Core,
+   the actual client theme and required plugins before importing, so custom types
+   and fields exist. Do not replace your working local SQLite configuration.
+5. **Import into the new target.** Open **Tools → Import → WordPress**, install
+   the official importer if prompted, select the XML and map authors. Import once
+   into this fresh target and inspect errors before retrying; repeated imports
+   are not a reliable synchronization system. Follow
+   [WordPress's import/export tutorial](https://learn.wordpress.org/lesson/tools-export-and-import/).
+6. **Transfer uploaded media separately.** Copy the local
+   `projects/<slug>/wp-content/uploads/` tree to the new target's uploads directory,
+   preserving relative paths. Attachment metadata normally travels with the XML;
+   verify the Media Library and generated image sizes. The importer's download
+   attachments option cannot fetch images from your computer's localhost address.
+   Copying files alone does not create missing attachment records.
+7. **Reconnect settings and relationships.** Set the homepage/posts page in
+   **Settings → Reading**, save permalinks, assign navigation locations and page
+   templates, and restore actual company/header/footer/theme/plugin settings.
+   Re-select ordered trek/blog/destination cards and verify destination/departure
+   and other relationships. Imported IDs can differ; custom metadata holding IDs
+   may require a tested mapping to new records. Never assume all relationships
+   remap automatically. Set production administrator credentials and mail settings.
+8. **Replace local URLs safely.** Use a WordPress-aware replacement that handles
+   serialized values, after a target backup. If your host provides WP-CLI, run
+   the example below from the target WordPress root, replacing both example URLs.
+   Review the dry run before the write command. Do not edit serialized SQL with
+   a text editor or replace every number to fix changed IDs.
+
+   ```sh
+   wp search-replace 'http://127.0.0.1:8090' 'https://your-domain.example' --all-tables-with-prefix --skip-columns=guid --dry-run
+   # After reviewing the report and confirming the target backup:
+   wp search-replace 'http://127.0.0.1:8090' 'https://your-domain.example' --all-tables-with-prefix --skip-columns=guid
+   ```
+
+   Without terminal access, ask your host for a supported serialization-aware
+   method. See [WP-CLI search-replace](https://developer.wordpress.org/cli/commands/search-replace/).
+   Do not use `wp db export` on SQLite as a converter; its documented operation
+   uses a [MySQL dump client](https://developer.wordpress.org/cli/commands/db/export/).
+9. **Verify before making the site public.** Compare source and target content,
+   cards/order, menus, templates, images, company details and admin edits. Test
+   cleared-content hiding, booking storage, permissions, forms and real mail
+   delivery, plus HTTPS and public links. Account for omitted plugin/custom-table
+   data before declaring the migration complete. Keep the original private backup.
+
+For an already live website accepting bookings or edits, do not import an old
+local snapshot over its current database. Plan a separate controlled migration
+that preserves new live data. Future Git updates normally change code only.
+
+### Ask your AI to prepare a complete migration
+
+```text
+Prepare my existing local SQLite WordPress site for initial MySQL/MariaDB hosting.
+Read README.md's SQLite migration section and docs/LAUNCH.md. Preserve my working
+site. Inventory its actual database path/prefix, tables, plugin data, options,
+IDs/relationships, users, media and local-only components. Make private backups.
+
+Choose and document a currently verified SQLite-to-MySQL compatible procedure;
+do not assume a generic plugin, XML export or raw SQLite dump is a full conversion.
+Test the full migration on a separate authorized local MySQL database first.
+Verify data/IDs/relationships, settings, ordered cards, media, admin changes,
+booking data, schema/indexes and actual runtime behavior. Do not silently omit
+unsupported tables or claim success before testing. Ask only for missing access.
+
+Provide the tested private MySQL artifact or exact transfer procedure, separate
+uploads instructions, actual table prefix, private config requirements, safe URL
+replacement, acceptance results and rollback steps. Keep data/credentials out of
+GitHub. I will connect hosting and perform the live import manually. Do not change
+my current engine, deploy to hosting or overwrite an existing live database.
+```
+
 ## Why build with this repo?
 
 - **Reuse the trekking system.** Each project starts with content management and

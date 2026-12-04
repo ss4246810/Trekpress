@@ -290,3 +290,14 @@ manual and explicit bounded automatic modes and defines empty/invalid/cache test
 This is a framework instruction/documentation change. No universal picker backend
 or frontend component was added, and existing HikingTrek sections were not changed
 or certified. Actual project implementations must satisfy these acceptance checks.
+
+
+## SQLite to MySQL launch instructions — 2026-12-04
+
+Added README steps for private backup, WordPress XML content transfer into a fresh
+MySQL target, uploads, settings/relationship reconstruction, serialization-aware
+URL changes and live acceptance. Distinguished this limited route from a full
+engine conversion and supplied an AI prompt requiring an isolated verified full
+migration. Linked the hosting guide. Checked official WordPress SQLite integration,
+export/import and WP-CLI documentation. No converter or live migration was run.
+Repository checks, changed-file whitespace and documented shell syntax passed.
