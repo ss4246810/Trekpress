@@ -11,6 +11,10 @@ between a CPT, metadata or options just to get an editable website.
 A custom post type (CPT) is a way to model records, not an alternative to a plugin.
 A plugin can register CPTs, taxonomies, metadata, settings and services together.
 First choose the data model; then choose where the behavior belongs.
+For recommendation/listing cards follow [CONTENT-COLLECTIONS.md](CONTENT-COLLECTIONS.md).
+Use ordered references to existing trek/post/destination records or taxonomy terms,
+with a reusable searchable picker and drag/keyboard reordering. A card design is
+not a reason to create a new CPT or duplicate source fields in page settings.
 
 | Requirement | Good starting choice | What to check |
 | --- | --- | --- |

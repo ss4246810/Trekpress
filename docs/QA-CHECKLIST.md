@@ -179,3 +179,13 @@ an edit and reload; clear text/image/link; remove a card/record; clear the secti
 Confirm elements/empty wrappers hide with no fallback copy or substitute records.
 Rerun the importer and normal setup; client edits/deletions stay intact and no
 duplicate data appears. Restore test fixtures. Record actual evidence and gaps.
+
+
+## Shared-content section controls
+
+Follow [CONTENT-COLLECTIONS.md](CONTENT-COLLECTIONS.md). Test search/select,
+add/remove, drag and keyboard reordering, persisted exact order and clearing all.
+Verify central title/image/price/permalink edits update every consuming card.
+Test invalid/deleted/draft/private records, denied writes, bounded automatic
+filters if offered and cache invalidation. Empty selections must not query all
+posts or substitute unrelated records. Restore test fixtures and record evidence.

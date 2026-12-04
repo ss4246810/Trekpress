@@ -4,6 +4,9 @@ Apply this to new websites and supplied designs, one section at a time. The agen
 sets up the editor and populates WordPress; the client should not need to enter
 all the reference content manually. This is a required implementation workflow,
 not a claim that the starter already contains every client's fields or importer.
+For trek, blog, destination and taxonomy card sections follow
+[CONTENT-COLLECTIONS.md](CONTENT-COLLECTIONS.md): select and reorder existing
+records instead of maintaining separate photo/title/custom-link copies.
 
 ## Build the editor, import content, then render it
 

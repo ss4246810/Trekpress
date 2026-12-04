@@ -104,6 +104,11 @@ import supplied/approved content into WordPress, then render that saved content.
 Never use hardcoded client-copy fallbacks. Cleared fields/removed items stay absent;
 hide empty sections and never reseed deletions on setup, views or reactivation.
 Verify edit, clear, remove, reload, importer rerun and restore behavior before review.
+For recommended/popular trek, blog, destination and taxonomy sections, follow
+docs/CONTENT-COLLECTIONS.md. Use main records/terms and their permalinks, not
+duplicate photo/title/custom-link cards. Provide searchable selection, add/remove
+and drag/keyboard ordering; save ordered references. Central record edits must
+update every consuming card. Empty selections hide without substitutions.
 Shared company details belong in the plugin; theme-specific appearance belongs
 in the active theme. Use Settings → TrekPress Company Details for the bundled
 public contact fields and Appearance → Customize → TrekPress Sections for bundled

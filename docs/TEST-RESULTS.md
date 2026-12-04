@@ -277,3 +277,16 @@ importer. Each actual site must implement and test its specified content lifecyc
 Repository syntax/distribution checks, all three changed skill validations and
 whitespace checks passed. Runtime client behavior was not changed or retested by
 this documentation-only checkpoint.
+
+
+## Central record selection for card sections — 2026-12-04
+
+Added CONTENT-COLLECTIONS.md and routed shared/project/theme/plugin instructions,
+README, content model/lifecycle, backend decisions, design integration, editing and
+QA through it. Requires searchable shared-record selection, add/remove, drag and
+keyboard reordering, real permalinks and saved-source rendering; distinguishes
+manual and explicit bounded automatic modes and defines empty/invalid/cache tests.
+
+This is a framework instruction/documentation change. No universal picker backend
+or frontend component was added, and existing HikingTrek sections were not changed
+or certified. Actual project implementations must satisfy these acceptance checks.

@@ -5,6 +5,11 @@ description: Create or modify WordPress theme templates, template parts, menus, 
 
 # WordPress theme development
 
+Read docs/CONTENT-COLLECTIONS.md for trek/post/destination/taxonomy cards. Render
+selected real records through reusable components and actual permalinks, never
+duplicate photo/custom-link data. Honor saved order, optional fields and empty
+selections. Verify central record edits reach every card without rebuilding CSS.
+
 For client websites follow docs/CONTENT-WORKFLOW.md: build usable admin controls,
 import supplied/approved copy and media into WordPress, then render saved sources.
 Do not hardcode editorial fallbacks. Cleared fields, removed cards and empty

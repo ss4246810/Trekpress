@@ -11,6 +11,10 @@ Read CONTENT-WORKFLOW.md: build the section editor, import the reference's conte
 into real WordPress records/fields, then reproduce the design using saved values.
 Never retain reference copy as a frontend fallback. Clearing/removing admin content
 must hide it and must not be undone by imports, setup or reactivation.
+For recommended/popular trips, blog and destination cards, follow
+[CONTENT-COLLECTIONS.md](CONTENT-COLLECTIONS.md). Match reference cards to real
+records, select them in reference order, then render their central saved fields
+and permalinks. Do not implement these as separate image/custom-link repeaters.
 
 ## Match the supplied design
 

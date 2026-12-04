@@ -5,6 +5,9 @@ The PHP files remain the authoritative field definitions.
 For new sections and integrations follow [CONTENT-WORKFLOW.md](CONTENT-WORKFLOW.md).
 Import the actual supplied/approved content into these saved sources after the
 admin controls exist; templates must render saved content and honor its removal.
+For curated homepage/listing sections see [CONTENT-COLLECTIONS.md](CONTENT-COLLECTIONS.md):
+store ordered references to these records/terms, not copied card fields. Reuse a
+searchable add/remove/reorder picker and keep selections separate per section.
 
 | Post type | Purpose | Public route |
 | --- | --- | --- |

@@ -46,6 +46,9 @@ Make routine content editable from admin.
 Create the admin controls first, import my supplied content into WordPress, then
 render it from saved data. If I clear or remove content, hide it without default
 text/images/cards or automatic reseeding. Verify editing and removal for each section.
+For recommended/popular treks, blog and destination cards, let me search/select
+real records and drag to reorder. Use their central saved content and permalinks,
+so changing a record updates its cards everywhere; do not duplicate photo/custom links.
 Follow the built-in section review, backend selection, performance, testing and
 session checkpoint workflow.
 Commit and push every completed section and verified fix to main in my supplied repo.
@@ -141,6 +144,19 @@ You should not need to repeat “make it dynamic,” “test this,” “push th
 “where do I edit this?” for every completed section. These are project defaults.
 
 ## Details: how TrekPress supports this workflow
+
+### Pick content once and keep every card connected
+
+The agent should build Recommended Treks, Popular Trips, blog and destination
+sections from your existing records. You search/select items, add or remove them,
+and drag them into order, with keyboard controls too. Edit a trek's main title,
+image or price once and its cards update wherever it appears. Links use the real
+record's permalink. Clear a selection and it stays empty without substitute cards.
+
+An automatic filtered list is a separate explicit option when needed, such as
+latest posts in a selected category. The agent must implement and test the actual
+controls for your website; TrekPress does not yet include a universal picker.
+See [the shared-content workflow](docs/CONTENT-COLLECTIONS.md).
 
 TrekPress supplies an AI coding agent with a WordPress trekking plugin, starter
 theme, instructions, skills, developer references and automated local setup.

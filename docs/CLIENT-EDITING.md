@@ -6,6 +6,9 @@ working frontend, verification and a plain-language explanation for the client.
 Follow [the content lifecycle](CONTENT-WORKFLOW.md): admin controls first, saved
 content import second, frontend rendering third. Clearing or removing saved content
 hides it, with no default copy/images/cards and no automatic reseeding.
+For recommended/popular cards use [shared record selection](CONTENT-COLLECTIONS.md):
+search, add/remove and drag/keyboard reorder central records. Editing their main
+content updates every card; clients should not maintain duplicate links or images.
 
 ## Two starting points, one completion rule
 

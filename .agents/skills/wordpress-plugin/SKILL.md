@@ -5,6 +5,12 @@ description: Build or extend WordPress plugins for portable trek content, admini
 
 # WordPress plugin development
 
+For curated record sections read docs/CONTENT-COLLECTIONS.md. Provide reusable
+search/select/add/remove and drag/keyboard ordering backed by validated references
+to existing CPTs/posts/terms. Reuse central fields and permalinks. Preserve ordered
+selections, short-circuit empty queries, enforce access/publication rules, and
+verify source updates and invalidation in every consuming section.
+
 For client content follow docs/CONTENT-WORKFLOW.md. Provide the editor/save path
 before importing supplied/approved values through WordPress APIs. Preserve explicit
 blanks and removed rows. Imports must be scoped and repeatable without duplicating

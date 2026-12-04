@@ -147,6 +147,11 @@ If the pause follows this skill's default rather than an explicit client review
 request, name/link this SKILL.md and briefly quote its checkpoint instruction.
 
 Connect visible trip cards/details/departures/forms to actual TrekPress records.
+Read docs/CONTENT-COLLECTIONS.md for all record-driven sections. Build or reuse
+searchable trek/post/destination/term selection with add/remove and drag/keyboard
+ordering. Store references; fetch saved content and actual permalinks. Do not
+duplicate photo/custom-link cards or turn empty selections into show-all queries.
+Verify source edits propagate, exact order persists and removals hide.
 A supplied theme may remain the active theme; preserve its name and text domain.
 Do not rename TrekPress storage keys or register a competing trip model.
 
