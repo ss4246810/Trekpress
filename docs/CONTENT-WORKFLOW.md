@@ -57,6 +57,42 @@ dates, prices or availability absent rather than inventing bookable trip facts.
 Resolve conflicting source values and protect existing client edits. Import each
 section's needed data before its visual comparison, with safe reruns as below.
 
+## One complete trek for client preview
+
+For a trek website, prepare one representative, fully editable local trek so the
+client can inspect the complete designed detail page rather than only empty fields
+or a homepage card. Reuse a suitable existing supplied trek first. Do not replace
+its real content or create duplicate records just to call something a demo.
+
+Match the actual design's sections: for example gallery, summary, overview,
+highlights, day-by-day itinerary, inclusions/exclusions, facts, map/video, FAQs,
+related treks and departure/pricing display where present. These are examples;
+do not add sections absent from the reference. Extend missing admin controls and
+populate their saved fields/relationships through WordPress APIs. A bare setup
+`--demo` record is not evidence that this design-specific full preview is complete.
+
+Use actual supplied content and authorized assets. If there is not enough content
+for a full preview, use a separate explicitly labeled demo record with clearly
+identified fictional sample values for missing fields, unless the client requested
+real-content-only work. This is permission for local preview fixtures, not for
+invented facts in real trek records. Track its stable ID and sample fields in the
+progress record; preserve it on reruns without duplicating or refilling cleared
+values. Never fabricate customer endorsements, actual seat availability or operator
+claims. Any sample departure/price is visibly test-only, not a bookable offer.
+
+Keep demo-only records out of live publication and real booking/email flows.
+On the local preview, use an authenticated preview or an explicitly local-only
+published demo if needed for listing checks. Before a live data migration, remove
+or exclude demo records and their selections, or replace samples with confirmed
+content and verify every relationship. Do not silently promote fixtures to live.
+
+Show the client the exact admin edit path and preview URL. Review the page one
+section at a time, verify edits/removals publicly and verify its card in the
+selected homepage/destination lists. Demonstrate changing at least one field,
+removing an optional element and saving reordered data where supported; restore
+the fixture afterward. The client must be able to reproduce these updates without
+code changes. Missing sections, fields or checks remain explicit pending work.
+
 ## Empty means hidden
 
 - A cleared heading, paragraph, image or link stays absent. Do not display the

@@ -202,3 +202,13 @@ Check the assembled page after its sections and representative records using
 shared templates; do not count a full-page screenshot as all section checks.
 Supplied trek/article/destination data must exist in the appropriate admin records
 and relationships, with source identity mapping and no invented missing facts.
+
+
+## Complete editable trek preview
+
+Verify one representative trek covers the actual designed detail-page sections
+with saved admin data/relationships, not just a setup demo card. Check its edit
+path, detail preview, selected listing cards, saved changes, removals and ordered
+data. Use real supplied content first; label any separate local demo and its
+sample fields. Verify no duplicate/reseed behavior and document demo exclusion
+from live data and real booking/email flows. Preserve real-content-only requests.

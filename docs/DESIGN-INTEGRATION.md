@@ -117,6 +117,11 @@ source access only when needed and report exactly which comparison is unavailabl
 
 ## Protect earlier approvals and review the complete page
 
+For trek detail designs, follow CONTENT-WORKFLOW.md's complete-trek preview rule.
+Populate one representative record's real admin fields and relationships before
+comparison; a minimal sample card is not a full-page preview. Show the exact record
+edit path and URL, and apply the same section-level checks to every designed part.
+
 After a shared font, token, CSS rule or component changes, recheck affected approved
 sections. If the appearance changes, record the change and reopen their review;
 do not silently invalidate a previously approved header while styling the hero.

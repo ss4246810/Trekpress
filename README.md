@@ -58,6 +58,10 @@ Apply section-by-section integration to EVERY page, including trek detail,
 destination and blog pages. Inventory each page's actual sections, finish/test/
 compare each section and request its review before the next dependent section.
 Do not switch to whole-page bulk integration after completing the homepage.
+Prepare one complete editable trek preview matching my design. Reuse a suitable
+supplied trek; if needed, create one clearly labeled local demo with saved fields
+for every designed section. Show its admin edit path and detail-page preview,
+verify changes and removals, and keep fictional sample data out of the live site.
 Commit and push every completed section and verified fix to main in my supplied repo.
 Preserve existing work and reconcile branch history without force-pushing.
 If access fails, explain the problem and ask for the missing access.

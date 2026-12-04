@@ -153,6 +153,12 @@ If the pause follows this skill's default rather than an explicit client review
 request, name/link this SKILL.md and briefly quote its checkpoint instruction.
 
 Connect visible trip cards/details/departures/forms to actual TrekPress records.
+Prepare one representative complete trek preview following
+docs/CONTENT-WORKFLOW.md's demo guidance. Reuse a suitable supplied record or make
+one clearly labeled local demo when needed, populate the actual design's admin
+fields and relationships, and show its edit/preview links. Verify the detail page
+section by section and its selected cards. A setup --demo seed alone is insufficient.
+Keep sample data out of live migration and real booking/email flows.
 When the supplied design contains real trek or other content, extract and import
 it into the correct WordPress records/fields, not only static templates. Map
 supplied trek titles, images, durations, prices, itineraries and destinations to

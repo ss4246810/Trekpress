@@ -318,3 +318,16 @@ quality and imports still require project-specific implementation and evidence.
 
 Repository checks, project skill validation, changed-file whitespace and guide
 links passed. No client runtime checks were claimed for this instruction update.
+
+
+## Complete local trek preview guidance — 2026-12-04
+
+Added a design-specific representative trek requirement to shared/project rules,
+README, content/design workflow and QA. Requires actual admin fields populated
+for designed sections, edit/preview links, section-level checks and connected card
+verification. Supplied records are preferred; separate local fictional fixtures
+are labeled and excluded from live data and real booking/email flows. Minimal
+setup demo data is not described as a completed detail page.
+
+This is an instruction update; no client database was populated and no detail
+page was verified by this checkpoint. Per-project acceptance is still required.

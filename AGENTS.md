@@ -109,6 +109,10 @@ import supplied/approved content into WordPress, then render that saved content.
 Never use hardcoded client-copy fallbacks. Cleared fields/removed items stay absent;
 hide empty sections and never reseed deletions on setup, views or reactivation.
 Verify edit, clear, remove, reload, importer rerun and restore behavior before review.
+Provide one representative complete local trek preview per docs/CONTENT-WORKFLOW.md,
+using supplied content or a separately labeled demo when needed. Populate actual
+admin fields for the designed sections, show edit/preview links and verify updates.
+Do not treat a minimal demo seed as a finished detail page or publish sample data live.
 For recommended/popular trek, blog, destination and taxonomy sections, follow
 docs/CONTENT-COLLECTIONS.md. Use main records/terms and their permalinks, not
 duplicate photo/title/custom-link cards. Provide searchable selection, add/remove
