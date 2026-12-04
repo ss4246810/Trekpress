@@ -70,7 +70,7 @@ and configures the local site, creates its own Git repo and records its destinat
 It does not copy the outer framework into that repo. It can resume failed setup;
 reruns preserve project source edits, content, credentials and the active theme.
 A preexisting unowned project directory or a changed destination is refused.
-Use --branch explicitly for a known delivery branch and --port for another preview.
+Client delivery uses main; --branch accepts only main. Use --port for another preview.
 
 ## 3. Build and preview this site
 
@@ -137,13 +137,17 @@ approvals, custom builds and project-specific tests. Copy the intended source as
 real files, reconnect the existing database/config carefully, verify the site and
 only then change its development path. No automatic legacy migration is provided.
 
-If the client remote already contains the entire starter/history (as in an older
-workflow), do not force-push over it. Create a new independent runtime delivery
-branch, e.g. wordpress-site, and verify its clean tree. Preserve the old branch;
-record the actual new branch and select it for delivery/hosting. Changing the
-remote's default branch or removing old history is a separate deliberate action.
-An existing remote with incompatible history will cause a normal push rejection,
-not authorize an overwrite. Complete migration/test evidence before calling it done.
+Deliver the real website on main, including migrated projects. Fetch and inspect
+remote main before changing branches. If main is absent, publish the verified
+runtime checkpoint as main. If main already exists, preserve it and integrate the
+runtime changes on top of its history, removing framework files from the delivery
+tree only after preserving their source separately. Resolve conflicts deliberately;
+never replace unrelated work or force-push. Retain old branches for recovery.
+Update the project's private site.json branch field to main only after the local
+branch is reconciled, then verify the published commit on remote main. If branch
+protection requires a PR, report delivery as pending until merged into main.
+Use main for hosting; align the remote default branch when authorized and supported.
+Complete migration/test evidence before calling it done.
 
 ## Manual hosting
 

@@ -81,6 +81,8 @@ def initialize(root, slug, state, remote=None, branch=None):
         raise RuntimeError('Project branch differs from its saved branch; reconcile it explicitly.')
     remote = validate_remote(remote or state['repository']) if remote or state.get('repository') else None
     branch = branch or state.get('branch') or 'main'
+    if branch != 'main':
+        raise RuntimeError('Client delivery must use main. Preserve existing work and reconcile the repository and saved branch before continuing; never force-push.')
     if git(site, 'check-ref-format', '--branch', branch, check=False).returncode:
         raise RuntimeError('Invalid delivery branch.')
     if not (site / '.git').exists():
@@ -188,6 +190,8 @@ def build(root, site, watch=False):
 
 
 def publish(site, state, message):
+    if state.get('branch') != 'main':
+        raise RuntimeError('Client delivery must use main. Migrate the existing checkpoint to main and update its saved branch first; never force-push.')
     if not state.get('repository'):
         raise RuntimeError('No client destination recorded. Ask for its URL or retain explicit local-only work.')
     remote = validate_remote(state['repository'])

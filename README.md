@@ -41,7 +41,8 @@ with authorized access or ask me for missing database setup/access.
 Build and preview the actual website in that project folder.
 Make routine content editable from admin. Follow the built-in section review,
 backend selection, performance, testing and session checkpoint workflow.
-Commit and push every completed section and verified fix to my supplied repo.
+Commit and push every completed section and verified fix to main in my supplied repo.
+Preserve existing work and reconcile branch history without force-pushing.
 If access fails, explain the problem and ask for the missing access.
 Give me the preview URL and admin login location.
 I will connect hosting manually after receiving the tested project.

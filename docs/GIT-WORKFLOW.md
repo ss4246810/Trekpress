@@ -98,10 +98,12 @@ proceed with routine pushes within that scope without another confirmation loop.
 
 ## Commit and push each completed section and verified fix
 
-Use the supplied branch if specified; otherwise inspect the recorded project or
-remote default branch, using main for a new empty repo when no other branch is
-established. Record the selected branch; do not block on a technical choice the
-agent can discover. Follow protections/PR requirements and report any pending merge.
+Publish the real client website on main. Do not choose an agent-named or temporary
+branch as the delivery destination. For existing non-main projects, inspect remote
+main, preserve all work, reconcile its history without force-pushing, and update
+the independent repository and private branch record to main. See
+PROJECT-WORKSPACE.md for migration. Follow branch protections/PR requirements;
+a temporary branch push is not final delivery until its changes reach main.
 
 Check repository access early using existing credentials and read-only remote
 inspection. Do not wait until the end of the project to discover an inaccessible

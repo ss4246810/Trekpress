@@ -40,6 +40,16 @@ class ProjectTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             bootstrap.project_paths(self.root / 'linked', 'example')
 
+    def test_delivery_requires_main_even_for_saved_legacy_branches(self):
+        self.assertEqual(self.state['branch'], 'main')
+        with self.assertRaisesRegex(RuntimeError, 'must use main'):
+            project.initialize(self.root, 'example', {}, branch='wordpress-site')
+        legacy = dict(self.state, branch='wordpress-site')
+        with self.assertRaisesRegex(RuntimeError, 'must use main'):
+            project.initialize(self.root, 'example', legacy)
+        with self.assertRaisesRegex(RuntimeError, 'must use main'):
+            project.publish(self.site, legacy, 'Do not deliver on a legacy branch')
+
     def test_copy_is_real_repeatable_and_preserves_project_edits(self):
         source = self.root / 'source'
         source.mkdir()

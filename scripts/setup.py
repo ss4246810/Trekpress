@@ -227,7 +227,7 @@ def main(argv=None):
                         help='Preserve existing choice; new project auto requires MySQL settings, or explicitly select sqlite. Legacy mode may default to SQLite.')
     parser.add_argument('--project', help='Create/resume an independent WordPress project in projects/<slug>')
     parser.add_argument('--repo', help='Client destination URL for the independent project Git repository')
-    parser.add_argument('--branch', default=None, help='Project delivery branch (new project default: main)')
+    parser.add_argument('--branch', default=None, choices=('main',), help='Client delivery branch: main')
     parser.add_argument('--create-database', action='store_true', help='Create the named missing MySQL database if this account is permitted')
     args = parser.parse_args(argv)
     try:

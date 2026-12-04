@@ -248,3 +248,14 @@ rewritten, and no production hosting installation was executed. Git delivery
 contains runtime code; database, uploads and private configuration require separate
 backup and initial migration. Per-project production readiness still requires its
 actual feature, design, runtime and content checks.
+
+
+## Client delivery on main — 2026-12-04
+
+- Setup and publication reject non-main delivery records instead of silently
+  retaining an agent or migration branch. Updated shared instructions, project
+  skill, README and migration guidance to deliver the website on main.
+- Repository checks, PHP regressions, all 23 Python tests and project skill
+  validation passed. A regression covers saved legacy branch rejection.
+- Existing remote main must be inspected and reconciled without force-pushing;
+  protected branches require a verified merge before delivery is claimed.

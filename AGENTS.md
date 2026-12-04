@@ -45,7 +45,11 @@ with project:build/project:check and publish only with git -C projects/<slug> or
 project:publish. Never push the outer framework history, AI files or progress notes
 to the client runtime repo. Keep those records in the outer workspace/private backup.
 Keep credentials/local runtime state outside Git. Core/runtime files and built
-project assets go to the client repo; database/uploads/config require private
+project assets must be delivered on the client repository's main branch. Do not
+use an agent-named or migration branch as the final destination. Reconcile existing
+main history safely and retain old branches; never force-push. Follow branch
+protection requirements and report delivery pending until merged into main.
+Database/uploads/config require private
 preservation and initial migration. Use docs/PROJECT-WORKSPACE.md for commands,
 manual hosting and safe legacy migration; do not replace an existing working site
 or force-push an old framework-filled client branch to adopt the new layout.

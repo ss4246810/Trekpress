@@ -51,7 +51,11 @@ inputs unstaged and verify the actual destination before each push.
 Reuse prior answers/authorization; autonomous visual delivery does not choose a
 remote by itself. The supplied client destination establishes normal source
 publication; record that and any explicit restrictions in PROJECT-BRIEF.md.
-Check private-repo access early. After each completed section or verified fix, run
+Check private-repo access early. Deliver the runtime website to the client's main branch.
+Do not use agent-named or migration branches as final delivery. Safely reconcile
+existing main history and the private branch record; never force-push. Protected
+main may require a PR, whose merge must be verified before claiming delivery.
+After each completed section or verified fix, run
 relevant checks, then use project:publish (or git -C projects/<slug>) to commit
 only that runtime repo and push before its review
 update. Report the actual commit/branch/push result. If blocked, immediately explain
