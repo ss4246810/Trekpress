@@ -4,6 +4,9 @@
 
 Clone the framework → AI creates projects/your-site → build/review there → push only that WordPress folder → connect hosting yourself.
 
+Prefer running the commands yourself? Follow [manual local setup](#manual-local-setup-without-an-ai-agent).
+Already set up? See [admin login details](#where-do-i-find-the-admin-login).
+
 ## Start: follow these steps
 
 ### 1. Clone the project
@@ -79,6 +82,28 @@ Header approved. Continue with the hero.
 The agent repeats this for the hero, remaining sections, footer and other pages.
 Say **“Use autonomous delivery”** if you want it to continue after self-review
 without waiting between sections; your final review still remains pending.
+
+#### Where do I find the admin login?
+
+After setup, open `.cache/projects/<project-slug>/site.json` in your local editor.
+For example, project `hikingtrek` uses `.cache/projects/hikingtrek/site.json`.
+Some editors hide `.cache`; use **Open File** and enter the path.
+
+| Saved field | What to use it for |
+| --- | --- |
+| `url` | Your actual local website address |
+| `admin_user` | Initial WordPress administrator username |
+| `admin_password` | Initial generated WordPress administrator password |
+
+Start the preview, open the saved `url` followed by `/wp-admin/`, and sign in.
+The default address is `http://127.0.0.1:8090/wp-admin/`; a different configured
+port changes it. These credentials are created during setup, not supplied by GitHub.
+If you later change the password in WordPress, use your changed password; this
+file is a setup record and does not automatically track account changes.
+
+Keep this file private: it also contains local database configuration. Do not
+commit it or paste its contents into chat. Production accounts are managed on
+your actual hosted WordPress site; local setup credentials are not a hosting login.
 
 ### 6. Continue later when needed
 
@@ -378,17 +403,140 @@ separate prompt. Performance results must be measured, not guessed.
 | Connect cPanel/Plesk/other hosting and deploy the site | You |
 | Review the design and approve company facts/content | You |
 
-The local setup is available directly too:
+## Manual local setup without an AI agent
+
+These steps create a **new local starter website**. You then build its design and
+populate its editable content yourself, or ask an agent to continue. Do not use a
+fresh installation to replace an existing website; follow the
+[existing-project migration guidance](docs/PROJECT-WORKSPACE.md#existing-projects-and-repositories).
+
+### 1. Install the prerequisites and clone
+
+Have Git, Python 3.9+, PHP 8+, Node.js 20+ and npm available in your terminal.
+PHP needs `mbstring`, `openssl` and `Phar`, plus `mysqli` for MySQL/MariaDB or
+`pdo_sqlite` and `sqlite3` for SQLite. Setup checks these requirements. An internet
+connection is needed for WordPress/tools and frontend dependency downloads.
+The examples below use Bash, such as Linux, macOS or WSL.
 
 ```sh
+git clone https://github.com/ss4246810/Trekpress.git my-trekking-site
+cd my-trekking-site
+```
+
+Already cloned? Open a terminal in that outer framework folder. Keep the
+framework's Git remote; your client website gets its own repository later.
+
+### 2. Choose your database and run setup
+
+**MySQL/MariaDB:** start your local database server and create a dedicated empty
+database and account with access to it using your local database tool. Do not
+use a populated database belonging to another site. Set your actual connection
+details in the terminal; the password prompt below keeps it out of command history:
+
+```bash
+export TREKPRESS_DB_NAME='my_trekking_site'
+export TREKPRESS_DB_USER='my_trekking_user'
+export TREKPRESS_DB_HOST='localhost'
+read -r -s -p 'Local database password: ' TREKPRESS_DB_PASSWORD
+echo
+export TREKPRESS_DB_PASSWORD
 npm run setup -- --project my-site --name "My Trekking Company" --database mysql
+unset TREKPRESS_DB_PASSWORD
+```
+
+Change those example values to your real database/account. If your authorized
+account can create databases, you may instead add `--create-database` to create
+the named missing database. It does not install a server or create an account.
+If setup fails, resolve its reported connection/access issue before continuing.
+
+**Explicit SQLite alternative:** for local development without a MySQL server,
+run this instead of the MySQL setup command:
+
+```sh
+npm run setup -- --project my-site --name "My Trekking Company" --database sqlite
+```
+
+Choose one engine. Do not switch an existing site's engine by rerunning setup.
+For either choice, setup downloads WordPress, copies the starter theme/plugin,
+configures the local site, creates `projects/my-site/.git`, installs frontend
+dependencies and builds CSS. No separate `npm install` is needed first.
+It does not automatically reproduce a supplied design or import that design's
+content. Add `--demo` only if you want a clearly labeled sample trek.
+
+### 3. Start the website and log in
+
+From the outer framework folder:
+
+```sh
 npm run start -- --project my-site
 ```
 
-The default preview is `http://127.0.0.1:8090`. Local admin credentials are saved in
-`.cache/projects/my-site/site.json`. Add `--demo` to setup for one clearly labeled sample trek.
-Setup reruns retain local content. See [the agent workflow](docs/AI-WORKFLOW.md)
-for prerequisites, another port, existing-site integration and verification.
+Leave that terminal running. Open `http://127.0.0.1:8090` for the website and
+`http://127.0.0.1:8090/wp-admin/` for admin. Read `admin_user` and `admin_password`
+from `.cache/projects/my-site/site.json` as explained in
+[admin login details](#where-do-i-find-the-admin-login).
+
+If port 8090 is occupied, stop your preview and rerun your setup command with
+`--port 8091`, then start again. Use the updated address printed by setup.
+For an existing managed project, `npm run setup -- --project my-site --port 8091`
+retains the saved database choice; do not supply a different engine.
+
+### 4. Edit the real project and build
+
+Edit the active theme/plugins inside `projects/my-site/wp-content/`. Use WordPress
+admin for saved content. The outer `wp-content/` contains starter packages;
+changing those does not update your already copied client theme.
+For custom sections, [create their admin controls and save their content first](docs/CONTENT-WORKFLOW.md).
+
+In a second terminal, from the outer framework folder:
+
+```sh
+npm run project:build -- --project my-site
+npm run project:check -- --project my-site --lint
+```
+
+Rebuild after changing Tailwind templates/styles. The starter build does not
+automatically rebuild on every edit. For its single Tailwind theme you can run
+`npm run project:build -- --project my-site --watch` while developing. A supplied
+theme with a different build system needs its actual build command.
+The check command verifies delivery scope and PHP syntax; test your actual pages,
+admin edits, content removal, forms and responsive design too.
+
+### 5. Stop and resume later
+
+Press **Ctrl+C** in the preview terminal to stop it, and in the watch terminal if
+you started one. Next time, open the same outer framework folder and run:
+
+```sh
+npm run start -- --project my-site
+```
+
+You do not need to clone or install WordPress again. Your source, database and
+uploads remain local; keep private backups as well as Git checkpoints.
+
+### 6. Optionally connect your client GitHub repository
+
+Create a separate empty GitHub repository for the website and authenticate your
+Git client. Replace the example URL below with your real destination. Keep the
+outer framework repository separate:
+
+```sh
+npm run setup -- --project my-site --repo https://github.com/YOUR-ACCOUNT/YOUR-SITE.git
+git -C projects/my-site status
+git -C projects/my-site diff
+```
+
+After reviewing new/untracked files too, building and testing the website:
+
+```sh
+npm run project:publish -- --project my-site --message "Complete and verify initial website"
+```
+
+This commits and pushes the runtime repository to **main**. It requires your Git
+commit identity and write access. If the remote already has work, reconcile its
+history using [the Git workflow](docs/GIT-WORKFLOW.md); never force-push over it.
+Database, uploads and private configuration are excluded. To host the populated
+website, follow [manual hosting and initial data migration](docs/LAUNCH.md).
 
 ## Why build with this repo?
 
