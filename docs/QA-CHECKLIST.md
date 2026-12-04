@@ -212,3 +212,54 @@ path, detail preview, selected listing cards, saved changes, removals and ordere
 data. Use real supplied content first; label any separate local demo and its
 sample fields. Verify no duplicate/reseed behavior and document demo exclusion
 from live data and real booking/email flows. Preserve real-content-only requests.
+
+
+## Full-page acceptance checkpoint (after every page)
+
+Run after all sections of each homepage, trek, destination, blog or editorial
+page are integrated. Applies to new and supplied designs, in both section-review
+and autonomous modes. Passing individual sections is not a completed page review.
+
+1. **Identify the page.** Record its real URL/template, reference revision,
+   representative record(s), viewport conditions and completed section list.
+   Test the actual running WordPress page with saved data, not a static mockup.
+2. **Review the complete design.** Compare at matched viewports: typography,
+   images/crops, containers, section order/transitions, spacing, alignment,
+   header/footer, sticky elements and sidebars. Check mobile, tablet and desktop,
+   long content and optional/empty states. For new designs use the agreed brief;
+   never claim a supplied-reference match where no reference exists.
+3. **Exercise every applicable function.** Inventory actual page controls and test
+   navigation, card/button destinations, breadcrumbs, search/filter/sort/pagination,
+   tabs/accordions, galleries/video, menus and booking/contact forms as present.
+   Check valid/invalid/empty cases, genuine destination routes, submission storage
+   and intended access. Use controlled test data/inboxes; do not send real customer
+   requests or claim email delivery from a local interceptor. Mark absent features
+   not applicable with a reason rather than inventing them or silently skipping.
+4. **Verify the assembled data experience.** Save an admin edit, reload and inspect
+   its real page output; remove optional content and selections, check hiding and
+   ordered lists, and restore fixtures. Verify central records, images/permalinks
+   and relationships across consuming cards. Check intended staff permissions.
+5. **Check quality and regressions.** Build the active theme and run relevant
+   syntax/feature/runtime checks. Inspect console/network failures, missing assets,
+   broken routes, keyboard/focus behavior, labels, horizontal overflow and measured
+   page performance using PERFORMANCE.md. Recheck earlier pages affected by shared
+   CSS/components/data. A generic lint pass does not cover this checklist.
+6. **Fix and retest.** Record defects, fix the affected source/data safely, rebuild
+   where needed and repeat affected checks. Maintain pending items when access,
+   reference or tools are missing. Do not mark unperformed checks as passed or
+   describe an incomplete page as fully verified.
+7. **Save and present the page checkpoint.** Publish completed page fixes to client
+   main using GIT-WORKFLOW.md and verify the commit. Update PROJECT-PROGRESS.md,
+   ADMIN-GUIDE.md and SESSION-HANDOFF.md with actual evidence, tested scope, known
+   gaps and next action. Provide the client the page URL, reference/comparison
+   evidence, concise function/admin test results, edit paths and commit/push status.
+   Request a whole-page review in section-review mode before the next dependent
+   page; independent work may continue. In autonomous mode self-review and continue
+   with client approval recorded as pending. Never infer page approval from earlier
+   section approvals, silence or a successful push.
+
+A useful report is: “Trek detail is ready for page review at [URL]. [Actual checks]
+passed; edit [fields] at [admin path]. [Known gaps or none found within tested
+scope]. Fixes are verified on main at [commit]. Please review the assembled page.”
+Use only checks actually performed; page completion does not imply the entire
+website or production hosting has been verified.

@@ -139,6 +139,12 @@ its actual reference sections and record the current page/URL/section. Never ski
 to bulk whole-page implementation after finishing the homepage. Autonomous mode
 still requires section-level verification and evidence. Recheck the assembled page
 and shared components after its sections are complete.
+Apply docs/QA-CHECKLIST.md's full-page acceptance checkpoint after EVERY page,
+for new designs and supplied designs alike. Exercise actual applicable functions,
+saved admin changes/removals, routes and responsive states; compare the assembled
+design and recheck shared-component regressions. Fix and retest before presenting
+the page preview, actual checks, remaining gaps and verified main checkpoint.
+Keep client approval separate; autonomous mode still requires this page review.
 Work in reference order: header, hero, each remaining section and footer. For each,
 implement, connect real editable data and verify saved admin changes, build,
 compare screenshots at matching viewports and fix observed differences before presenting the result. Update PROJECT-PROGRESS.md

@@ -131,6 +131,12 @@ After section reviews, compare the assembled page: container alignment, transiti
 spacing between sections, header/hero offsets, footer, navigation and responsive
 behavior. Test dynamic content, real links, empty states and pending booking flow.
 Run performance checks from PERFORMANCE.md and record remaining reviews/gaps.
+This is required after every page, before its completion report or the next
+dependent page, using QA-CHECKLIST.md's full-page acceptance checkpoint. Test the
+assembled page's applicable interactions and saved admin behavior, fix defects,
+rebuild/retest affected parts and present actual page-level results. Section
+approvals do not substitute for page-level acceptance. In autonomous mode continue
+after verified self-review while recording client approval as pending.
 
 ## HTML, CSS and JavaScript
 

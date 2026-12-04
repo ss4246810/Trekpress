@@ -331,3 +331,17 @@ setup demo data is not described as a completed detail page.
 
 This is an instruction update; no client database was populated and no detail
 page was verified by this checkpoint. Per-project acceptance is still required.
+
+
+## Full-page acceptance after section integration — 2026-12-04
+
+Added a mandatory per-page acceptance checkpoint covering assembled visual design,
+applicable interaction inventory, saved admin edits/removals, central data, routes,
+forms, permissions, responsive/accessibility/performance checks, shared regressions,
+fix/retest, verified source checkpoints and separate whole-page client review.
+Routed README, shared/project instructions, design and client-editing workflows to
+it. Autonomous mode retains self-review without inventing client approval.
+
+This is an instruction/documentation change; no existing client page or production
+functionality was reviewed by this checkpoint. Actual page acceptance remains
+project-specific and requires recorded runtime evidence.

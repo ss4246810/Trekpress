@@ -58,6 +58,11 @@ Apply section-by-section integration to EVERY page, including trek detail,
 destination and blog pages. Inventory each page's actual sections, finish/test/
 compare each section and request its review before the next dependent section.
 Do not switch to whole-page bulk integration after completing the homepage.
+After finishing each page, review the complete assembled page again: design,
+responsive layout, every applicable interaction, saved admin edits/removals,
+links, forms, accessibility, performance and regressions. Fix and recheck issues,
+then show me the page preview, actual test results and remaining gaps for review.
+Do not mark a page complete based only on its individual section checks.
 Prepare one complete editable trek preview matching my design. Reuse a suitable
 supplied trek; if needed, create one clearly labeled local demo with saved fields
 for every designed section. Show its admin edit path and detail-page preview,

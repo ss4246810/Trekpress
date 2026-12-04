@@ -95,6 +95,11 @@ comparison and review for every designed route/template, including single trek,
 destination and blog pages. Before switching pages record that page's own section
 inventory and resume point. Do not build/review inner pages as one bulk task;
 autonomous delivery removes waiting, not per-section quality checks.
+After all sections of EACH page, run the full-page acceptance checkpoint in
+docs/QA-CHECKLIST.md. Recheck assembled design, applicable functionality, admin
+edits/removals, responsive/accessibility/performance behavior and shared-component
+regressions. Fix/retest issues, record evidence and show the client the page-level
+results before marking it verified. Section approval does not imply page approval.
 
 ## Client-friendly editing is part of every section
 

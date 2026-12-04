@@ -134,6 +134,12 @@ repeat the guide, and an autonomous delivery preference must not trigger a pause
 
 ## Handover
 
+Before handover and after EACH page, apply QA-CHECKLIST.md's full-page acceptance
+checkpoint. Demonstrate saved edits and removals on the assembled page, test its
+functions and design, fix/retest issues and report page-level evidence. Present
+the whole-page preview for client review; record approval separately from section
+approvals. Autonomous delivery retains self-review and marks client review pending.
+
 Deliver ADMIN-GUIDE.md with the complete actual editing map, safe media guidance,
 role-specific access, a short update walkthrough, backup/rollback contact and any
 remaining limitations. Link it from the handover. Verify the complete assembled
