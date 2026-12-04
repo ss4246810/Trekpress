@@ -169,3 +169,13 @@ Set `WP_ENVIRONMENT_TYPE` to `local` in that disposable installation. The test
 creates and deletes a synthetic trek and exercises content helpers, shortcodes,
 privacy flags and repeated setup. It does not submit email or test paid reservations.
 It leaves the normal activation-created starter pages in place.
+
+
+## Admin content lifecycle (every client section)
+
+Follow [CONTENT-WORKFLOW.md](CONTENT-WORKFLOW.md). Verify controls exist before
+importing supplied/approved content, and the actual page reads saved values. Save
+an edit and reload; clear text/image/link; remove a card/record; clear the section.
+Confirm elements/empty wrappers hide with no fallback copy or substitute records.
+Rerun the importer and normal setup; client edits/deletions stay intact and no
+duplicate data appears. Restore test fixtures. Record actual evidence and gaps.

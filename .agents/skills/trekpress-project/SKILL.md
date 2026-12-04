@@ -26,7 +26,8 @@ to stop. Inspect the source before choosing new-build or design-integration work
 Ask for blocking information and the Git/review choices required below; continue
 read-only discovery while required project identity/history choices are pending.
 Independent implementation can continue after that startup checkpoint is satisfied.
-Use clearly identified placeholders for absent company content; do not invent
+Leave absent company content empty; use editable, clearly labeled samples only
+when requested, never as template fallbacks. Do not invent
 operator facts, testimonials, credentials, prices or availability.
 Record review mode and the discovered page/section inventory in
 `PROJECT-PROGRESS.md`. Both new builds and supplied designs default to section review;
@@ -95,7 +96,12 @@ client the exact create/edit/template-selection/save steps for each page; perfor
 the setup yourself unless manual setup was requested or access is unavailable.
 
 Read `docs/BACKEND-DECISIONS.md`, `docs/CLIENT-EDITING.md`, `docs/PERFORMANCE.md`
-and the performance skill for every website build. Implement each section with its admin editing controls,
+and `docs/CONTENT-WORKFLOW.md`. For each section, implement the admin editor first,
+import supplied/approved content into saved WordPress sources, then render only
+those sources. Clearing/removing content hides its element or empty section; never
+replace it with hardcoded defaults or reseed it. Verify importer reruns preserve
+client edits and deletions as well as testing save/clear/remove/restore publicly.
+Use the performance skill for every website build. Implement each section with its admin editing controls,
 verify saved edits on the public page and maintain ADMIN-GUIDE.md. Reuse existing
 WordPress/plugin editors and extend them for concrete gaps; add another plugin
 only when needed and after checking compatibility, licensing and performance.

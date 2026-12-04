@@ -3,6 +3,9 @@
 Read this for every website build: a new design from a brief and integration of
 an existing design/theme. A finished section includes its editing experience,
 working frontend, verification and a plain-language explanation for the client.
+Follow [the content lifecycle](CONTENT-WORKFLOW.md): admin controls first, saved
+content import second, frontend rendering third. Clearing or removing saved content
+hides it, with no default copy/images/cards and no automatic reseeding.
 
 ## Two starting points, one completion rule
 

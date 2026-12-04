@@ -5,6 +5,12 @@ description: Create or modify WordPress theme templates, template parts, menus, 
 
 # WordPress theme development
 
+For client websites follow docs/CONTENT-WORKFLOW.md: build usable admin controls,
+import supplied/approved copy and media into WordPress, then render saved sources.
+Do not hardcode editorial fallbacks. Cleared fields, removed cards and empty
+sections disappear. Audit helper defaults, menus, images and CSS/JS for replacement
+content; verify saved edits, removals and restored fixtures in the real preview.
+
 ## Client runtime location
 
 For new client builds read docs/PROJECT-WORKSPACE.md. Work on real source inside

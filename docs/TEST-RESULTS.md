@@ -259,3 +259,21 @@ actual feature, design, runtime and content checks.
   validation passed. A regression covers saved legacy branch rejection.
 - Existing remote main must be inspected and reconciled without force-pushing;
   protected branches require a verified merge before delivery is claimed.
+
+
+## Saved admin content without editorial fallbacks — 2026-12-04
+
+Added a shared content lifecycle guide and routed project/theme/plugin skills,
+shared instructions, design integration, content model, editing guide, QA and
+README through it. Requires editor-first implementation, API-based content import,
+saved-source rendering, intentional blank/removal behavior and repeatable imports
+that preserve client edits and deletions. Missing copy is absent unless samples
+are requested and saved explicitly.
+
+This checkpoint changes agent instructions and documentation. It does not migrate
+existing client fields, remove starter PHP fallbacks or implement a universal
+importer. Each actual site must implement and test its specified content lifecycle.
+
+Repository syntax/distribution checks, all three changed skill validations and
+whitespace checks passed. Runtime client behavior was not changed or retested by
+this documentation-only checkpoint.

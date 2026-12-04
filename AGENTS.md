@@ -99,6 +99,11 @@ menus/Site Identity, page editing, existing TrekPress fields and plugin settings
 extend the appropriate plugin/theme or add a necessary compatible plugin for real
 gaps. Do not leave hardcoded client content or require code/CSS edits for routine
 updates. Preserve a supplied theme's functioning editing system and content.
+Follow docs/CONTENT-WORKFLOW.md: create each section's admin controls first,
+import supplied/approved content into WordPress, then render that saved content.
+Never use hardcoded client-copy fallbacks. Cleared fields/removed items stay absent;
+hide empty sections and never reseed deletions on setup, views or reactivation.
+Verify edit, clear, remove, reload, importer rerun and restore behavior before review.
 Shared company details belong in the plugin; theme-specific appearance belongs
 in the active theme. Use Settings → TrekPress Company Details for the bundled
 public contact fields and Appearance → Customize → TrekPress Sections for bundled

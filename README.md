@@ -31,7 +31,7 @@ owner/repo, or say local-only for now]
 Build mode: [new design OR integrate my supplied design at this path/link]
 Style: [colors and preferences, or follow my supplied design]
 Pages: Home, Treks, Destinations, About, Contact and Booking.
-Content/assets: [what you have; use clearly labeled placeholders for gaps]
+Content/assets: [what you have; leave missing content empty unless I request samples]
 
 Create a separate full WordPress site in projects/[project-slug]/ with its
 own Git repository pointing to my destination. Work on its actual files.
@@ -39,8 +39,12 @@ Keep the framework, AI instructions and progress records outside that folder.
 Connect an available local MySQL/MariaDB database; create a dedicated one
 with authorized access or ask me for missing database setup/access.
 Build and preview the actual website in that project folder.
-Make routine content editable from admin. Follow the built-in section review,
-backend selection, performance, testing and session checkpoint workflow.
+Make routine content editable from admin.
+Create the admin controls first, import my supplied content into WordPress, then
+render it from saved data. If I clear or remove content, hide it without default
+text/images/cards or automatic reseeding. Verify editing and removal for each section.
+Follow the built-in section review, backend selection, performance, testing and
+session checkpoint workflow.
 Commit and push every completed section and verified fix to main in my supplied repo.
 Preserve existing work and reconcile branch history without force-pushing.
 If access fails, explain the problem and ask for the missing access.

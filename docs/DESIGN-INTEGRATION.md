@@ -7,6 +7,10 @@ ignored by Git; copy only approved final assets into the deliverable.
 
 Read CLIENT-EDITING.md for admin editing and client communication requirements.
 These apply alongside visual matching; a section is complete only when both work.
+Read CONTENT-WORKFLOW.md: build the section editor, import the reference's content
+into real WordPress records/fields, then reproduce the design using saved values.
+Never retain reference copy as a frontend fallback. Clearing/removing admin content
+must hide it and must not be undone by imports, setup or reactivation.
 
 ## Match the supplied design
 

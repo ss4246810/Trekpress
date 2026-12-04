@@ -2,6 +2,9 @@
 
 These are compatibility keys from the imported framework, not proposed new types.
 The PHP files remain the authoritative field definitions.
+For new sections and integrations follow [CONTENT-WORKFLOW.md](CONTENT-WORKFLOW.md).
+Import the actual supplied/approved content into these saved sources after the
+admin controls exist; templates must render saved content and honor its removal.
 
 | Post type | Purpose | Public route |
 | --- | --- | --- |
@@ -36,6 +39,8 @@ Use the native admin editing UI for repeaters; do not infer array shapes from la
 ## Theme helpers
 
 `trekking_get_trek_meta($id, $key, $default)` reads a field with a fallback.
+Do not supply client-copy defaults in project rendering. Inspect actual return
+semantics and preserve intentionally blank values; empty content must stay absent.
 `trekking_get_trek_price`, `trekking_get_trek_duration`,
 `trekking_get_trek_difficulty`, `trekking_get_trek_regions`,
 `trekking_get_itinerary`, `trekking_get_altitude_profile`,

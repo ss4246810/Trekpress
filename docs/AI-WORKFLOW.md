@@ -30,8 +30,10 @@ Do not ask again for known details or infer a client destination from the clone.
 
 Populate PROJECT-BRIEF.md from the conversation. Distinguish supplied facts,
 visual preferences, required pages, integrations and unknowns. Proceed with useful
-work when a missing optional asset does not block implementation. Keep placeholders
-visibly identified; user review is still needed for factual content.
+work when a missing optional asset does not block implementation. Leave missing
+content absent; store labeled samples as editable data only when requested.
+Follow CONTENT-WORKFLOW.md: admin controls, saved content import, then rendering.
+Cleared or removed content must stay hidden without fallback copy or reseeding.
 Record the reference source/viewports, actual section inventory and review mode.
 Both new builds and supplied designs default to section review: complete the
 section and its editable admin controls, verify saved edits, compare and fix it before

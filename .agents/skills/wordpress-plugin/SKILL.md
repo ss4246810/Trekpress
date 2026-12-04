@@ -5,6 +5,12 @@ description: Build or extend WordPress plugins for portable trek content, admini
 
 # WordPress plugin development
 
+For client content follow docs/CONTENT-WORKFLOW.md. Provide the editor/save path
+before importing supplied/approved values through WordPress APIs. Preserve explicit
+blanks and removed rows. Imports must be scoped and repeatable without duplicating
+records, overwriting admin edits or recreating deletions; do not reseed on views,
+saves or reactivation. Test persistence, removal and rerun behavior for custom code.
+
 ## Client runtime location
 
 For new client builds read docs/PROJECT-WORKSPACE.md. Work on real source inside
