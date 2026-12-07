@@ -187,7 +187,12 @@ def prepare_mysql(database, create=False):
     result = subprocess.run(['php', str(ROOT / 'scripts/setup-mysql.php')],
                             input=json.dumps(dict(database, create_database=create)), text=True, capture_output=True)
     if result.returncode:
-        raise RuntimeError(result.stderr.strip() or 'MySQL preflight failed.')
+        detail = result.stderr.strip() or 'MySQL preflight failed.'
+        raise RuntimeError(
+            f'{detail}\n'
+            'Hint: Check TREKPRESS_DB_NAME / TREKPRESS_DB_USER / TREKPRESS_DB_PASSWORD / TREKPRESS_DB_HOST, '
+            'pass --create-database if permitted, or rerun with --database sqlite for local SQLite.'
+        )
 
 
 def configure_wordpress(database=None):
@@ -314,7 +319,11 @@ def main(argv=None):
             state['delivery_format'] = delivery_format
             state['review_mode'] = review_mode
             if args.database == 'auto' and 'database' not in state and not (SITE / 'wp-config.php').exists() and not any(key.startswith('TREKPRESS_DB_') for key in os.environ):
-                raise RuntimeError('Provide the local MySQL database settings (or ask/create a dedicated database). Choose --database sqlite explicitly if that is your intended local database.')
+                raise RuntimeError(
+                    'Database settings required for new project:\n'
+                    '  - For MySQL/MariaDB: export TREKPRESS_DB_NAME, TREKPRESS_DB_USER, TREKPRESS_DB_PASSWORD (and optional TREKPRESS_DB_HOST)\n'
+                    '  - For local SQLite: pass --database sqlite explicitly (e.g. npm run setup -- --project ' + args.project + ' --database sqlite)'
+                )
         else:
             delivery_format = None
             review_mode = None

@@ -202,11 +202,37 @@ def run_doctor(root=ROOT, require_running=False):
     return findings
 
 
+def fix_doctor(root=ROOT):
+    """Auto-fix safe, deterministic mismatches (such as stale handoff docs)."""
+    from handoff import generate_handoff
+    findings = run_doctor(root, require_running=False)
+    manifest = load_manifest(root)
+    if not manifest:
+        return findings, []
+    slug = manifest['project']
+    _, local, _ = project_paths(root, slug)
+    handoff_file = local / 'docs' / 'SESSION-HANDOFF.md'
+    has_doc_mismatch = any(level == 'MISMATCH' and area == 'docs' for level, area, _ in findings)
+    fixed = []
+    if has_doc_mismatch or not handoff_file.is_file():
+        out = generate_handoff(root)
+        fixed.append(f'Regenerated {out.relative_to(root)}')
+    return run_doctor(root, require_running=False), fixed
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--require-running', action='store_true', help='Fail if the local preview server is not currently running')
+    parser.add_argument('--fix', action='store_true', help='Auto-fix safe mismatches (such as stale SESSION-HANDOFF.md)')
     args = parser.parse_args(argv)
-    findings = run_doctor(ROOT, require_running=args.require_running)
+    if args.fix:
+        findings, fixed = fix_doctor(ROOT)
+        for item in fixed:
+            print(f'[FIXED] {item}')
+    else:
+        findings = run_doctor(ROOT, require_running=args.require_running)
+    if args.fix and args.require_running:
+        findings = run_doctor(ROOT, require_running=True)
     mismatches = 0
     for level, area, message in findings:
         print(f'[{level}] {area}: {message}')

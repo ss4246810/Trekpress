@@ -170,6 +170,15 @@ class WorkflowImprovementsTests(unittest.TestCase):
         self.assertFalse(self.local.exists())
         self.assertIsNone(manifest_mod.load_manifest(self.root))
 
+    def test_doctor_fix_regenerates_stale_handoff(self):
+        docs_dir = self.local / 'docs'
+        docs_dir.mkdir(parents=True, exist_ok=True)
+        (docs_dir / 'SESSION-HANDOFF.md').write_text('- **Branch**: `wrong-branch`\n')
+        findings_after, fixed = doctor.fix_doctor(self.root)
+        self.assertTrue(any('SESSION-HANDOFF.md' in item for item in fixed))
+        doc_mismatches = [f for f in findings_after if f[0] == 'MISMATCH' and f[1] == 'docs']
+        self.assertEqual(doc_mismatches, [])
+
 
 if __name__ == '__main__':
     unittest.main()
