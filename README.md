@@ -9,24 +9,29 @@ Clone the framework → provision `projects/<slug>/` → build & preview locally
 
 ---
 
-## 2-Minute Quickstart (Try It Locally)
+## 2-Minute Quickstart (Manual Setup)
 
+Choose **MySQL/MariaDB (priority — recommended for real sites)** or **SQLite (quick local evaluation without a DB server)**:
+
+**Option A — MySQL / MariaDB (Priority):**
 ```sh
 git clone https://github.com/ss4246810/Trekpress.git my-trekking-site
 cd my-trekking-site
 
-# 1. Provision a local WordPress site with SQLite + 1 sample trek
-npm run setup -- --project test-site --name "My Trekking Site" --database sqlite --demo --delivery-format wordpress-cpanel --review-mode section-by-section
-
-# 2. Verify manifest, source, database, and Git state
-npm run doctor
-
-# 3. Start the local preview server (http://127.0.0.1:8090)
-npm run start
+export TREKPRESS_DB_NAME=my_trek_db TREKPRESS_DB_USER=trekpress TREKPRESS_DB_PASSWORD=your_password TREKPRESS_DB_HOST=localhost
+npm run setup -- --project my-site --name "My Trekking Site" --database mysql --create-database --delivery-format wordpress-cpanel --review-mode section-by-section
+npm run doctor && npm run start
 ```
 
-- **Admin login:** Open `.cache/projects/test-site/site.json` for `url`, `admin_user`, and `admin_password`, then visit `http://127.0.0.1:8090/wp-admin/`.
-- **Clean up a test site:** Run `npm run project:clean -- --project test-site` (add `--force` if a Git remote is configured).
+**Option B — SQLite (Quick local fallback, includes `--demo` sample trek):**
+```sh
+npm run setup -- --project test-site --name "My Trekking Site" --database sqlite --demo --delivery-format wordpress-cpanel --review-mode section-by-section
+npm run doctor && npm run start
+```
+
+- **Admin login:** Open `.cache/projects/<project-slug>/site.json` for `url`, `admin_user`, and `admin_password`, then visit `http://127.0.0.1:8090/wp-admin/`.
+- **Clean up a test site:** Run `npm run project:clean -- --project <project-slug>` (add `--force` if a Git remote is configured).
+- **Switch SQLite → MySQL later:** Use `npm run db:convert` and `npm run db:verify` (see [SQLite to MySQL guide](docs/SQLITE-MYSQL.md)).
 
 ---
 
@@ -45,6 +50,7 @@ Read AGENTS.md and .agents/skills/trekpress-project/SKILL.md.
 
 Project name: [Your company/site name]
 Project repository: [Your destination Git URL, or local-only for now]
+Database: [MySQL (priority — use TREKPRESS_DB_* or ask me) OR SQLite (local fallback)]
 Build mode: [new design OR integrate my supplied design at design-reference/...]
 Style & Pages: [Colors/preferences; Home, Treks, Destinations, About, Contact, Booking]
 Content/assets: [What you have; leave missing content empty]
