@@ -60,7 +60,7 @@ You only need to clone `Trekpress` **once**. Every website you build lives in it
   npm run setup -- --project client-two --name "Client Two" --port 8091 --database mysql --purpose "Client Two website"
   npm run start -- --project client-two
   ```
-  *(When using AI, just give the new project name/repo in your prompt—the AI creates `projects/<new-slug>/` without re-cloning the framework.)*
+  *(When using AI, always name the project slug in your prompt—for example: `"Work on project client-two"`—so the AI edits `projects/client-two/` without re-cloning the framework.)*
 
 ---
 
@@ -118,11 +118,12 @@ your actual hosted WordPress site; local setup credentials are not a hosting log
 
 ### 6. Continue later when needed
 
-Reopen the same project folder and send:
+Reopen the same workspace folder and tell the AI which project to work on (especially if you have multiple projects in `projects/`):
 
 ```text
-Continue this project. Read AGENTS.md, SESSION-HANDOFF.md and
-PROJECT-PROGRESS.md. Verify the saved state and continue the next step.
+Work on project <project-slug>. Read AGENTS.md and
+.cache/projects/<project-slug>/docs/SESSION-HANDOFF.md + PROJECT-PROGRESS.md.
+Verify the saved state and continue the next step.
 ```
 
 ### 7. Receive the project and connect hosting yourself

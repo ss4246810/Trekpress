@@ -13,7 +13,7 @@ Shared rules for all coding agents. Thin entry files (`CLAUDE.md`, `GEMINI.md`, 
 
 ## 2. Session Startup & Checkpoint Workflow
 
-1. **At session start:** Read `trekpress-project.json` (if present) and the active project's docs in `.cache/projects/<slug>/docs/` (`SESSION-HANDOFF.md`, `PROJECT-BRIEF.md`, `PROJECT-PROGRESS.md`; fall back to root templates only if absent). Run `npm run doctor` and report any mismatch before editing.
+1. **At session start:** Identify the target `<slug>` from the user's request or `trekpress-project.json` (if multiple folders exist in `projects/` and the user didn't name one, ask which project to work on before editing). Read `.cache/projects/<slug>/docs/` (`SESSION-HANDOFF.md`, `PROJECT-BRIEF.md`, `PROJECT-PROGRESS.md`; fall back to root templates only if absent), run `npm run doctor`, and report any mismatch.
 2. **Resume, don't restart:** Verify saved state and continue from the recorded next step.
 3. **Checkpoint & handoff:** At meaningful milestones and before stopping, update `.cache/projects/<slug>/docs/PROJECT-PROGRESS.md`, run `npm run project:backup -- --project <slug>` for DB/media, and regenerate `.cache/projects/<slug>/docs/SESSION-HANDOFF.md` with `npm run handoff`. Keep root starter docs clean so client work never dirties the framework repo.
 4. **Delivery:** Commit and push verified client code on `projects/<slug>` `main` (never force-push). Hosting/DB/media migration is manual unless explicitly requested (`docs/LAUNCH.md`).
