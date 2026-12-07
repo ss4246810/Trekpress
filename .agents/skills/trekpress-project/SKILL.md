@@ -90,8 +90,11 @@ to fetch or read every reference before implementation.
 
 Read docs/PAGE-TEMPLATES.md. Plan a dedicated entry template for each designed
 editorial page, create/reuse its WordPress record, assign its named template and
-connect navigation. Preserve special homepage/posts/archive routing. Record the
-page/file/URL/assignment map and verify actual rendering and saved edits. Tell the
+connect navigation. Preserve special homepage/posts/archive routing. If a
+remaining required page is missing from a supplied design reference, design and
+build it based on the previously established design pattern (matching its tokens,
+typography, components, spacing and header/footer) and record it as pattern-derived.
+Record the page/file/URL/assignment map and verify actual rendering and saved edits. Tell the
 client the exact create/edit/template-selection/save steps for each page; perform
 the setup yourself unless manual setup was requested or access is unavailable.
 

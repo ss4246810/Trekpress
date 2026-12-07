@@ -14,14 +14,21 @@ Generated entry files are checked by `npm run agents:check`; regenerate with
 
 ## Default project workflow
 
-At the start of every implementation session/task, read SESSION-HANDOFF.md,
-PROJECT-BRIEF.md and PROJECT-PROGRESS.md and follow docs/SESSION-CONTINUITY.md.
+At the start of every implementation session/task, read `trekpress-project.json`
+(when present) first, then SESSION-HANDOFF.md, PROJECT-BRIEF.md and
+PROJECT-PROGRESS.md, and follow docs/SESSION-CONTINUITY.md. Run `npm run doctor`
+before starting implementation and report any source, database, Git remote/branch,
+preview or handoff mismatch before making changes.
 Verify saved state and resume the recorded next step; do not restart completed
 work or assume a new chat has the previous agent's memory. Checkpoint source,
 progress, actual tests, pending reviews and next actions at meaningful milestones
-and before stopping/switching or anticipated limits. Preserve relevant WordPress
-data/media privately as well as code; Git alone is not a site backup. Respect
-established commit/push preferences and report the actual save/backup status.
+and before stopping/switching or anticipated limits. Regenerate SESSION-HANDOFF.md
+from verified state with `npm run handoff`. Preserve relevant WordPress
+data/media privately (`npm run project:backup`) as well as code; Git alone is not
+a site backup. Every checkpoint must report separate code & content status:
+code pushed, database backed up, media backed up, preview verified and hosting
+migration pending/completed. A Git push must never imply saved website content
+was delivered.
 
 When the user asks to build a trekking website or integrate a supplied design,
 start with `.agents/skills/trekpress-project/SKILL.md` and `docs/AI-WORKFLOW.md`.
@@ -29,6 +36,11 @@ The intended user experience is clone, describe the site, then let the agent
 provision and implement it. Populate PROJECT-BRIEF.md from the request yourself.
 For new client sites read docs/PROJECT-WORKSPACE.md and use
 `npm run setup -- --project <slug>` for the real projects/<slug>/ WordPress site.
+During setup, record the chosen `--delivery-format` (`wordpress-cpanel` or
+`source-packages`, with `wordpress-cpanel` committing `wp-admin`, `wp-includes`
+and `wp-content` on `main` immediately) and `--review-mode` (`section-by-section`
+or `uninterrupted`). Setup resumes an existing project instead of creating
+duplicates; creating another runtime requires an explicit `--purpose`.
 Implement the design/content, run checks and return a verified preview. Do not stop with a plan,
 give the user avoidable admin setup chores, or describe an unimplemented mockup as
 a finished project. For supplied designs read `docs/DESIGN-INTEGRATION.md`.
@@ -82,13 +94,19 @@ expensive stylesheet generation on each WordPress request.
 
 For both a new design and a supplied design, follow docs/CLIENT-EDITING.md:
 foundation/assets, header, hero, then each actual planned section and footer.
-For a supplied design, reproduce it faithfully using docs/DESIGN-INTEGRATION.md.
-Build, connect editable data, verify admin saves, compare, fix and present each section for
-client review before moving to the next dependent visual section. Record progress,
-evidence and actual decisions in `PROJECT-PROGRESS.md`; never treat silence as
-approval. This is a visual review checkpoint, not repeated permission to run tools.
-If the user requests uninterrupted/autonomous delivery, self-review each section,
-share progress and continue without waiting; record client review as pending.
+For a supplied design, reproduce it faithfully using docs/DESIGN-INTEGRATION.md;
+when a remaining required page is missing from the supplied reference, design and
+build it consistently on the basis of the previously established design pattern
+(matching colors, typography, spacing, components and header/footer) rather than
+leaving it unstyled or stalling.
+Build, connect editable data, verify admin saves, compare, fix and follow the
+project's `review_mode` setting in `trekpress-project.json` (`section-by-section`
+or `uninterrupted`, chosen once during setup). Record progress, evidence and actual
+decisions in `PROJECT-PROGRESS.md`; never treat silence as approval. When
+`review_mode` is `section-by-section`, present each section for client review
+before moving to the next dependent visual section. When `review_mode` is
+`uninterrupted`, self-review each section, share progress and continue without
+repeatedly stopping; record client review as pending.
 These checkpoints apply to website implementation, not repository documentation edits.
 Repeat section-by-section implementation, data/admin verification, reference
 comparison and review for every designed route/template, including single trek,
@@ -96,10 +114,13 @@ destination and blog pages. Before switching pages record that page's own sectio
 inventory and resume point. Do not build/review inner pages as one bulk task;
 autonomous delivery removes waiting, not per-section quality checks.
 After all sections of EACH page, run the full-page acceptance checkpoint in
-docs/QA-CHECKLIST.md. Recheck assembled design, applicable functionality, admin
-edits/removals, responsive/accessibility/performance behavior and shared-component
-regressions. Fix/retest issues, record evidence and show the client the page-level
-results before marking it verified. Section approval does not imply page approval.
+docs/QA-CHECKLIST.md: compare the complete rendered page output against the
+supplied design reference (or, for pattern-derived pages, against the previous
+design reference and approved pages), and recheck assembled design, applicable
+functionality, admin edits/removals, responsive/accessibility/performance behavior
+and shared-component regressions. Fix/retest issues, record comparison evidence
+and show the client the page-level results before marking it verified. Section
+approval does not imply page approval.
 
 ## Client-friendly editing is part of every section
 
@@ -123,10 +144,11 @@ docs/CONTENT-COLLECTIONS.md. Use main records/terms and their permalinks, not
 duplicate photo/title/custom-link cards. Provide searchable selection, add/remove
 and drag/keyboard ordering; save ordered references. Central record edits must
 update every consuming card. Empty selections hide without substitutions.
-Shared company details belong in the plugin; theme-specific appearance belongs
-in the active theme. Use Settings → TrekPress Company Details for the bundled
-public contact fields and Appearance → Customize → TrekPress Sections for bundled
-classic-theme display controls. Custom designs need explicit field connections.
+Keep admin editing centralized: use `Appearance → Customize → TrekPress Sections → Homepage Sections`
+for homepage selection and order, native Trek/Destination/Departure/FAQ/Testimonial
+editors for trek content, and one shared `Settings → TrekPress Company Details`
+screen for public contact fields. Avoid duplicate fields controlling the same
+output. Custom designs need explicit field connections to these same central sources.
 Before calling a section complete, save a synthetic change, reload the editor and
 verify its public output and blank/long-content/layout states. Check actual staff
 access. Maintain ADMIN-GUIDE.md and the editing map in PROJECT-PROGRESS.md.

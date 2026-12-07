@@ -18,3 +18,4 @@ __pycache__/
 *.py[cod]
 /design-reference/*
 !/design-reference/README.md
+/trekpress-project.json

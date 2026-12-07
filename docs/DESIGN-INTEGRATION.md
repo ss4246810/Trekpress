@@ -25,6 +25,16 @@ reference revision and discovered sections in PROJECT-PROGRESS.md. If only a
 desktop reference exists, label the mobile layout as an adaptation rather than
 claiming a match to an unseen mobile design.
 
+If a requested or required page is missing from the supplied design reference
+(for example, an inner page, archive, single trek, destination, blog, about or
+contact template not provided in `design-reference/`), do not leave it unstyled
+or stall waiting for another mockup. Design and build that remaining page on the
+basis of the previously established design pattern—reusing the exact same color
+tokens, typography, spacing, header/footer, card components, buttons and section
+rhythm—connect it to editable WordPress data, follow the project's `review_mode`,
+and record it in `PROJECT-PROGRESS.md` as derived from the established design
+pattern rather than claiming a supplied reference existed.
+
 Resolve shared typography and assets with PERFORMANCE.md before fine visual
 comparison. A fallback font, different image crop or placeholder copy can alter
 line wrapping and section geometry; record those differences explicitly.
@@ -63,12 +73,16 @@ Never use one full-page screenshot or a bulk template commit as evidence that
 every section has been checked. Reuse verified shared header/footer components,
 but recheck their appearance and behavior in the new page context.
 
-At page completion compare the assembled page for section transitions, spacing,
-sticky/sidebar behavior and navigation. Test representative records with different
-content lengths and optional/empty states when a template serves many records.
-Keep per-page status: a finished homepage does not make destination or single
-templates complete. Preserve earlier approved work and resume the actual next
-unfinished section instead of rebuilding entire pages.
+At page completion, compare the assembled rendered page output against the
+supplied design reference (or, for pattern-derived pages missing from
+`design-reference/`, against the previous design reference and approved pages)
+for section transitions, spacing, typography, colors, sticky/sidebar behavior
+and navigation. Fix any visual drift before presenting the page. Test
+representative records with different content lengths and optional/empty states
+when a template serves many records. Keep per-page status: a finished homepage
+does not make destination or single templates complete. Preserve earlier approved
+work and resume the actual next unfinished section instead of rebuilding entire
+pages.
 
 1. Inventory the reference and establish shared containers, tokens, licensed local
    fonts and the asset/build pipeline. Create the section plan in PROJECT-PROGRESS.md.

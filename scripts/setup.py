@@ -216,8 +216,56 @@ def configure_wordpress(database=None):
     config.chmod(0o600)
 
 
+def existing_projects(root):
+    projects_dir = root / 'projects'
+    if not projects_dir.is_dir():
+        return []
+    return sorted(
+        entry.name for entry in projects_dir.iterdir()
+        if entry.is_dir() and not entry.is_symlink() and any(entry.iterdir())
+    )
+
+
+def resolve_project_target(root, requested_project, purpose=None):
+    from manifest import load_manifest
+    manifest = load_manifest(root)
+    canonical = manifest.get('project') if manifest else None
+    found = existing_projects(root)
+
+    if not requested_project:
+        if canonical:
+            return canonical, False, manifest
+        if len(found) == 1:
+            return found[0], False, manifest
+        if len(found) > 1:
+            raise RuntimeError(
+                'Multiple project directories exist (' + ', '.join(found) + ') without trekpress-project.json. '
+                'Pass --project <slug> to resume the intended project.'
+            )
+        return None, False, manifest
+
+    if canonical and requested_project != canonical:
+        is_known_runtime = manifest and requested_project in (manifest.get('runtimes') or {})
+        if not purpose and not is_known_runtime:
+            raise RuntimeError(
+                f'Existing project "{canonical}" detected at projects/{canonical}. '
+                'Run setup without --project (or with --project ' + canonical + ') to resume it. '
+                'Creating another runtime requires --purpose "<reason>" (for example, --purpose "isolated testing").'
+            )
+        return requested_project, True, manifest
+
+    if not canonical and found and requested_project not in found and not purpose:
+        raise RuntimeError(
+            f'Existing project directory detected ({", ".join(found)}). '
+            'Resume the existing project or pass --purpose "<reason>" to create an isolated runtime.'
+        )
+    return requested_project, False, manifest
+
+
 def main(argv=None):
     global SITE, LOCAL, STATE
+    from manifest import DELIVERY_FORMATS, REVIEW_MODES, build_manifest, save_manifest
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--name', help='Local site name; retained on later runs')
     parser.add_argument('--port', type=int, help='Local preview port (default 8090)')
@@ -228,22 +276,36 @@ def main(argv=None):
     parser.add_argument('--project', help='Create/resume an independent WordPress project in projects/<slug>')
     parser.add_argument('--repo', help='Client destination URL for the independent project Git repository')
     parser.add_argument('--branch', default=None, choices=('main',), help='Client delivery branch: main')
+    parser.add_argument('--delivery-format', choices=DELIVERY_FORMATS, default=None,
+                        help='Delivery format: wordpress-cpanel (WordPress files for cPanel on main) or source-packages (theme/plugin source packages)')
+    parser.add_argument('--review-mode', choices=REVIEW_MODES, default=None,
+                        help='Client review preference: section-by-section or uninterrupted')
+    parser.add_argument('--purpose', help='Explicit purpose required when creating a secondary isolated runtime alongside an existing project')
     parser.add_argument('--create-database', action='store_true', help='Create the named missing MySQL database if this account is permitted')
     args = parser.parse_args(argv)
     try:
+        resolved_project, is_secondary_runtime, existing_manifest = resolve_project_target(ROOT, args.project, args.purpose)
+        args.project = resolved_project
         if args.project:
             SITE, LOCAL, STATE = project_paths(ROOT, args.project)
             if not shutil.which('git'):
                 raise RuntimeError('Git is required for the independent client repository.')
-        elif args.repo or args.branch:
-            raise RuntimeError('--repo/--branch require --project; never reconfigure the framework remote.')
+        elif args.repo or args.branch or args.delivery_format or args.review_mode or args.purpose:
+            raise RuntimeError('--repo/--branch/--delivery-format/--review-mode/--purpose require --project; never reconfigure the framework remote.')
         state = load_state(args.port, args.name)
         if args.project:
             if state.get('project') not in (None, args.project):
                 raise RuntimeError('Project state belongs to another project.')
             state['project'] = args.project
+            delivery_format = args.delivery_format or state.get('delivery_format') or (existing_manifest or {}).get('delivery_format') or 'wordpress-cpanel'
+            review_mode = args.review_mode or state.get('review_mode') or (existing_manifest or {}).get('review_mode') or 'section-by-section'
+            state['delivery_format'] = delivery_format
+            state['review_mode'] = review_mode
             if args.database == 'auto' and 'database' not in state and not (SITE / 'wp-config.php').exists() and not any(key.startswith('TREKPRESS_DB_') for key in os.environ):
                 raise RuntimeError('Provide the local MySQL database settings (or ask/create a dedicated database). Choose --database sqlite explicitly if that is your intended local database.')
+        else:
+            delivery_format = None
+            review_mode = None
         database = select_database(state, args.database)
         if args.create_database and database['engine'] != 'mysql':
             raise RuntimeError('--create-database is only for MySQL/MariaDB.')
@@ -314,19 +376,61 @@ def main(argv=None):
         wp('eval-file', str(ROOT / 'scripts/setup-local.php'))
         if args.project:
             # Kept outside the site Git history: only runtime files are delivered.
-            from project import initialize
-            initialize(ROOT, args.project, state, args.repo, args.branch)
+            from project import ensure_initial_main_commit, initialize
+            initialize(ROOT, args.project, state, args.repo, args.branch, delivery_format=delivery_format)
             save_state(state)
         if not args.skip_build:
             subprocess.run(['npm', 'ci'], cwd=ROOT, check=True)
             build = ['python3', str(ROOT / 'scripts/project.py'), 'build', '--project', args.project] if args.project else ['npm', 'run', 'build']
             subprocess.run(build, cwd=ROOT, check=True)
+        if args.project:
+            if delivery_format == 'wordpress-cpanel':
+                ensure_initial_main_commit(SITE, state)
+            stylesheet_res = wp('option', 'get', 'stylesheet', check=False)
+            active_theme = (
+                f'projects/{args.project}/wp-content/themes/' + stylesheet_res.stdout.strip()
+                if stylesheet_res.returncode == 0 and stylesheet_res.stdout.strip()
+                else f'projects/{args.project}/wp-content/themes/trekking-platform-theme'
+            )
+            plugins_res = wp('plugin', 'list', '--status=active', '--field=name', check=False)
+            active_plugins = [
+                f'projects/{args.project}/wp-content/plugins/' + item.strip()
+                for item in plugins_res.stdout.splitlines() if item.strip()
+            ] if plugins_res.returncode == 0 else [f'projects/{args.project}/wp-content/plugins/trekking-platform-core']
+            if is_secondary_runtime and existing_manifest:
+                runtimes = dict(existing_manifest.get('runtimes') or {})
+                runtimes[args.project] = {
+                    'purpose': args.purpose or runtimes.get(args.project, {}).get('purpose', 'isolated runtime'),
+                    'folder': f'projects/{args.project}',
+                    'preview_url': state['url'],
+                    'database': {
+                        'engine': database['engine'],
+                        'location': (f'mysql://{database.get("host", "localhost")}/{database.get("name", "")}'
+                                     if database['engine'] == 'mysql'
+                                     else f'.cache/projects/{args.project}/database/site.sqlite'),
+                    },
+                    'delivery_format': delivery_format,
+                }
+                existing_manifest['runtimes'] = runtimes
+                save_manifest(ROOT, existing_manifest)
+            else:
+                manifest_data = build_manifest(
+                    ROOT, args.project, state,
+                    delivery_format=delivery_format,
+                    review_mode=review_mode,
+                    active_theme=active_theme,
+                    active_plugins=active_plugins,
+                    existing=existing_manifest,
+                )
+                save_manifest(ROOT, manifest_data)
         state['configured'] = True
         save_state(state)
         print('\nLocal setup complete: ' + state['url'])
         print('Start the preview: npm run start' + (' -- --project ' + args.project if args.project else ''))
         print('Admin login details: ' + str(STATE.relative_to(ROOT)) + ' (private; excluded from Git)')
         if args.project:
+            print('Project manifest: trekpress-project.json')
+            print('Delivery format: ' + delivery_format + ' | Review mode: ' + review_mode)
             print('Edit and publish only this WordPress project: ' + str(SITE.relative_to(ROOT)))
         return 0
     except (RuntimeError, OSError, ValueError, subprocess.CalledProcessError) as error:

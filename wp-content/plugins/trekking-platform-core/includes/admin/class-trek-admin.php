@@ -76,15 +76,16 @@ class Trekking_Admin
 
         echo '<div class="trekking-dashboard-actions">';
         if (current_user_can('manage_options')) {
-            echo '<a class="button" href="' . esc_url(admin_url('options-general.php?page=trekpress-company-details')) . '">' . esc_html__('Update company details', 'trekking-platform-core') . '</a>';
+            echo '<a class="button" href="' . esc_url(admin_url('options-general.php?page=trekpress-company-details')) . '">' . esc_html__('Shared company details', 'trekking-platform-core') . '</a>';
         }
         if (current_user_can('edit_theme_options')) {
             $appearance = wp_is_block_theme() ? 'site-editor.php' : 'customize.php';
             $menus = wp_is_block_theme() ? 'site-editor.php' : 'nav-menus.php';
-            echo '<a class="button" href="' . esc_url(admin_url($appearance)) . '">' . esc_html__('Customize your website', 'trekking-platform-core') . '</a>';
+            echo '<a class="button" href="' . esc_url(admin_url($appearance)) . '">' . esc_html__('Homepage Sections & appearance', 'trekking-platform-core') . '</a>';
             echo '<a class="button" href="' . esc_url(admin_url($menus)) . '">' . esc_html__('Edit navigation', 'trekking-platform-core') . '</a>';
         }
         echo '</div>';
+        echo '<p class="description">' . esc_html__('Centralized editing: use Homepage Sections (Customize → TrekPress Sections → Homepage Sections) for homepage selection/order, native Trek/Destination/Departure editors below for trek content, and Settings → TrekPress Company Details for shared company info without duplicate fields.', 'trekking-platform-core') . '</p>';
 
         if ($is_imported) {
             echo '<div class="notice notice-success is-dismissible">';

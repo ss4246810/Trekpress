@@ -30,6 +30,26 @@ node_modules/
 *.log
 .DS_Store
 '''
+SOURCE_PACKAGE_IGNORES = '''# Source-packages delivery tracks only custom theme/plugin source, not WordPress core.
+/wp-admin/
+/wp-includes/
+/index.php
+/license.txt
+/readme.html
+/wp-activate.php
+/wp-blog-header.php
+/wp-comments-post.php
+/wp-config-sample.php
+/wp-cron.php
+/wp-links-opml.php
+/wp-load.php
+/wp-login.php
+/wp-mail.php
+/wp-settings.php
+/wp-signup.php
+/wp-trackback.php
+/xmlrpc.php
+'''
 ROOT_FILES = {
     '.gitignore', '.gitattributes', '.htaccess', '.cpanel.yml', 'README.md', 'license.txt', 'readme.html',
     'index.php', 'wp-activate.php', 'wp-blog-header.php', 'wp-comments-post.php', 'wp-config-sample.php',
@@ -73,8 +93,9 @@ def require_repository(site):
         raise RuntimeError('Refusing to use the parent framework Git repository.')
 
 
-def initialize(root, slug, state, remote=None, branch=None):
+def initialize(root, slug, state, remote=None, branch=None, delivery_format=None):
     site, _, _ = project_paths(root, slug)
+    delivery_format = delivery_format or state.get('delivery_format') or 'wordpress-cpanel'
     if state.get('repository') and remote and remote != state['repository']:
         raise RuntimeError('Project destination differs from its saved repository; reconcile it explicitly.')
     if state.get('branch') and branch and branch != state['branch']:
@@ -101,12 +122,19 @@ def initialize(root, slug, state, remote=None, branch=None):
         git(site, 'remote', 'add', 'origin', remote)
     state['repository'] = remote
     state['branch'] = branch
+    state['delivery_format'] = delivery_format
     if not (site / '.gitignore').exists():
-        (site / '.gitignore').write_text(IGNORES)
+        ignores = IGNORES + (SOURCE_PACKAGE_IGNORES if delivery_format == 'source-packages' else '')
+        (site / '.gitignore').write_text(ignores)
     if not (site / 'README.md').exists():
+        format_note = (
+            'This repository contains theme and plugin source packages only (`source-packages` delivery format).\n'
+            if delivery_format == 'source-packages'
+            else 'This repository contains the WordPress website runtime: core, theme and required plugins.\n'
+        )
         (site / 'README.md').write_text(
             '# ' + state['name'] + '\n\n'
-            'This repository contains the WordPress website runtime: core, theme and required plugins.\n'
+            + format_note +
             'Framework AI instructions and development tooling remain in the outer TrekPress workspace.\n\n'
             '## Manual hosting\n\n'
             'Select the delivered release and connect this repository through cPanel/Plesk or your host.\n'
@@ -121,7 +149,26 @@ def initialize(root, slug, state, remote=None, branch=None):
             'release/test details here before final delivery. A source checkpoint is not a verified launch.\n')
 
 
-def load_project(root, slug):
+def ensure_initial_main_commit(site, state):
+    """Commit initial WordPress runtime on main immediately when wordpress-cpanel is selected."""
+    require_repository(site)
+    if git(site, 'rev-parse', '--verify', 'HEAD', check=False).returncode == 0:
+        return None
+    validate(site, lint=False, delivery_format=state.get('delivery_format', 'wordpress-cpanel'))
+    git(site, 'add', '--all')
+    has_name = git(site, 'config', 'user.name', check=False).returncode == 0
+    has_email = git(site, 'config', 'user.email', check=False).returncode == 0
+    if has_name and has_email:
+        git(site, 'commit', '-m', 'Initial WordPress runtime setup on main')
+    else:
+        git(site, '-c', 'user.name=TrekPress Setup', '-c', 'user.email=setup@trekpress.local',
+            'commit', '-m', 'Initial WordPress runtime setup on main')
+    return git(site, 'rev-parse', 'HEAD').stdout.strip()
+
+
+def load_project(root, slug=None):
+    from manifest import resolve_project_slug
+    slug = resolve_project_slug(root, slug)
     site, local, path = project_paths(root, slug)
     if not path.is_file():
         raise RuntimeError('Run npm run setup -- --project ' + slug + ' first.')
@@ -137,9 +184,12 @@ def candidate_files(site):
     return sorted(set(item for item in result.stdout.split('\0') if item))
 
 
-def validate(site, lint=False):
-    required = ('index.php', 'wp-load.php', 'wp-settings.php', 'wp-admin/index.php',
-                'wp-includes/version.php', '.gitignore', 'wp-content/plugins/trekking-platform-core/trekking-platform-core.php')
+def validate(site, lint=False, delivery_format='wordpress-cpanel'):
+    if delivery_format == 'source-packages':
+        required = ('.gitignore', 'wp-content/plugins/trekking-platform-core/trekking-platform-core.php')
+    else:
+        required = ('index.php', 'wp-load.php', 'wp-settings.php', 'wp-admin/index.php',
+                    'wp-includes/version.php', '.gitignore', 'wp-content/plugins/trekking-platform-core/trekking-platform-core.php')
     for name in required:
         if not (site / name).is_file():
             raise RuntimeError('Missing WordPress runtime file: ' + name)
@@ -154,9 +204,14 @@ def validate(site, lint=False):
             raise RuntimeError('Invalid project file path.')
         if any(part in PRIVATE_NAMES or part in DEV_NAMES or part.startswith('.env') or part in ('node_modules', '.cache', '.git', 'sqlite-database-integration') for part in parts):
             raise RuntimeError('Private/development file must not be published: ' + name)
-        allowed = (len(parts) == 1 and name in ROOT_FILES) or parts[0] in ('wp-admin', 'wp-includes')
-        if parts[0] == 'wp-content':
-            allowed = name == 'wp-content/index.php' or (len(parts) > 2 and parts[1] in CONTENT_DIRS)
+        if delivery_format == 'source-packages':
+            allowed = (len(parts) == 1 and name in ('.gitignore', '.gitattributes', 'README.md')) or (
+                parts[0] == 'wp-content' and len(parts) > 2 and parts[1] in CONTENT_DIRS
+            )
+        else:
+            allowed = (len(parts) == 1 and name in ROOT_FILES) or parts[0] in ('wp-admin', 'wp-includes')
+            if parts[0] == 'wp-content':
+                allowed = name == 'wp-content/index.php' or (len(parts) > 2 and parts[1] in CONTENT_DIRS)
         if not allowed:
             raise RuntimeError('File is outside the WordPress runtime delivery scope: ' + name)
         path = site
@@ -189,7 +244,98 @@ def build(root, site, watch=False):
         subprocess.run(command, cwd=site, check=True)
 
 
-def publish(site, state, message):
+def format_delivery_status(manifest):
+    status = (manifest or {}).get('delivery_status') or {}
+    code = status.get('code_pushed') or {}
+    db = status.get('database_backed_up') or {}
+    media = status.get('media_backed_up') or {}
+    preview = status.get('preview_verified') or {}
+    migration = status.get('hosting_migration') or {}
+    lines = [
+        'Delivery status (code and content are separate):',
+        f"  - Code pushed: {code.get('status', 'no')}" + (f" ({code.get('commit')} on {code.get('branch')})" if code.get('commit') else ''),
+        f"  - Database backed up: {db.get('status', 'no')}" + (f" ({db.get('path')})" if db.get('path') else ''),
+        f"  - Media backed up: {media.get('status', 'no')}" + (f" ({media.get('path')}, {media.get('file_count', 0)} files)" if media.get('path') else ''),
+        f"  - Preview verified: {preview.get('status', 'no')}" + (f" ({preview.get('url')})" if preview.get('url') else ''),
+        f"  - Hosting migration: {migration.get('status', 'pending')}",
+        '  Note: A Git push delivers code only; database and media require separate migration.',
+    ]
+    return '\n'.join(lines)
+
+
+def backup_project(root, site, local, state):
+    """Create consistent private backups of the project database and uploaded media."""
+    from datetime import datetime, timezone
+    import sqlite3
+    import tarfile
+    from manifest import update_delivery_status
+
+    backups_dir = local / 'backups'
+    backups_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
+    backups_dir.chmod(0o700)
+    stamp = datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S')
+    db = state.get('database') or {'engine': 'sqlite'}
+    engine = db.get('engine', 'sqlite')
+
+    if engine == 'sqlite':
+        source_db = local / 'database/site.sqlite'
+        if not source_db.is_file():
+            raise RuntimeError(f'SQLite database not found at {source_db}.')
+        from contextlib import closing
+        dest_db = backups_dir / f'site-{stamp}.sqlite'
+        with closing(sqlite3.connect(str(source_db))) as src, closing(sqlite3.connect(str(dest_db))) as dst:
+            src.backup(dst)
+        dest_db.chmod(0o600)
+        with closing(sqlite3.connect(str(dest_db))) as check_conn:
+            row = check_conn.execute('PRAGMA integrity_check;').fetchone()
+            if not row or row[0].lower() != 'ok':
+                raise RuntimeError('SQLite backup integrity check failed.')
+        db_rel = str(dest_db.relative_to(root)) if dest_db.is_relative_to(root) else str(dest_db)
+        update_delivery_status(root, 'database_backed_up', {
+            'status': 'yes', 'path': db_rel, 'engine': 'sqlite', 'verified': True,
+        })
+    else:
+        cli = local / 'tools/wp-cli.phar'
+        dest_sql = backups_dir / f'db-{stamp}.sql'
+        if cli.is_file():
+            result = subprocess.run(
+                ['php', '-d', 'error_reporting=8191', str(cli), '--path=' + str(site), 'db', 'export', str(dest_sql)],
+                cwd=root, capture_output=True, text=True,
+            )
+            if result.returncode != 0 or not dest_sql.is_file():
+                raise RuntimeError('MySQL backup via WP-CLI failed: ' + (result.stderr.strip() or result.stdout.strip()))
+        else:
+            raise RuntimeError('MySQL backup requires wp-cli.phar in ' + str(local / 'tools'))
+        dest_sql.chmod(0o600)
+        db_rel = str(dest_sql.relative_to(root)) if dest_sql.is_relative_to(root) else str(dest_sql)
+        update_delivery_status(root, 'database_backed_up', {
+            'status': 'yes', 'path': db_rel, 'engine': 'mysql', 'verified': dest_sql.stat().st_size > 0,
+        })
+
+    uploads_dir = site / 'wp-content/uploads'
+    media_archive = backups_dir / f'uploads-{stamp}.tar.gz'
+    file_count = 0
+    if uploads_dir.is_dir():
+        files = [p for p in uploads_dir.rglob('*') if p.is_file()]
+        file_count = len(files)
+        with tarfile.open(media_archive, 'w:gz') as tar:
+            tar.add(uploads_dir, arcname='uploads')
+    else:
+        with tarfile.open(media_archive, 'w:gz') as tar:
+            pass
+    media_archive.chmod(0o600)
+    media_rel = str(media_archive.relative_to(root)) if media_archive.is_relative_to(root) else str(media_archive)
+    manifest = update_delivery_status(root, 'media_backed_up', {
+        'status': 'yes', 'path': media_rel, 'file_count': file_count,
+    })
+    print(f'Database backup: {db_rel} (verified)')
+    print(f'Media backup: {media_rel} ({file_count} files)')
+    if manifest:
+        print(format_delivery_status(manifest))
+
+
+def publish(site, state, message, root=ROOT):
+    from manifest import load_manifest, update_delivery_status
     if state.get('branch') != 'main':
         raise RuntimeError('Client delivery must use main. Migrate the existing checkpoint to main and update its saved branch first; never force-push.')
     if not state.get('repository'):
@@ -201,7 +347,9 @@ def publish(site, state, message):
     branch = git(site, 'symbolic-ref', '--short', 'HEAD').stdout.strip()
     if branch != state['branch']:
         raise RuntimeError('Project branch no longer matches the recorded delivery branch.')
-    files = validate(site, lint=True)
+    manifest = load_manifest(root)
+    delivery_format = state.get('delivery_format') or (manifest or {}).get('delivery_format') or 'wordpress-cpanel'
+    files = validate(site, lint=True, delivery_format=delivery_format)
     # The agent reviews this scope/diff first. Structural validation is not a secret/content audit.
     git(site, 'add', '--all')
     changed = git(site, 'diff', '--cached', '--quiet', check=False)
@@ -216,28 +364,44 @@ def publish(site, state, message):
     git(site, 'fetch', '--no-tags', 'origin', 'refs/heads/' + branch)
     if git(site, 'merge-base', '--is-ancestor', commit, 'FETCH_HEAD', check=False).returncode:
         raise RuntimeError('Push returned success but the checkpoint was not verified in the remote branch.')
+    updated = update_delivery_status(root, 'code_pushed', {
+        'status': 'yes', 'commit': commit, 'branch': branch, 'remote': remote,
+    })
     print('Verified project push: commit=' + commit + ' branch=' + branch + ' runtime_files=' + str(len(files)))
+    if updated:
+        print(format_delivery_status(updated))
 
 
 def main(argv=None):
+    from manifest import load_manifest, resolve_project_slug, update_delivery_status
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=('build', 'check', 'publish'))
-    parser.add_argument('--project', required=True)
+    parser.add_argument('action', choices=('build', 'check', 'publish', 'backup', 'status'))
+    parser.add_argument('--project', help='Project slug (defaults to canonical project in trekpress-project.json)')
     parser.add_argument('--message', help='Reviewed checkpoint description for publish')
     parser.add_argument('--lint', action='store_true', help='Lint project theme/plugin PHP during check')
     parser.add_argument('--watch', action='store_true')
+    parser.add_argument('--hosting-migrated', choices=('pending', 'completed'), help='Update hosting migration status')
     args = parser.parse_args(argv)
     try:
-        site, _, state = load_project(ROOT, args.project)
+        slug = resolve_project_slug(ROOT, args.project)
+        site, local, state = load_project(ROOT, slug)
+        manifest = load_manifest(ROOT)
+        delivery_format = state.get('delivery_format') or (manifest or {}).get('delivery_format') or 'wordpress-cpanel'
         if args.action == 'build':
             build(ROOT, site, args.watch)
         elif args.action == 'check':
-            files = validate(site, args.lint)
-            print('Independent WordPress runtime delivery scope passed: ' + str(len(files)) + ' files.\nReview with git -C projects/' + args.project + ' status and diff before publishing.')
+            files = validate(site, args.lint, delivery_format=delivery_format)
+            print(f'Independent WordPress ({delivery_format}) delivery scope passed: {len(files)} files.\nReview with git -C projects/{slug} status and diff before publishing.')
+        elif args.action == 'backup':
+            backup_project(ROOT, site, local, state)
+        elif args.action == 'status':
+            if args.hosting_migrated:
+                manifest = update_delivery_status(ROOT, 'hosting_migration', {'status': args.hosting_migrated})
+            print(format_delivery_status(manifest))
         else:
             if not args.message or not args.message.strip():
                 raise RuntimeError('Publish requires a descriptive --message after reviewing source and tests.')
-            publish(site, state, args.message)
+            publish(site, state, args.message, root=ROOT)
         return 0
     except (RuntimeError, OSError, ValueError, subprocess.CalledProcessError) as error:
         print(str(error), file=sys.stderr)

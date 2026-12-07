@@ -17,9 +17,13 @@
     "test": "php tests/template-loader.php && php tests/pages.php && php tests/booking.php && python3 -m unittest discover -s tests -p 'test_*.py'",
     "package": "python3 scripts/package.py",
     "references": "python3 scripts/references.py",
+    "doctor": "python3 scripts/doctor.py",
+    "handoff": "python3 scripts/handoff.py",
     "project:build": "python3 scripts/project.py build",
     "project:check": "python3 scripts/project.py check",
     "project:publish": "python3 scripts/project.py publish",
+    "project:backup": "python3 scripts/project.py backup",
+    "project:status": "python3 scripts/project.py status",
     "db:convert": "python3 scripts/migrate_sqlite.py export",
     "db:verify": "python3 scripts/migrate_sqlite.py verify"
   },

@@ -16,6 +16,22 @@ git clone https://github.com/ss4246810/Trekpress.git my-trekking-site
 cd my-trekking-site
 ```
 
+If you want to initialize and start the local WordPress site yourself right away
+(or verify an existing project before prompting the AI):
+
+```sh
+# 1. Provision projects/my-site, trekpress-project.json and initial main commit (SQLite example; use MySQL env vars for MySQL)
+npm run setup -- --project my-site --name "My Trekking Company" --database sqlite --delivery-format wordpress-cpanel --review-mode section-by-section
+
+# 2. Verify manifest, source, database, Git branch/remote and preview status
+npm run doctor
+
+# 3. Start the local preview server (reads trekpress-project.json automatically)
+npm run start
+```
+
+Or skip running setup manually and let your AI coding agent run it in step 3 below.
+
 ### 2. Open the folder in your AI coding agent
 
 Open **my-trekking-site** as the workspace. The agent needs file editing and
@@ -485,32 +501,37 @@ If setup fails, resolve its reported connection/access issue before continuing.
 run this instead of the MySQL setup command:
 
 ```sh
-npm run setup -- --project my-site --name "My Trekking Company" --database sqlite
+npm run setup -- --project my-site --name "My Trekking Company" --database sqlite --delivery-format wordpress-cpanel --review-mode section-by-section
 ```
 
-Choose one engine. Do not switch an existing site's engine by rerunning setup.
-For either choice, setup downloads WordPress, copies the starter theme/plugin,
-configures the local site, creates `projects/my-site/.git`, installs frontend
-dependencies and builds CSS. No separate `npm install` is needed first.
-It does not automatically reproduce a supplied design or import that design's
-content. Add `--demo` only if you want a clearly labeled sample trek.
+Choose one engine (`mysql` or `sqlite`), your `--delivery-format` (`wordpress-cpanel`
+for `wp-admin`, `wp-includes` and `wp-content` on `main`, or `source-packages` for
+theme/plugin source only), and your `--review-mode` (`section-by-section` or
+`uninterrupted`). Setup records these in `trekpress-project.json`, downloads
+WordPress, copies the starter theme/plugin, configures the local site, creates
+`projects/my-site/.git` on `main`, installs frontend dependencies and builds CSS.
+Rerunning `npm run setup` resumes the existing project instead of creating a
+duplicate; creating a separate runtime requires `--purpose "<reason>"`.
+Add `--demo` only if you want a clearly labeled sample trek.
 
-### 3. Start the website and log in
+### 3. Verify with doctor, start the website and log in
 
 From the outer framework folder:
 
 ```sh
-npm run start -- --project my-site
+npm run doctor
+npm run start
 ```
 
-Leave that terminal running. Open `http://127.0.0.1:8090` for the website and
+(`--project my-site` is optional once `trekpress-project.json` exists.) Leave
+that terminal running. Open `http://127.0.0.1:8090` for the website and
 `http://127.0.0.1:8090/wp-admin/` for admin. Read `admin_user` and `admin_password`
 from `.cache/projects/my-site/site.json` as explained in
 [admin login details](#where-do-i-find-the-admin-login).
 
 If port 8090 is occupied, stop your preview and rerun your setup command with
 `--port 8091`, then start again. Use the updated address printed by setup.
-For an existing managed project, `npm run setup -- --project my-site --port 8091`
+For an existing managed project, `npm run setup -- --port 8091`
 retains the saved database choice; do not supply a different engine.
 
 ### 4. Edit the real project and build
@@ -523,24 +544,33 @@ For custom sections, [create their admin controls and save their content first](
 In a second terminal, from the outer framework folder:
 
 ```sh
-npm run project:build -- --project my-site
-npm run project:check -- --project my-site --lint
+npm run project:build
+npm run project:check -- --lint
 ```
 
 Rebuild after changing Tailwind templates/styles. The starter build does not
 automatically rebuild on every edit. For its single Tailwind theme you can run
-`npm run project:build -- --project my-site --watch` while developing. A supplied
+`npm run project:build -- --watch` while developing. A supplied
 theme with a different build system needs its actual build command.
 The check command verifies delivery scope and PHP syntax; test your actual pages,
 admin edits, content removal, forms and responsive design too.
 
-### 5. Stop and resume later
+### 5. Back up content, stop and resume later
 
 Press **Ctrl+C** in the preview terminal to stop it, and in the watch terminal if
-you started one. Next time, open the same outer framework folder and run:
+you started one. Back up your database and uploaded media privately and
+regenerate `SESSION-HANDOFF.md` from verified state:
 
 ```sh
-npm run start -- --project my-site
+npm run project:backup
+npm run handoff
+```
+
+Next time, open the same outer framework folder and run:
+
+```sh
+npm run doctor
+npm run start
 ```
 
 You do not need to clone or install WordPress again. Your source, database and
@@ -553,7 +583,7 @@ Git client. Replace the example URL below with your real destination. Keep the
 outer framework repository separate:
 
 ```sh
-npm run setup -- --project my-site --repo https://github.com/YOUR-ACCOUNT/YOUR-SITE.git
+npm run setup -- --repo https://github.com/YOUR-ACCOUNT/YOUR-SITE.git
 git -C projects/my-site status
 git -C projects/my-site diff
 ```
@@ -561,12 +591,15 @@ git -C projects/my-site diff
 After reviewing new/untracked files too, building and testing the website:
 
 ```sh
-npm run project:publish -- --project my-site --message "Complete and verify initial website"
+npm run project:publish -- --message "Complete and verify initial website"
+npm run project:status
 ```
 
-This commits and pushes the runtime repository to **main**. It requires your Git
-commit identity and write access. If the remote already has work, reconcile its
-history using [the Git workflow](docs/GIT-WORKFLOW.md); never force-push over it.
+This commits and pushes the runtime repository to **main** and reports separate
+code and content status (a Git push delivers code only; database and media
+require separate migration). It requires your Git commit identity and write
+access. If the remote already has work, reconcile its history using
+[the Git workflow](docs/GIT-WORKFLOW.md); never force-push over it.
 Database, uploads and private configuration are excluded. To host the populated
 website, follow [manual hosting and initial data migration](docs/LAUNCH.md).
 

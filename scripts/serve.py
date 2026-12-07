@@ -14,14 +14,20 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
+    from manifest import load_manifest
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--project')
     args = parser.parse_args()
+    project_slug = args.project
+    if not project_slug:
+        manifest = load_manifest(ROOT)
+        if manifest and manifest.get('project'):
+            project_slug = manifest['project']
     site = ROOT / '.cache/local/wordpress'
     state_path = ROOT / '.cache/local/site.json'
-    if args.project:
+    if project_slug:
         try:
-            site, _, state_path = project_paths(ROOT, args.project)
+            site, _, state_path = project_paths(ROOT, project_slug)
         except RuntimeError as error:
             print(str(error), file=sys.stderr)
             return 1
@@ -29,7 +35,7 @@ def main():
         print('Run npm run setup first.', file=sys.stderr)
         return 1
     state = json.loads(state_path.read_text())
-    if state.get('managed_by') != 'trekpress-local-v1' or (args.project and state.get('project') != args.project) or not shutil.which('php'):
+    if state.get('managed_by') != 'trekpress-local-v1' or (project_slug and state.get('project') != project_slug) or not shutil.which('php'):
         print('A managed local setup and PHP on PATH are required.', file=sys.stderr)
         return 1
     port = int(state['port'])

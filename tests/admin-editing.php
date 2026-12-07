@@ -40,11 +40,12 @@ try {
     require_once ABSPATH . WPINC . '/class-wp-customize-manager.php';
     $manager = new WP_Customize_Manager();
     do_action('customize_register', $manager);
-    foreach (array('trekpress_header_button_label', 'trekpress_home_treks_count', 'trekpress_footer_links_title', 'trekpress_brand_color') as $key) {
+    foreach (array('trekpress_header_button_label', 'trekpress_home_sections_order', 'trekpress_home_show_intro', 'trekpress_home_treks_count', 'trekpress_footer_links_title', 'trekpress_brand_color') as $key) {
         $setting = $manager->get_setting($key);
         trekpress_editing_assert($setting && $setting->capability === 'edit_theme_options', 'Missing/protection failure for ' . $key);
         trekpress_editing_assert((bool) $manager->get_control($key), 'Missing visible control for ' . $key);
     }
+    trekpress_editing_assert($manager->get_setting('trekpress_home_sections_order')->sanitize('treks, unknown, intro, treks') === 'treks,intro', 'Homepage sections order sanitization failed.');
     trekpress_editing_assert($manager->get_setting('trekpress_home_treks_count')->sanitize(9999) === 12, 'Count exceeded its bound.');
     trekpress_editing_assert($manager->get_setting('trekpress_home_show_treks')->sanitize('false') === false, 'Checkbox sanitization failed.');
     trekpress_editing_assert($manager->get_setting('trekpress_brand_color')->sanitize('red;display:none') === null, 'Invalid CSS color accepted.');
@@ -71,6 +72,8 @@ try {
     $inline = wp_styles()->get_data('trekpress-app', 'after');
     trekpress_editing_assert(strpos(implode('', $inline ?: array()), '--color-brand:#123456') !== false, 'Saved color did not reach frontend variables.');
     $GLOBALS['wp_query'] = new WP_Query(array('page_id' => (int) get_option('page_on_front')));
+    set_theme_mod('trekpress_home_sections_order', 'treks,intro');
+    set_theme_mod('trekpress_home_show_intro', true);
     set_theme_mod('trekpress_home_show_treks', true);
     set_theme_mod('trekpress_home_treks_title', 'Fixture editable trek heading');
     set_theme_mod('trekpress_home_treks_link_label', 'Fixture editable archive link');
@@ -78,6 +81,9 @@ try {
     include get_template_directory() . '/front-page.php';
     $homepage = ob_get_clean();
     trekpress_editing_assert(strpos($homepage, 'Fixture editable trek heading') !== false && strpos($homepage, 'Fixture editable archive link') !== false, 'Homepage settings did not render.');
+    $treks_pos = strpos($homepage, 'id="trekpress-treks"');
+    $intro_pos = strpos($homepage, '<h1');
+    trekpress_editing_assert($treks_pos !== false && $intro_pos !== false && $treks_pos < $intro_pos, 'Homepage section order treks,intro did not take effect.');
     set_theme_mod('trekpress_home_show_treks', false);
     ob_start();
     include get_template_directory() . '/front-page.php';
