@@ -226,6 +226,18 @@ def existing_projects(root):
     )
 
 
+def init_project_docs(root, local):
+    """Initialize per-project doc copies in .cache/projects/<slug>/docs/ without dirtying the framework repo."""
+    docs_dir = local / 'docs'
+    docs_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
+    for name in ('PROJECT-BRIEF.md', 'PROJECT-PROGRESS.md', 'SESSION-HANDOFF.md', 'ADMIN-GUIDE.md'):
+        src = root / name
+        dst = docs_dir / name
+        if src.is_file() and not dst.exists():
+            dst.write_text(src.read_text())
+    return docs_dir
+
+
 def resolve_project_target(root, requested_project, purpose=None):
     from manifest import load_manifest
     manifest = load_manifest(root)
@@ -384,6 +396,7 @@ def main(argv=None):
             build = ['python3', str(ROOT / 'scripts/project.py'), 'build', '--project', args.project] if args.project else ['npm', 'run', 'build']
             subprocess.run(build, cwd=ROOT, check=True)
         if args.project:
+            init_project_docs(ROOT, LOCAL)
             if delivery_format == 'wordpress-cpanel':
                 ensure_initial_main_commit(SITE, state)
             stylesheet_res = wp('option', 'get', 'stylesheet', check=False)

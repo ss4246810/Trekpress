@@ -79,9 +79,12 @@ def generate_handoff(root=ROOT, next_step=None, decisions=None, pending_reviews=
     prev_st = status.get('preview_verified') or {}
     mig_st = status.get('hosting_migration') or {}
 
-    handoff_path = root / 'SESSION-HANDOFF.md'
-    existing_notes = extract_notes_section(handoff_path)
-    archived_path = archive_legacy_handoff(handoff_path, local) if archive_old else None
+    docs_dir = local / 'docs'
+    docs_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
+    handoff_path = docs_dir / 'SESSION-HANDOFF.md'
+    legacy_root_handoff = root / 'SESSION-HANDOFF.md'
+    existing_notes = extract_notes_section(handoff_path) or extract_notes_section(legacy_root_handoff)
+    archived_path = archive_legacy_handoff(handoff_path if handoff_path.is_file() else legacy_root_handoff, local) if archive_old else None
 
     if not existing_notes or next_step or decisions or pending_reviews:
         notes_lines = []

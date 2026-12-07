@@ -144,6 +144,8 @@ class WorkflowImprovementsTests(unittest.TestCase):
         self.assertEqual(loaded['delivery_status']['media_backed_up']['file_count'], 1)
 
         out = handoff.generate_handoff(self.root, next_step='Review header section', decisions=['Use local MySQL'])
+        self.assertEqual(out, self.local / 'docs' / 'SESSION-HANDOFF.md')
+        self.assertFalse((self.root / 'SESSION-HANDOFF.md').read_text().startswith('<!-- trekpress-handoff-generated -->'))
         text = out.read_text()
         self.assertIn('http://127.0.0.1:8095', text)
         self.assertIn('`main`', text)

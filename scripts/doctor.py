@@ -186,8 +186,10 @@ def run_doctor(root=ROOT, require_running=False):
         level = 'MISMATCH' if require_running else 'WARN'
         add(level, 'preview', f'Preview not responding at {manifest["preview_url"]} ({err or status_code}). Start with: npm run start')
 
-    # Documented handoff consistency check
-    handoff_file = root / 'SESSION-HANDOFF.md'
+    # Documented handoff consistency check (prefer per-project docs under .cache/projects/<slug>/docs/)
+    handoff_file = local / 'docs' / 'SESSION-HANDOFF.md'
+    if not handoff_file.is_file():
+        handoff_file = root / 'SESSION-HANDOFF.md'
     if handoff_file.is_file():
         text = handoff_file.read_text()
         branch_match = re.search(r'^\s*-\s*\*\*Branch\*\*:\s*`([^`]+)`', text, re.MULTILINE)
