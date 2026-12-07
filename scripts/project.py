@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 from urllib.parse import urlsplit
@@ -372,18 +373,50 @@ def publish(site, state, message, root=ROOT):
         print(format_delivery_status(updated))
 
 
+def clean_project(root, slug, force=False):
+    from manifest import load_manifest, save_manifest
+    site, local, _ = project_paths(root, slug)
+    if not site.exists() and not local.exists():
+        raise RuntimeError(f'Project "{slug}" does not exist in projects/ or .cache/projects/.')
+    if (site / '.git').is_dir() and not force:
+        remote = git(site, 'remote', 'get-url', 'origin', check=False)
+        if remote.returncode == 0 and remote.stdout.strip():
+            raise RuntimeError(
+                f'Project "{slug}" has a configured Git remote ({remote.stdout.strip()}). '
+                'Pass --force to confirm deleting its local directory and cache.'
+            )
+    if site.exists():
+        shutil.rmtree(site)
+    if local.exists():
+        shutil.rmtree(local)
+    manifest = load_manifest(root)
+    if manifest:
+        if manifest.get('project') == slug:
+            manifest_path = root / 'trekpress-project.json'
+            if manifest_path.exists():
+                manifest_path.unlink()
+        elif isinstance(manifest.get('runtimes'), dict) and slug in manifest['runtimes']:
+            del manifest['runtimes'][slug]
+            save_manifest(root, manifest)
+    print(f'Cleaned local project "{slug}".')
+
+
 def main(argv=None):
     from manifest import load_manifest, resolve_project_slug, update_delivery_status
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=('build', 'check', 'publish', 'backup', 'status'))
+    parser.add_argument('action', choices=('build', 'check', 'publish', 'backup', 'status', 'clean'))
     parser.add_argument('--project', help='Project slug (defaults to canonical project in trekpress-project.json)')
     parser.add_argument('--message', help='Reviewed checkpoint description for publish')
     parser.add_argument('--lint', action='store_true', help='Lint project theme/plugin PHP during check')
     parser.add_argument('--watch', action='store_true')
+    parser.add_argument('--force', action='store_true', help='Confirm deleting a project that has a configured Git remote')
     parser.add_argument('--hosting-migrated', choices=('pending', 'completed'), help='Update hosting migration status')
     args = parser.parse_args(argv)
     try:
         slug = resolve_project_slug(ROOT, args.project)
+        if args.action == 'clean':
+            clean_project(ROOT, slug, force=args.force)
+            return 0
         site, local, state = load_project(ROOT, slug)
         manifest = load_manifest(ROOT)
         delivery_format = state.get('delivery_format') or (manifest or {}).get('delivery_format') or 'wordpress-cpanel'

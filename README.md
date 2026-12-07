@@ -1,122 +1,61 @@
 # TrekPress
 
-**Build a trekking website with an AI agent. Start here; detailed explanations follow below.**
+**Build a WordPress trekking & travel website with an AI coding agent.**
 
-Clone the framework → AI creates projects/your-site → build/review there → push only that WordPress folder → connect hosting yourself.
+Clone the framework → provision `projects/<slug>/` → build & preview locally → push only `projects/<slug>/` to your site repo.
 
-Prefer running the commands yourself? Follow [manual local setup](#manual-local-setup-without-an-ai-agent).
-Already set up? See [admin login details](#where-do-i-find-the-admin-login).
+> Looking for manual CLI commands without an AI agent? Jump to [Manual local setup](#manual-local-setup-without-an-ai-agent).  
+> Looking for your WordPress login? See [Where do I find the admin login?](#where-do-i-find-the-admin-login).
 
-## Start: follow these steps
+---
 
-### 1. Clone the project
+## 2-Minute Quickstart (Try It Locally)
 
 ```sh
 git clone https://github.com/ss4246810/Trekpress.git my-trekking-site
 cd my-trekking-site
-```
 
-If you want to initialize and start the local WordPress site yourself right away
-(or verify an existing project before prompting the AI):
+# 1. Provision a local WordPress site with SQLite + 1 sample trek
+npm run setup -- --project test-site --name "My Trekking Site" --database sqlite --demo --delivery-format wordpress-cpanel --review-mode section-by-section
 
-```sh
-# 1. Provision projects/my-site, trekpress-project.json and initial main commit (SQLite example; use MySQL env vars for MySQL)
-npm run setup -- --project my-site --name "My Trekking Company" --database sqlite --delivery-format wordpress-cpanel --review-mode section-by-section
-
-# 2. Verify manifest, source, database, Git branch/remote and preview status
+# 2. Verify manifest, source, database, and Git state
 npm run doctor
 
-# 3. Start the local preview server (reads trekpress-project.json automatically)
+# 3. Start the local preview server (http://127.0.0.1:8090)
 npm run start
 ```
 
-Or skip running setup manually and let your AI coding agent run it in step 3 below.
+- **Admin login:** Open `.cache/projects/test-site/site.json` for `url`, `admin_user`, and `admin_password`, then visit `http://127.0.0.1:8090/wp-admin/`.
+- **Clean up a test site:** Run `npm run project:clean -- --project test-site` (add `--force` if a Git remote is configured).
 
-### 2. Open the folder in your AI coding agent
+---
 
-Open **my-trekking-site** as the workspace. The agent needs file editing and
-terminal access. Use the same folder throughout the project.
+## Building a Real Client Site with AI
 
-### 3. Send this project request
+### 1. Open the folder in your AI coding agent
 
-Replace the brackets. Choose **new design** or **my supplied design**.
+Open your cloned `my-trekking-site` folder as the workspace. The agent reads `AGENTS.md` and `.agents/skills/` automatically.
+
+### 2. Send this short prompt
+
+Replace the bracketed details (for a supplied design, put files in `design-reference/` or share a path/link):
 
 ```text
 Read AGENTS.md and .agents/skills/trekpress-project/SKILL.md.
 
-Project name: [your company/project name]
-Project repository: [your destination Git URL, or request a new private
-owner/repo, or say local-only for now]
-Build mode: [new design OR integrate my supplied design at this path/link]
-Style: [colors and preferences, or follow my supplied design]
-Pages: Home, Treks, Destinations, About, Contact and Booking.
-Content/assets: [what you have; leave missing content empty unless I request samples]
-
-Create a separate full WordPress site in projects/[project-slug]/ with its
-own Git repository pointing to my destination. Work on its actual files.
-Keep the framework, AI instructions and progress records outside that folder.
-Connect an available local MySQL/MariaDB database; create a dedicated one
-with authorized access or ask me for missing database setup/access.
-Build and preview the actual website in that project folder.
-Make routine content editable from admin.
-Create the admin controls first and import my supplied content into WordPress.
-If my design contains trek details, destinations, articles or other real data,
-extract it and populate the appropriate existing records, fields and relationships.
-Do not make me retype supplied data or invent missing facts. Render the website
-from saved data. If I clear or remove content, hide it without default
-text/images/cards or automatic reseeding. Verify editing and removal for each section.
-For recommended/popular treks, blog and destination cards, let me search/select
-real records and drag to reorder. Use their central saved content and permalinks,
-so changing a record updates its cards everywhere; do not duplicate photo/custom links.
-Follow the built-in section review, backend selection, performance, testing and
-session checkpoint workflow.
-Apply section-by-section integration to EVERY page, including trek detail,
-destination and blog pages. Inventory each page's actual sections, finish/test/
-compare each section and request its review before the next dependent section.
-Do not switch to whole-page bulk integration after completing the homepage.
-After finishing each page, review the complete assembled page again: design,
-responsive layout, every applicable interaction, saved admin edits/removals,
-links, forms, accessibility, performance and regressions. Fix and recheck issues,
-then show me the page preview, actual test results and remaining gaps for review.
-Do not mark a page complete based only on its individual section checks.
-Prepare one complete editable trek preview matching my design. Reuse a suitable
-supplied trek; if needed, create one clearly labeled local demo with saved fields
-for every designed section. Show its admin edit path and detail-page preview,
-verify changes and removals, and keep fictional sample data out of the live site.
-Commit and push every completed section and verified fix to main in my supplied repo.
-Preserve existing work and reconcile branch history without force-pushing.
-If access fails, explain the problem and ask for the missing access.
-Give me the preview URL and admin login location.
-I will connect hosting manually after receiving the tested project.
+Project name: [Your company/site name]
+Project repository: [Your destination Git URL, or local-only for now]
+Build mode: [new design OR integrate my supplied design at design-reference/...]
+Style & Pages: [Colors/preferences; Home, Treks, Destinations, About, Contact, Booking]
+Content/assets: [What you have; leave missing content empty]
 ```
 
-For a supplied design, place the files in **design-reference/** or provide an
-accessible path/link. For a new design, describe the appearance you want.
+All detailed workflow rules (section-by-section review, client-editable admin controls, `projects/<slug>` Git isolation, and QA checks) are already enforced by `AGENTS.md` and `.agents/skills/trekpress-project/SKILL.md`.
 
-### 4. Answer only the missing questions
+### 3. Answer missing questions & review each section
 
-The agent checks your project details, repository access, tools and content.
-Provide missing company facts/assets or complete the required private sign-in.
-You do not need to fill project documents. The agent configures WordPress; it
-asks for a local database/account only when it cannot create/connect one with
-available authorized access. SQLite is an explicit alternative, not a silent fallback.
-Hosting credentials are not required during development; keep secrets out of chat/Git.
-
-### 5. Review each completed section
-
-Open the preview the agent provides. Reply with feedback or approval, for example:
-
-```text
-Make the logo smaller and show me the header again.
-```
-
-```text
-Header approved. Continue with the hero.
-```
-
-The agent repeats this for the hero, remaining sections, footer and other pages.
-Say **“Use autonomous delivery”** if you want it to continue after self-review
-without waiting between sections; your final review still remains pending.
+- The agent will configure WordPress (asking for MySQL credentials only if needed, or using `--database sqlite` when requested).
+- Open the local preview URL it provides and reply with feedback or `"Approve <section>; continue with <next>"` (or say **"Use autonomous delivery"** to skip waiting between sections).
 
 #### Where do I find the admin login?
 

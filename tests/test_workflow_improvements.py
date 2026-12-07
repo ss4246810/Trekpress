@@ -157,6 +157,17 @@ class WorkflowImprovementsTests(unittest.TestCase):
         handoff.generate_handoff(self.root)
         self.assertIn('Use local MySQL', out.read_text())
 
+    def test_clean_project_guards_remote_and_removes_local_site(self):
+        project.git(self.site, 'remote', 'add', 'origin', 'https://example.com/client/repo.git')
+        with self.assertRaises(RuntimeError):
+            project.clean_project(self.root, 'alpha-trek', force=False)
+        self.assertTrue(self.site.exists())
+
+        project.clean_project(self.root, 'alpha-trek', force=True)
+        self.assertFalse(self.site.exists())
+        self.assertFalse(self.local.exists())
+        self.assertIsNone(manifest_mod.load_manifest(self.root))
+
 
 if __name__ == '__main__':
     unittest.main()

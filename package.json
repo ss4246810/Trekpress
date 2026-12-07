@@ -23,6 +23,7 @@
     "project:check": "python3 scripts/project.py check",
     "project:publish": "python3 scripts/project.py publish",
     "project:backup": "python3 scripts/project.py backup",
+    "project:clean": "python3 scripts/project.py clean",
     "project:status": "python3 scripts/project.py status",
     "db:convert": "python3 scripts/migrate_sqlite.py export",
     "db:verify": "python3 scripts/migrate_sqlite.py verify"
