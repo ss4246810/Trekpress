@@ -14,14 +14,28 @@ Clone the framework → provision `projects/<slug>/` → build & preview locally
 Choose **MySQL/MariaDB (priority — recommended for real sites)** or **SQLite (quick local evaluation without a DB server)**:
 
 **Option A — MySQL / MariaDB (Priority):**
-```sh
-git clone https://github.com/ss4246810/Trekpress.git my-trekking-site
-cd my-trekking-site
 
-export TREKPRESS_DB_NAME=my_trek_db TREKPRESS_DB_USER=trekpress TREKPRESS_DB_PASSWORD=your_password TREKPRESS_DB_HOST=localhost
-npm run setup -- --project my-site --name "My Trekking Site" --database mysql --create-database --delivery-format wordpress-cpanel --review-mode section-by-section
-npm run doctor && npm run start
-```
+1. Create a dedicated database and user in MySQL/MariaDB (replace `my_trek_db`, `trekpress`, and `your_strong_password` as needed):
+   ```sql
+   CREATE DATABASE my_trek_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   CREATE USER 'trekpress'@'localhost' IDENTIFIED BY 'your_strong_password';
+   GRANT ALL PRIVILEGES ON my_trek_db.* TO 'trekpress'@'localhost';
+   FLUSH PRIVILEGES;
+   ```
+2. Export the DB variables and run setup (customize `--project`, `--name`, and optional `--port` / `--demo`):
+   ```sh
+   git clone https://github.com/ss4246810/Trekpress.git my-trekking-site
+   cd my-trekking-site
+
+   export TREKPRESS_DB_NAME=my_trek_db
+   export TREKPRESS_DB_USER=trekpress
+   export TREKPRESS_DB_PASSWORD=your_strong_password
+   export TREKPRESS_DB_HOST=localhost
+
+   npm run setup -- --project my-site --name "My Trekking Site" --database mysql --delivery-format wordpress-cpanel --review-mode section-by-section
+   npm run doctor && npm run start
+   ```
+   *(Tip: Change `--project`, `--name`, or add `--port 8092`, `--demo`, or `--review-mode uninterrupted` to match your project.)*
 
 **Option B — SQLite (Quick local fallback, includes `--demo` sample trek):**
 ```sh
@@ -36,6 +50,8 @@ npm run doctor && npm run start
 ---
 
 ## Building a Real Client Site with AI
+
+When working with an AI agent, **you don't need to run setup/build/check commands manually**—the AI automatically provisions `projects/<slug>/`, configures the database (preferring MySQL, or SQLite if requested), builds the theme/plugin, runs `npm run doctor` and tests, and pushes verified code.
 
 ### 1. Open the folder in your AI coding agent
 
