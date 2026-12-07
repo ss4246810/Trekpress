@@ -44,8 +44,23 @@ npm run doctor && npm run start
 ```
 
 - **Admin login:** Open `.cache/projects/<project-slug>/site.json` for `url`, `admin_user`, and `admin_password`, then visit `http://127.0.0.1:8090/wp-admin/`.
-- **Clean up a test site:** Run `npm run project:clean -- --project <project-slug>` (add `--force` if a Git remote is configured).
 - **Switch SQLite → MySQL later:** Use `npm run db:convert` and `npm run db:verify` (see [SQLite to MySQL guide](docs/SQLITE-MYSQL.md)).
+
+### Managing Multiple Projects (Clone Once, Build Many)
+
+You only need to clone `Trekpress` **once**. Every website you build lives in its own isolated `projects/<slug>/` folder with its own Git repo and database:
+
+- **Remove a test or old project:**
+  ```sh
+  npm run project:clean -- --project test-site
+  ```
+  *(Add `--force` if the project already has a configured Git remote.)*
+- **Create another project in the same workspace:** Use a different `--project <slug>`, `--port`, and `--purpose`:
+  ```sh
+  npm run setup -- --project client-two --name "Client Two" --port 8091 --database mysql --purpose "Client Two website"
+  npm run start -- --project client-two
+  ```
+  *(When using AI, just give the new project name/repo in your prompt—the AI creates `projects/<new-slug>/` without re-cloning the framework.)*
 
 ---
 
