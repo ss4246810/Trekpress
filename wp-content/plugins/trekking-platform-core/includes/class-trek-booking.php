@@ -250,16 +250,12 @@ class Trekking_Booking_Handler
                     $parts = array(sprintf('%d. %s', ((int) $index + 1), $traveler_name));
                     $traveler_age = isset($traveler['age']) ? (int) $traveler['age'] : 0;
                     $traveler_gender = isset($traveler['gender']) ? (string) $traveler['gender'] : '';
-                    $traveler_passport = isset($traveler['passport_number']) ? (string) $traveler['passport_number'] : '';
 
                     if ($traveler_age > 0) {
                         $parts[] = sprintf('Age: %d', $traveler_age);
                     }
                     if ($traveler_gender !== '') {
                         $parts[] = 'Gender: ' . ucfirst($traveler_gender);
-                    }
-                    if ($traveler_passport !== '') {
-                        $parts[] = 'Passport: ' . $traveler_passport;
                     }
 
                     $traveler_lines[] = implode(' | ', $parts);
@@ -363,7 +359,6 @@ class Trekking_Booking_Handler
                 $traveler_name = isset($traveler['full_name']) ? (string) $traveler['full_name'] : '';
                 $traveler_age = isset($traveler['age']) ? (int) $traveler['age'] : 0;
                 $traveler_gender = isset($traveler['gender']) ? (string) $traveler['gender'] : '';
-                $traveler_passport = isset($traveler['passport_number']) ? (string) $traveler['passport_number'] : '';
 
                 if ($traveler_name === '') {
                     continue;
@@ -375,9 +370,6 @@ class Trekking_Booking_Handler
                 }
                 if ($traveler_gender !== '') {
                     $body .= ' | Gender: ' . ucfirst($traveler_gender);
-                }
-                if ($traveler_passport !== '') {
-                    $body .= ' | Passport: ' . $traveler_passport;
                 }
                 $body .= "\n";
             }

@@ -34,7 +34,7 @@ function wp_insert_post($data, $return_error = false) {
 }
 function is_wp_error($value) { return $value instanceof WP_Error; }
 function update_post_meta($id, $key, $value) { global $stored; $stored[$key] = $value; }
-function wp_mail($to, $subject, $body) { return true; }
+function wp_mail($to, $subject, $body) { global $sent_mail; $sent_mail[] = $body; return true; }
 function admin_url($path) { return 'http://localhost/' . $path; }
 require __DIR__ . '/../wp-content/plugins/trekking-platform-core/includes/class-trek-booking.php';
 $posts = array(1 => array('type' => 'trek', 'status' => 'publish'), 2 => array('type' => 'trek', 'status' => 'draft'), 3 => array('type' => 'departure', 'status' => 'publish'));
@@ -81,3 +81,22 @@ foreach (array(array('trek_id' => '2'), array('trek_id' => array('1')), array('t
     }
 }
 echo "$checks booking request/pricing cases passed, including groups, malformed fields, private treks, invalid departures and insert failure.\n";
+
+// Exercise both notification branches without sending any real mail.
+foreach (array(false, true) as $html) {
+    if ($html) {
+        function trekking_render_email_template($data) { return json_encode($data); }
+        function is_email($email) { return true; }
+        function get_bloginfo($field) { return 'Synthetic operator'; }
+        function home_url($path) { return 'http://localhost' . $path; }
+    }
+    $sent_mail = array();
+    submit_case(array('traveler_details' => array(array('full_name' => 'Synthetic Lead', 'passport_number' => 'SECRET12345'))), true);
+    if (count($sent_mail) !== 2 || strpos(implode('\n', $sent_mail), 'SECRET12345') !== false) {
+        throw new RuntimeException('Passport leaked into booking notifications or notifications missing.');
+    }
+    if ($stored['booking_traveler_details'][0]['passport_number'] !== 'SECRET12345') {
+        throw new RuntimeException('Existing traveler data contract changed.');
+    }
+}
+echo "HTML and plain-text notification privacy cases passed.\n";

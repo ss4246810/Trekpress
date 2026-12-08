@@ -19,12 +19,12 @@ class Trekking_Trek_Capabilities
     private static function maybe_sync_roles()
     {
         $stored = get_option('trekking_caps_version', '');
-        if ($stored === TREKKING_VERSION) {
+        if ($stored === TREKKING_VERSION . ':booking-access-v1') {
             return;
         }
 
         self::sync_roles();
-        update_option('trekking_caps_version', TREKKING_VERSION);
+        update_option('trekking_caps_version', TREKKING_VERSION . ':booking-access-v1');
     }
 
     private static function sync_roles()
@@ -44,7 +44,7 @@ class Trekking_Trek_Capabilities
 
         $admin = get_role('administrator');
         if ($admin instanceof WP_Role) {
-            foreach ($all_caps as $cap) {
+            foreach (array_merge($all_caps, self::build_caps('trek_booking', 'trek_bookings')) as $cap) {
                 $admin->add_cap($cap);
             }
         }

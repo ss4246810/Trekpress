@@ -7,12 +7,33 @@ function trekpress_verify($condition, $message) {
     if (!$condition) { throw new RuntimeException($message); }
 }
 $created = array();
+$created_users = array();
+$original_user = get_current_user_id();
 try {
     foreach (array('trek', 'destination', 'departure', 'testimonial', 'trek_faq', 'trek_booking') as $type) {
         trekpress_verify(post_type_exists($type), 'Missing type: ' . $type);
     }
     trekpress_verify(!get_post_type_object('trek_booking')->public, 'Bookings must be nonpublic.');
     trekpress_verify(!get_post_type_object('trek_booking')->show_in_rest, 'Bookings must be absent from REST.');
+    $booking = wp_insert_post(array('post_type' => 'trek_booking', 'post_status' => 'publish', 'post_title' => 'Synthetic privacy fixture'), true);
+    trekpress_verify(!is_wp_error($booking), 'Could not create booking fixture.');
+    $created[] = $booking;
+    // Real WordPress capability mapping, including an author who owns the record.
+    foreach (array('administrator', 'editor', 'author', 'subscriber', 'trek_manager') as $role) {
+        $user = wp_insert_user(array('user_login' => 'tp_privacy_' . wp_generate_password(12, false), 'user_pass' => wp_generate_password(), 'role' => $role));
+        trekpress_verify(!is_wp_error($user), 'Could not create role fixture.');
+        $created_users[] = $user;
+        wp_update_post(array('ID' => $booking, 'post_author' => $user));
+        wp_set_current_user($user);
+        $allowed = $role === 'administrator';
+        foreach (array('read_post', 'edit_post', 'delete_post') as $cap) {
+            trekpress_verify(current_user_can($cap, $booking) === $allowed, $role . ' booking access incorrect: ' . $cap);
+        }
+        trekpress_verify(current_user_can('edit_trek_bookings') === $allowed, $role . ' booking list access incorrect.');
+    }
+    wp_set_current_user(0);
+    trekpress_verify(!current_user_can('read_post', $booking), 'Anonymous booking access allowed.');
+    wp_set_current_user($original_user);
     $trek = wp_insert_post(array('post_type' => 'trek', 'post_status' => 'publish', 'post_title' => 'TrekPress integration fixture'), true);
     trekpress_verify(!is_wp_error($trek) && $trek > 0, 'Could not create fixture.');
     $created[] = $trek;
@@ -37,5 +58,8 @@ try {
     trekpress_verify(Trekking_Template_Loader::find_template('single-trek.php') === get_template_directory() . '/single-trek.php', 'Theme override was ignored.');
     WP_CLI::success('WordPress post types, booking privacy flags, metadata, template tags, list/card/form shortcodes and activation idempotence passed.');
 } finally {
+    wp_set_current_user($original_user);
     foreach ($created as $id) { wp_delete_post($id, true); }
+    require_once ABSPATH . 'wp-admin/includes/user.php';
+    foreach ($created_users as $id) { wp_delete_user($id); }
 }

@@ -107,10 +107,13 @@ class Trekking_Admin
             array('label' => 'Departures', 'count' => $count_departures, 'description' => 'Fixed dates linked to treks.', 'url' => admin_url('edit.php?post_type=departure'), 'add_url' => admin_url('post-new.php?post_type=departure'), 'add_cap' => 'edit_departures', 'icon' => 'dashicons-calendar-alt', 'color' => '#f59e0b'),
             array('label' => 'FAQs', 'count' => $count_faqs, 'description' => 'Question sets linked to treks.', 'url' => admin_url('edit.php?post_type=trek_faq'), 'add_url' => admin_url('post-new.php?post_type=trek_faq'), 'add_cap' => 'edit_trek_faqs', 'icon' => 'dashicons-editor-help', 'color' => '#8b5cf6'),
             array('label' => 'Testimonials', 'count' => $count_testimonials, 'description' => 'Guest reviews and quotes.', 'url' => admin_url('edit.php?post_type=testimonial'), 'add_url' => admin_url('post-new.php?post_type=testimonial'), 'add_cap' => 'edit_testimonials', 'icon' => 'dashicons-format-quote', 'color' => '#ec4899'),
-            array('label' => 'Bookings', 'count' => $count_bookings, 'description' => 'Submitted booking requests.', 'url' => admin_url('edit.php?post_type=trek_booking'), 'add_url' => admin_url('post-new.php?post_type=trek_booking'), 'add_cap' => 'edit_posts', 'icon' => 'dashicons-book-alt', 'color' => '#06b6d4'),
+            array('label' => 'Bookings', 'count' => $count_bookings, 'description' => 'Submitted booking requests.', 'url' => admin_url('edit.php?post_type=trek_booking'), 'add_url' => admin_url('post-new.php?post_type=trek_booking'), 'add_cap' => 'edit_trek_bookings', 'icon' => 'dashicons-book-alt', 'color' => '#06b6d4'),
         );
 
         foreach ($stats as $stat) {
+            if ($stat['label'] === 'Bookings' && !current_user_can('edit_trek_bookings')) {
+                continue;
+            }
             echo '<div class="trekking-dashboard-stat" style="--trekking-stat-color:' . esc_attr($stat['color']) . ';">';
             echo '<div class="trekking-dashboard-stat-head">';
             echo '<span class="dashicons ' . esc_attr($stat['icon']) . '"></span>';

@@ -20,6 +20,20 @@ The inherited form/storage supports companion information including passport
 numbers; assess the need, staff access and retention before enabling those fields
 for a real operator.
 
+Booking records use dedicated `trek_booking` / `trek_bookings` capabilities.
+Administrators receive these on upgrade automatically; editors, authors and Trek
+Managers do not receive booking access by default. A site administrator may grant
+the dedicated capabilities to an approved staff role. Existing records and their
+metadata remain intact. HTML and plain-text notifications omit the structured
+passport field; staff can inspect the existing value in the protected admin screen.
+Messages are free text: operators must still advise travelers not to include
+sensitive documents or identifiers in messages. Storage is not encrypted by this
+change, and retention/minimization remain launch requirements.
+
+Framework updates affect new copies. Existing client projects must deliberately
+apply the updated plugin and run the role/access checks before release; setup
+reruns intentionally preserve their plugin files.
+
 ## Before transactional booking work
 
 Use `.agents/skills/trekking-booking/SKILL.md`. Define authoritative currency and

@@ -193,7 +193,9 @@ class Trekking_Trek_Post_Types
             'show_in_menu' => 'trekking-framework',
             'menu_icon' => 'dashicons-book-alt',
             'supports' => array('title', 'editor'),
-            'capability_type' => 'post',
+            'capability_type' => array('trek_booking', 'trek_bookings'),
+            // Published request records are still confidential, including to owners.
+            'capabilities' => array('read' => 'read_private_trek_bookings'),
             'map_meta_cap' => true,
             'show_in_rest' => false,
         ));

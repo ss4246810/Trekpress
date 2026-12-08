@@ -1,5 +1,13 @@
 # Changelog
 
+## Booking access and notification privacy — 2026-12-08
+
+- Isolated booking permissions from ordinary WordPress posts. Administrators
+  receive booking capabilities automatically; content roles require explicit grants.
+- Removed structured passport numbers from both HTML and plain-text emails,
+  preserving existing stored data and the pending-request workflow.
+- Added notification regressions and real WordPress role/ownership checks.
+
 ## Coding agent compatibility — 2026-12-02
 
 - Added thin entrypoints for Antigravity (current and legacy layouts), Claude Code,
