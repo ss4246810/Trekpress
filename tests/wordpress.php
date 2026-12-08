@@ -18,6 +18,29 @@ try {
     $booking = wp_insert_post(array('post_type' => 'trek_booking', 'post_status' => 'publish', 'post_title' => 'Synthetic privacy fixture'), true);
     trekpress_verify(!is_wp_error($booking), 'Could not create booking fixture.');
     $created[] = $booking;
+    $mail = array();
+    $capture_mail = function ($result, $args) use (&$mail) { $mail[] = $args; return false; };
+    add_filter('pre_wp_mail', $capture_mail, 10, 2);
+    try {
+        $notify = new ReflectionMethod('Trekking_Booking_Handler', 'send_notifications');
+        $notify->setAccessible(true);
+        $notify->invoke(null, $booking, 0, 0, 'Synthetic Lead', 'lead@example.test', '', '', 1,
+            '<script>alert("unsafe")</script>', array('price_per_person' => 10, 'total_price' => 10),
+            array(array('full_name' => 'Lead', 'passport_number' => 'SECRET12345')));
+    } finally {
+        remove_filter('pre_wp_mail', $capture_mail, 10);
+    }
+    trekpress_verify(count($mail) === 2, 'Both notification attempts required.');
+    trekpress_verify($mail[0]['to'] === get_option('admin_email') && $mail[1]['to'] === 'lead@example.test', 'Wrong notification recipients.');
+    foreach ($mail as $notification) {
+        trekpress_verify(strpos($notification['message'], '<!doctype html>') !== false, 'Missing HTML layout.');
+        trekpress_verify(strpos($notification['message'], esc_html(get_bloginfo('name'))) !== false, 'Missing saved site branding.');
+        trekpress_verify(strpos($notification['message'], 'SECRET12345') === false, 'Passport in email.');
+        trekpress_verify(strpos($notification['message'], '<script>') === false, 'Unescaped message in email.');
+        trekpress_verify(in_array('Content-Type: text/html; charset=UTF-8', $notification['headers'], true), 'Missing HTML content type.');
+    }
+    trekpress_verify(get_post_meta($booking, 'booking_admin_mail_accepted', true) === '0', 'Mail failure not recorded.');
+    trekpress_verify(get_post_meta($booking, 'booking_client_mail_accepted', true) === '0', 'Client mail failure not recorded.');
     // Real WordPress capability mapping, including an author who owns the record.
     foreach (array('administrator', 'editor', 'author', 'subscriber', 'trek_manager') as $role) {
         $user = wp_insert_user(array('user_login' => 'tp_privacy_' . wp_generate_password(12, false), 'user_pass' => wp_generate_password(), 'role' => $role));

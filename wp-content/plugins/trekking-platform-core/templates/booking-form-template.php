@@ -27,6 +27,7 @@ if ($trek_id <= 0) {
     <h3 class="trekking-booking-title"><?php esc_html_e('Request your adventure', 'trekking-platform-core'); ?></h3>
     <p><?php esc_html_e('Send a request for operator confirmation. Prices are estimates in USD; no payment is taken here.', 'trekking-platform-core'); ?></p>
     <form id="trekking-booking-ajax-form" class="trekking-booking-form">
+        <div hidden aria-hidden="true"><label>Leave empty<input type="text" name="booking_website" tabindex="-1" autocomplete="off" /></label></div>
         <!-- Form Feedback -->
         <div class="trekking-booking-message" role="status" aria-live="polite" style="display:none;"></div>
 

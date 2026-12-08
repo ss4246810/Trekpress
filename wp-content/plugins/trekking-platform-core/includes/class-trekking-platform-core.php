@@ -24,6 +24,7 @@ class Trekking_Framework
             'includes/class-trek-post-types.php',
             'includes/class-trek-meta.php',
             'includes/class-trek-booking.php',
+            'includes/email-template.php',
             'includes/class-trek-pages.php',
             'includes/admin/class-trek-admin.php',
             'includes/admin/class-trek-company-details.php',

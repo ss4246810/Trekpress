@@ -12,6 +12,7 @@ class Trekking_Booking_Handler
         add_action('wp_ajax_nopriv_trekking_submit_booking', array(__CLASS__, 'handle_booking_submission'));
         add_action('wp_ajax_trekking_get_pricing_details', array(__CLASS__, 'ajax_get_pricing_details'));
         add_action('wp_ajax_nopriv_trekking_get_pricing_details', array(__CLASS__, 'ajax_get_pricing_details'));
+        add_action('trekking_expire_booking_guard', 'delete_option');
     }
 
     public static function ajax_get_pricing_details()
@@ -50,6 +51,9 @@ class Trekking_Booking_Handler
     {
         self::validate_request_shape($_POST);
         check_ajax_referer('trekking_booking_nonce', 'security');
+        if (!empty($_POST['booking_website'])) {
+            wp_send_json_error(array('message' => 'Unable to accept this request.'));
+        }
 
         $trek_id = self::request_integer($_POST, 'trek_id', 0, 1);
         $departure_id = self::request_integer($_POST, 'departure_id', 0, 0);
@@ -106,6 +110,21 @@ class Trekking_Booking_Handler
         $trek_title = get_the_title($trek_id);
         $booking_title = sprintf('Booking: %s by %s', $trek_title, $name);
 
+        // Database uniqueness protects simultaneous identical submissions. Use a
+        // salted hash so the option name contains no contact or passport values.
+        // Fixed windows bound suppression even if WP-Cron is delayed.
+        $guard = 'trekking_request_' . wp_hash(wp_json_encode(array(
+            $trek_id, $departure_id, strtolower($email), $date, $travelers,
+            $name, $phone, $message, $traveler_details, (int) floor(time() / 600),
+        )));
+        if (!add_option($guard, '1', '', false)) {
+            wp_send_json_error(array('message' => 'This request was already submitted. Please wait before trying again.'));
+        }
+        if (!wp_schedule_single_event(time() + 1200, 'trekking_expire_booking_guard', array($guard))) {
+            delete_option($guard);
+            wp_send_json_error(array('message' => 'Unable to accept the request right now. Please try again later.'));
+        }
+
         $booking_id = wp_insert_post(array(
             'post_type' => 'trek_booking',
             'post_title' => $booking_title,
@@ -114,6 +133,8 @@ class Trekking_Booking_Handler
         ), true);
 
         if (is_wp_error($booking_id) || $booking_id <= 0) {
+            delete_option($guard);
+            wp_clear_scheduled_hook('trekking_expire_booking_guard', array($guard));
             wp_send_json_error(array('message' => 'Failed to save booking. Please try again.'));
         }
 
@@ -289,7 +310,8 @@ class Trekking_Booking_Handler
 
             $admin_headers = array('Content-Type: text/html; charset=UTF-8');
             $admin_headers[] = 'Reply-To: ' . $name . ' <' . $email . '>';
-            wp_mail($admin_email, $admin_subject, $admin_message, $admin_headers);
+            $admin_sent = wp_mail($admin_email, $admin_subject, $admin_message, $admin_headers);
+            update_post_meta($booking_id, 'booking_admin_mail_accepted', $admin_sent ? '1' : '0');
 
             $user_subject = sprintf('Booking Request Received: %s', $trek_title);
             $user_message = trekking_render_email_template(array(
@@ -316,7 +338,8 @@ class Trekking_Booking_Handler
             if (is_email($admin_email)) {
                 $user_headers[] = 'Reply-To: ' . get_bloginfo('name') . ' <' . $admin_email . '>';
             }
-            wp_mail($email, $user_subject, $user_message, $user_headers);
+            $client_sent = wp_mail($email, $user_subject, $user_message, $user_headers);
+            update_post_meta($booking_id, 'booking_client_mail_accepted', $client_sent ? '1' : '0');
 
             return;
         }

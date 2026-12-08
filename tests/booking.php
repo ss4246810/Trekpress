@@ -36,13 +36,25 @@ function is_wp_error($value) { return $value instanceof WP_Error; }
 function update_post_meta($id, $key, $value) { global $stored; $stored[$key] = $value; }
 function wp_mail($to, $subject, $body) { global $sent_mail; $sent_mail[] = $body; return true; }
 function admin_url($path) { return 'http://localhost/' . $path; }
+function wp_hash($value) { return hash('sha256', $value); }
+function wp_json_encode($value) { return json_encode($value); }
+function add_option($key, $value, $deprecated = '', $autoload = false) {
+    global $guards;
+    if (isset($guards[$key])) { return false; }
+    $guards[$key] = $value;
+    return true;
+}
+function delete_option($key) { global $guards; unset($guards[$key]); }
+function wp_schedule_single_event($time, $hook, $args) { global $schedule_fails; return !$schedule_fails; }
+function wp_clear_scheduled_hook($hook, $args) {}
 require __DIR__ . '/../wp-content/plugins/trekking-platform-core/includes/class-trek-booking.php';
 $posts = array(1 => array('type' => 'trek', 'status' => 'publish'), 2 => array('type' => 'trek', 'status' => 'draft'), 3 => array('type' => 'departure', 'status' => 'publish'));
 $meta = array(1 => array('trek_price' => '1200'), 3 => array('trekking_trek_id' => 1, 'departure_status' => 'available', 'departure_start_date' => '2030-01-10', 'departure_price' => '1150'));
 $valid = array('security' => 'valid-test-nonce', 'trek_id' => '1', 'departure_id' => '', 'travelers' => '1', 'name' => 'Synthetic Lead', 'email' => 'lead@example.test', 'phone' => '9800000000', 'traveler_details' => array(array('full_name' => 'Synthetic Lead')));
 $writes = array(); $stored = array(); $fail_insert = false; $checks = 0;
-function submit_case($changes, $expected) {
-    global $valid, $writes, $checks;
+function submit_case($changes, $expected, $reset_guard = true) {
+    global $valid, $writes, $checks, $guards;
+    if ($reset_guard) { $guards = array(); }
     $_POST = array_replace($valid, $changes);
     $before = count($writes);
     try { Trekking_Booking_Handler::handle_booking_submission(); } catch (Booking_Response $response) {
@@ -98,5 +110,22 @@ foreach (array(false, true) as $html) {
     if ($stored['booking_traveler_details'][0]['passport_number'] !== 'SECRET12345') {
         throw new RuntimeException('Existing traveler data contract changed.');
     }
+    if ($html && ($stored['booking_admin_mail_accepted'] !== '1' || $stored['booking_client_mail_accepted'] !== '1')) {
+        throw new RuntimeException('Successful HTML notification attempts not recorded.');
+    }
 }
 echo "HTML and plain-text notification privacy cases passed.\n";
+submit_case(array('booking_website' => 'spam.example'), false);
+submit_case(array(), true);
+$mail_before = count($sent_mail);
+submit_case(array(), false, false);
+if (count($sent_mail) !== $mail_before) { throw new RuntimeException('Duplicate sent email.'); }
+$schedule_fails = true;
+submit_case(array(), false);
+$schedule_fails = false;
+submit_case(array(), true, false);
+$fail_insert = true;
+submit_case(array(), false);
+$fail_insert = false;
+submit_case(array(), true, false);
+echo "Honeypot, duplicate suppression, scheduler failure and failed-insert retry cases passed.\n";

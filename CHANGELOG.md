@@ -1,5 +1,15 @@
 # Changelog
 
+## Branded booking notifications and request guards — 2026-12-08
+
+- Added the missing shared HTML email layout, using saved site branding for both
+  administrator and customer acknowledgements through wp_mail.
+- Recorded send acceptance/failure separately for each recipient without implying
+  inbox delivery or changing pending booking semantics.
+- Added a honeypot and atomic exact-duplicate suppression in fixed ten-minute
+  windows, scheduled cleanup and retry after storage/scheduling failures.
+- Added mail capture/escaping checks in real WordPress and request guard tests.
+
 ## Booking access and notification privacy — 2026-12-08
 
 - Isolated booking permissions from ordinary WordPress posts. Administrators
